@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}{{ modo }} — Discografía vamp9{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="v9-card p-4 p-md-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h4 fw-bold mb-0"><i class="bi bi-disc-fill text-danger me-2"></i>{{ modo }}</h1>
+        <a href="{% url 'studio:disco_lista' %}" class="btn btn-sm btn-outline-secondary">Volver</a>
+      </div>
+
+      <!-- Widget API Externa iTunes Search para autocompletar portada y preview (RF15) -->
+      <div class="p-3 rounded-3 mb-4" style="background:rgba(139,92,246,0.08); border:1px solid rgba(139,92,246,0.3);">
+        <div class="fw-semibold small text-white mb-2">
+          <i class="bi bi-music-note-list text-info me-1"></i>Autocompletar portada y preview 30s vía iTunes Search API (gratis, sin API key)
+        </div>
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" id="input-itunes-query" class="form-control" placeholder="Ej. Daft Punk Instant Crush, Kavinsky Nightcall...">
+          <button type="button" id="btn-buscar-itunes" data-modo="disco" class="btn btn-outline-info">
+            <i class="bi bi-search me-1"></i>Buscar en iTunes
+          </button>
+        </div>
+        <div id="itunes-resultados"></div>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger small">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.sku.label }} *</label>
+            {{ form.sku }}
+            {% for err in form.sku.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-8">
+            <label class="form-label small fw-semibold">{{ form.titulo.label }} *</label>
+            {{ form.titulo }}
+            {% for err in form.titulo.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.artista.label }} *</label>
+            {{ form.artista }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.formato.label }} *</label>
+            {{ form.formato }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.genero.label }} *</label>
+            {{ form.genero }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.anio_lanzamiento.label }} *</label>
+            {{ form.anio_lanzamiento }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.precio_clp.label }} *</label>
+            {{ form.precio_clp }}
+            {% for err in form.precio_clp.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.stock_disponible.label }} *</label>
+            {{ form.stock_disponible }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">{{ form.track_destacado.label }}</label>
+            {{ form.track_destacado }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">{{ form.portada_url.label }}</label>
+            {{ form.portada_url }}
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">{{ form.preview_audio_url.label }}</label>
+            {{ form.preview_audio_url }}
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">{{ form.descripcion.label }}</label>
+            {{ form.descripcion }}
+          </div>
+          <div class="col-md-6">
+            <div class="form-check">
+              {{ form.es_preventa }}
+              <label class="form-check-label small" for="{{ form.es_preventa.id_for_label }}">{{ form.es_preventa.label }}</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-check">
+              {{ form.activo }}
+              <label class="form-check-label small" for="{{ form.activo.id_for_label }}">{{ form.activo.label }}</label>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 d-flex justify-content-end gap-2">
+          <a href="{% url 'studio:disco_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-vamp px-4"><i class="bi bi-save me-2"></i>Guardar Disco</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

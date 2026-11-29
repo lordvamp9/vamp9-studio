@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ modo }} — vamp9 Studio{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="v9-card p-4 p-md-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="h4 fw-bold mb-1"><i class="bi bi-calendar-plus-fill text-info me-2"></i>{{ modo }}</h1>
+          <p class="small text-muted-v9 mb-0">El sistema valida automáticamente que la sala no esté ocupada en ese bloque ni en mantenimiento.</p>
+        </div>
+        <a href="{% url 'studio:reserva_lista' %}" class="btn btn-sm btn-outline-secondary">Volver</a>
+      </div>
+
+      <!-- Widget API Externa iTunes Search para pista de referencia sonora (RF15) -->
+      <div class="p-3 rounded-3 mb-4" style="background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.28);">
+        <div class="fw-semibold small text-white mb-2">
+          <i class="bi bi-headphones text-info me-1"></i>¿Buscas un sonido de referencia para el productor? Busca gratis en iTunes Search API:
+        </div>
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" id="input-itunes-query" class="form-control" placeholder="Ej. The Weeknd After Hours, Kavinsky Nightcall...">
+          <button type="button" id="btn-buscar-itunes" data-modo="reserva" class="btn btn-outline-info">
+            <i class="bi bi-search me-1"></i>Buscar Referencia
+          </button>
+        </div>
+        <div id="itunes-resultados"></div>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.referencia_preview_url }}
+        {{ form.referencia_portada_url }}
+        {% if form.non_field_errors %}<div class="alert alert-danger small">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">{{ form.sala.label }} *</label>
+            {{ form.sala }}
+            {% for err in form.sala.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">{{ form.tipo_servicio.label }} *</label>
+            {{ form.tipo_servicio }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.fecha.label }} *</label>
+            {{ form.fecha }}
+            {% for err in form.fecha.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.bloque_horario.label }} *</label>
+            {{ form.bloque_horario }}
+            {% for err in form.bloque_horario.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">{{ form.cantidad_asistentes.label }} *</label>
+            {{ form.cantidad_asistentes }}
+            {% for err in form.cantidad_asistentes.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">{{ form.referencia_musical.label }}</label>
+            {{ form.referencia_musical }}
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">{{ form.notas.label }}</label>
+            {{ form.notas }}
+          </div>
+        </div>
+        <div class="mt-4 d-flex justify-content-end gap-2">
+          <a href="{% url 'studio:reserva_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-vamp px-4"><i class="bi bi-check2-circle me-2"></i>Confirmar Reserva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

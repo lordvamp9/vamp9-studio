@@ -1,0 +1,24 @@
+# Python / Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+*.log
+
+# Environment variables (nunca subir secretos)
+.env
+.env*
+!.env.example
+
+# IDE / OS / Vercel
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.vercel

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load studio_extras %}
+{% block title %}Pedidos y Reservas de Discos — vamp9{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-bag-heart-fill text-danger me-2"></i>{% if es_staff %}Pedidos y Reservas de Discografía{% else %}Mis Compras y Reservas de Discos{% endif %}</h1>
+    <p class="text-muted-v9 small mb-0">Gestiona compras directas y pre-órdenes de la discografía de <strong>vamp9</strong> con control real de stock.</p>
+  </div>
+  <a href="{% url 'studio:pedido_crear' %}" class="btn btn-vamp btn-sm px-3"><i class="bi bi-plus-circle me-1"></i>Comprar / Reservar Disco</a>
+</div>
+
+<form method="get" class="v9-card p-3 mb-4">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label small text-muted-v9 mb-1">Buscar código, disco o cliente</label>
+      <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Ej. V9-DSC, Midnight Velvet...">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted-v9 mb-1">Estado</label>
+      <select name="estado" class="form-select form-select-sm">
+        <option value="">Todos</option>
+        {% for code, label in estados %}
+          <option value="{{ code }}" {% if estado == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-muted-v9 mb-1">Modalidad</label>
+      <select name="tipo_solicitud" class="form-select form-select-sm">
+        <option value="">Todas</option>
+        {% for code, label in tipos %}
+          <option value="{{ code }}" {% if tipo_solicitud == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-flex gap-1">
+      <button type="submit" class="btn btn-vamp btn-sm flex-grow-1">Filtrar</button>
+      <a href="{% url 'studio:pedido_lista' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-x-lg"></i></a>
+    </div>
+  </div>
+</form>
+
+<div class="v9-card p-3">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Código</th>
+          {% if es_staff %}<th>Cliente</th>{% endif %}
+          <th>Disco</th>
+          <th>Modalidad</th>
+          <th>Cant.</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in page_obj %}
+          <tr>
+            <td><a href="{% url 'studio:pedido_detalle' p.pk %}" class="fw-bold text-white text-decoration-none">{{ p.codigo_pedido }}</a></td>
+            {% if es_staff %}<td class="small">@{{ p.usuario.username }}</td>{% endif %}
+            <td>
+              <div class="fw-semibold">{{ p.disco.titulo }}</div>
+              <div class="small text-muted-v9">{{ p.disco.get_formato_display }}</div>
+            </td>
+            <td><span class="badge {% if p.tipo_solicitud == 'RESERVA_PREVENTA' %}bg-warning text-dark{% else %}bg-dark border border-secondary{% endif %}">{{ p.get_tipo_solicitud_display }}</span></td>
+            <td>{{ p.cantidad }}</td>
+            <td class="fw-semibold">{{ p.total_clp|clp }}</td>
+            <td><span class="badge {{ p.badge_class }}">{{ p.get_estado_display }}</span></td>
+            <td class="small text-muted-v9">{{ p.creado_en|date:"d/m/Y H:i" }}</td>
+            <td class="text-end text-nowrap">
+              <a href="{% url 'studio:pedido_detalle' p.pk %}" class="btn btn-sm btn-outline-info" title="Ver QR y estados"><i class="bi bi-qr-code"></i></a>
+              {% if es_staff and p.es_editable %}
+                <a href="{% url 'studio:pedido_editar' p.pk %}" class="btn btn-sm btn-outline-light" title="Editar"><i class="bi bi-pencil"></i></a>
+              {% endif %}
+              {% if perfil_usuario.es_admin %}
+                <a href="{% url 'studio:pedido_eliminar' p.pk %}" class="btn btn-sm btn-outline-danger" title="Eliminar"><i class="bi bi-trash"></i></a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="9" class="text-center text-muted-v9 py-4">No existen pedidos o reservas registrados con esos filtros.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% include "partials/pagination.html" %}
+{% endblock %}

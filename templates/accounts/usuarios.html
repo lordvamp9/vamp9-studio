@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Usuarios y Roles — vamp9 Studio{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-people-fill text-danger me-2"></i>Gestión de Usuarios y Roles</h1>
+    <p class="text-muted-v9 small mb-0">Asignación de permisos exclusiva del rol Administrador (RF06).</p>
+  </div>
+</div>
+
+<div class="v9-card p-3 p-md-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Nombre Completo</th>
+          <th>Correo</th>
+          <th>Rol Actual</th>
+          <th class="text-end">Cambiar Rol</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in usuarios %}
+        <tr>
+          <td class="fw-semibold">@{{ u.username }}</td>
+          <td>{{ u.get_full_name|default:"—" }}</td>
+          <td class="text-muted-v9">{{ u.email|default:"—" }}</td>
+          <td><span class="badge {{ u.perfil.badge_class }}">{{ u.perfil.get_rol_display }}</span></td>
+          <td class="text-end">
+            <form method="post" action="{% url 'accounts:cambiar_rol' u.pk %}" class="d-inline-flex gap-2 align-items-center">
+              {% csrf_token %}
+              <select name="rol" class="form-select form-select-sm" style="width:auto;">
+                {% for code, label in roles %}
+                  <option value="{{ code }}" {% if u.perfil.rol == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-sm btn-outline-vamp">Guardar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

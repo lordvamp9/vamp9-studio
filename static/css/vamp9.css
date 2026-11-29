@@ -1,0 +1,254 @@
+:root {
+  --v9-bg: #090b12;
+  --v9-surface: #121625;
+  --v9-surface-2: #191f33;
+  --v9-border: rgba(255, 255, 255, 0.08);
+  --v9-accent: #e11d48;
+  --v9-accent-glow: rgba(225, 29, 72, 0.35);
+  --v9-violet: #8b5cf6;
+  --v9-cyan: #06b6d4;
+  --v9-gold: #f59e0b;
+  --v9-emerald: #10b981;
+  --v9-text: #f1f5f9;
+  --v9-muted: #94a3b8;
+}
+
+body {
+  background-color: var(--v9-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(225, 29, 72, 0.14), transparent),
+    radial-gradient(ellipse 70% 45% at 85% 0%, rgba(139, 92, 246, 0.14), transparent);
+  color: var(--v9-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, .brand-font {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Navbar */
+.v9-navbar {
+  background: rgba(11, 14, 24, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--v9-border);
+}
+
+.v9-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--v9-accent), var(--v9-violet));
+  box-shadow: 0 0 18px var(--v9-accent-glow);
+  color: #fff;
+  font-weight: 700;
+}
+
+.nav-link {
+  color: var(--v9-muted) !important;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Surfaces & Cards */
+.v9-card {
+  background: var(--v9-surface);
+  border: 1px solid var(--v9-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.v9-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(225, 29, 72, 0.45);
+}
+
+.v9-hero {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(139, 92, 246, 0.16) 55%, rgba(6, 182, 212, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Buttons */
+.btn-vamp {
+  background: linear-gradient(135deg, var(--v9-accent), #be123c);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px var(--v9-accent-glow);
+}
+
+.btn-vamp:hover {
+  background: linear-gradient(135deg, #f43f5e, var(--v9-accent));
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-outline-vamp {
+  border: 1px solid rgba(225, 29, 72, 0.6);
+  color: #fda4af;
+  font-weight: 500;
+}
+
+.btn-outline-vamp:hover {
+  background: var(--v9-accent);
+  border-color: var(--v9-accent);
+  color: #fff;
+}
+
+/* KPI Icons */
+.kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.vamp-accent { background: rgba(225, 29, 72, 0.16); color: #fb7185; }
+.vamp-cyan { background: rgba(6, 182, 212, 0.16); color: #22d3ee; }
+.vamp-gold { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.vamp-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+
+/* Vinyl Placeholder Artwork */
+.vinyl-cover {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 30%, #2a1738, #0f1322 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--v9-border);
+}
+
+.vinyl-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vinyl-disc-art {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #e11d48 0 18%, #0b0d14 19% 22%, #181d2e 23% 45%, #111524 46% 65%, #1f263b 66% 100%);
+  box-shadow: 0 0 30px rgba(225, 29, 72, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spinSlow 16s linear infinite;
+}
+
+.vinyl-disc-art::after {
+  content: "";
+  width: 12%;
+  height: 12%;
+  border-radius: 50%;
+  background: #090b12;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Forms & Tables in Dark Mode */
+.form-control,
+.form-select {
+  background-color: #0d111e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--v9-text);
+  border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #101526;
+  border-color: var(--v9-accent);
+  color: #fff;
+  box-shadow: 0 0 0 0.2rem rgba(225, 29, 72, 0.22);
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--v9-text);
+  --bs-table-border-color: rgba(255, 255, 255, 0.08);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
+  --bs-table-hover-color: #fff;
+}
+
+.table thead th {
+  color: var(--v9-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom-width: 1px;
+}
+
+.text-muted-v9 {
+  color: var(--v9-muted) !important;
+}
+
+/* QR Pass */
+.qr-ticket-box {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 14px;
+  display: inline-block;
+}
+
+.audio-mini {
+  width: 100%;
+  height: 36px;
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+/* Pagination */
+.page-link {
+  background-color: var(--v9-surface-2);
+  border-color: var(--v9-border);
+  color: var(--v9-text);
+}
+
+.page-link:hover {
+  background-color: rgba(225, 29, 72, 0.25);
+  border-color: var(--v9-accent);
+  color: #fff;
+}
+
+.page-item.active .page-link {
+  background-color: var(--v9-accent);
+  border-color: var(--v9-accent);
+}
+
+/* Print QR ticket cleanly */
+@media print {
+  .no-print, nav, footer { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .v9-card { background: #fff !important; color: #000 !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+}

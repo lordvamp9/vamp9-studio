@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load studio_extras %}
+{% block title %}Showcases y Lanzamientos — vamp9{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-stars text-warning me-2"></i>Showcases &amp; Lanzamientos en Vivo</h1>
+    <p class="text-muted-v9 small mb-0">Eventos oficiales de la discografía de <strong>vamp9</strong> con pronóstico del clima en tiempo real vía Open-Meteo API.</p>
+  </div>
+  {% if perfil_usuario.es_staff_estudio %}
+    <a href="{% url 'studio:evento_crear' %}" class="btn btn-vamp btn-sm px-3"><i class="bi bi-plus-circle me-1"></i>Nuevo Showcase</a>
+  {% endif %}
+</div>
+
+<div class="row g-4">
+  {% for item in eventos_con_clima %}
+    {% with ev=item.evento clima=item.clima %}
+    <div class="col-md-6 col-lg-4">
+      <div class="v9-card v9-card-hover p-4 h-100 d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <code class="text-warning">{{ ev.codigo }}</code>
+          <span class="badge bg-info text-dark">{{ ev.get_estado_display }}</span>
+        </div>
+        <h2 class="h5 fw-bold text-white">{{ ev.titulo }}</h2>
+        <div class="small text-muted-v9 mb-2">
+          <div><i class="bi bi-calendar-event me-1 text-danger"></i>{{ ev.fecha_hora|date:"d/m/Y · H:i" }} hrs</div>
+          <div><i class="bi bi-geo-alt me-1 text-info"></i>{{ ev.ciudad }} — {{ ev.sala.nombre }}</div>
+          <div><i class="bi bi-people me-1"></i>Aforo: {{ ev.aforo_maximo }} · Entrada: {{ ev.precio_entrada_clp|clp }}</div>
+        </div>
+
+        {% if ev.disco_destacado %}
+          <div class="p-2 rounded-3 small mb-2" style="background:rgba(225,29,72,0.1); border:1px solid rgba(225,29,72,0.25);">
+            <i class="bi bi-disc-fill text-danger me-1"></i>Disco:
+            <a href="{% url 'studio:disco_detalle' ev.disco_destacado.pk %}" class="text-white fw-semibold text-decoration-none">{{ ev.disco_destacado.titulo }}</a>
+          </div>
+        {% endif %}
+
+        <!-- Clima en vivo desde Open-Meteo (API externa gratuita sin key) -->
+        <div class="p-2 rounded-3 small mb-3 d-flex justify-content-between align-items-center" style="background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.22);">
+          <span><i class="bi bi-cloud-sun-fill text-info me-1"></i>Clima {{ ev.ciudad }}</span>
+          <strong class="text-white">
+            {% if clima.temp is not None %}{{ clima.temp }}°C · {{ clima.descripcion }}{% else %}{{ clima.descripcion }}{% endif %}
+          </strong>
+        </div>
+
+        <p class="small text-muted-v9 mb-3">{{ ev.descripcion }}</p>
+
+        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+          {% if ev.disco_destacado %}
+            <a href="{% url 'studio:pedido_crear' %}?disco={{ ev.disco_destacado.pk }}" class="btn btn-sm btn-vamp">Reservar Disco</a>
+          {% else %}
+            <a href="{% url 'studio:reserva_crear' %}?sala={{ ev.sala.pk }}" class="btn btn-sm btn-outline-light">Ver Sala</a>
+          {% endif %}
+          <div class="d-flex gap-1">
+            {% if perfil_usuario.es_staff_estudio %}
+              <a href="{% url 'studio:evento_editar' ev.pk %}" class="btn btn-sm btn-outline-light"><i class="bi bi-pencil"></i></a>
+            {% endif %}
+            {% if perfil_usuario.es_admin %}
+              <a href="{% url 'studio:evento_eliminar' ev.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endwith %}
+  {% empty %}
+    <div class="col-12"><div class="v9-card p-5 text-center text-muted-v9">Aún no hay eventos showcase programados.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

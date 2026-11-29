@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load studio_extras %}
+{% block title %}Reportes y Exportación — vamp9 Studio{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-file-earmark-bar-graph-fill text-danger me-2"></i>Reportes y Exportación</h1>
+    <p class="text-muted-v9 small mb-0">Los archivos CSV, Excel y PDF exportan exactamente los mismos registros filtrados en pantalla (RF11).</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=csv" class="btn btn-sm btn-outline-light">
+      <i class="bi bi-filetype-csv me-1"></i>Exportar CSV
+    </a>
+    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=xlsx" class="btn btn-sm btn-outline-success">
+      <i class="bi bi-file-earmark-excel me-1"></i>Exportar Excel
+    </a>
+    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=pdf" class="btn btn-sm btn-vamp">
+      <i class="bi bi-file-earmark-pdf me-1"></i>Exportar PDF
+    </a>
+  </div>
+</div>
+
+<form method="get" class="v9-card p-3 mb-4">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small text-muted-v9 mb-1">Tipo de reporte</label>
+      <select name="modulo" class="form-select form-select-sm" onchange="this.form.submit()">
+        <option value="pedidos" {% if modulo == 'pedidos' %}selected{% endif %}>Pedidos / Preventas de Discos</option>
+        <option value="reservas" {% if modulo == 'reservas' %}selected{% endif %}>Reservas de Estudio</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-muted-v9 mb-1">Estado</label>
+      <select name="estado" class="form-select form-select-sm">
+        <option value="">Todos los estados</option>
+        {% for code, label in estados_disponibles %}
+          <option value="{{ code }}" {% if estado == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted-v9 mb-1">Desde</label>
+      <input type="date" name="fecha_desde" value="{{ fecha_desde }}" class="form-control form-control-sm">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted-v9 mb-1">Hasta</label>
+      <input type="date" name="fecha_hasta" value="{{ fecha_hasta }}" class="form-control form-control-sm">
+    </div>
+    <div class="col-md-2 d-flex gap-1">
+      <button type="submit" class="btn btn-vamp btn-sm flex-grow-1">Aplicar</button>
+      <a href="{% url 'studio:reportes' %}?modulo={{ modulo }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-x-lg"></i></a>
+    </div>
+  </div>
+</form>
+
+<div class="v9-card p-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h2 class="h5 fw-bold mb-0">{{ titulo }}</h2>
+    <div class="d-flex gap-3 small">
+      <span>Registros: <strong class="text-white">{{ total_registros }}</strong></span>
+      <span>Monto acumulado: <strong class="text-danger">{{ total_monto|clp }}</strong></span>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover table-sm align-middle mb-0">
+      <thead>
+        <tr>
+          {% for h in headers %}<th>{{ h }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for fila in filas %}
+          <tr>
+            {% for col in fila %}
+              <td class="{% if forloop.last %}fw-bold text-end{% endif %}">
+                {% if forloop.last %}{{ col|clp }}{% else %}{{ col }}{% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% empty %}
+          <tr><td colspan="{{ headers|length }}" class="text-center text-muted-v9 py-4">Sin datos para los filtros seleccionados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

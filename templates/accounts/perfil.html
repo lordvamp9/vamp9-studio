@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Mi Perfil — vamp9 Studio{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="v9-card p-4 text-center">
+      <div class="v9-brand-mark mx-auto mb-3" style="width:72px;height:72px;font-size:2rem;">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <h1 class="h4 fw-bold mb-1">{{ user.get_full_name|default:user.username }}</h1>
+      <div class="text-muted-v9 small mb-3">@{{ user.username }} · {{ user.email }}</div>
+      <span class="badge {{ perfil.badge_class }} px-3 py-2 fs-6 mb-3">
+        <i class="bi bi-shield-check me-1"></i>Rol: {{ perfil.get_rol_display }}
+      </span>
+      {% if perfil.nombre_artistico %}
+        <div class="small text-muted-v9 mb-3"><i class="bi bi-music-note-beamed me-1 text-danger"></i>{{ perfil.nombre_artistico }}</div>
+      {% endif %}
+      <hr class="border-secondary border-opacity-25">
+      <div class="d-grid gap-2">
+        <a href="{% url 'accounts:cambiar_password' %}" class="btn btn-outline-light btn-sm">
+          <i class="bi bi-key-fill me-2"></i>Cambiar Contraseña
+        </a>
+        <a href="{% url 'studio:pedido_lista' %}" class="btn btn-outline-vamp btn-sm">
+          <i class="bi bi-bag-heart me-2"></i>Mis Pedidos de Discos
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="v9-card p-4">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-pencil-square text-danger me-2"></i>Editar Información Personal</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Nombre *</label>
+            {{ form.first_name }}
+            {% for err in form.first_name.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Apellido *</label>
+            {{ form.last_name }}
+            {% for err in form.last_name.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Correo electrónico *</label>
+            {{ form.email }}
+            {% for err in form.email.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Nombre artístico / Banda</label>
+            {{ form.nombre_artistico }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Teléfono</label>
+            {{ form.telefono }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Ciudad</label>
+            {{ form.ciudad }}
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">Biografía / Preferencias musicales</label>
+            {{ form.biografia }}
+          </div>
+        </div>
+        <div class="mt-4 d-flex justify-content-end">
+          <button type="submit" class="btn btn-vamp px-4"><i class="bi bi-save me-2"></i>Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

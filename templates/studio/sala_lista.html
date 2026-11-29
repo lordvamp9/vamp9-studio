@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load studio_extras %}
+{% block title %}Salas de Estudio — vamp9 Studio{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-soundwave text-info me-2"></i>Salas de Grabación &amp; Ensayo</h1>
+    <p class="text-muted-v9 small mb-0">Espacios equipados de <strong>vamp9 Studio</strong> disponibles por bloques de 2 horas.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'studio:reserva_crear' %}" class="btn btn-vamp btn-sm px-3"><i class="bi bi-calendar-plus me-1"></i>Reservar Bloque</a>
+    {% if perfil_usuario.es_admin %}
+      <a href="{% url 'studio:sala_crear' %}" class="btn btn-outline-light btn-sm px-3"><i class="bi bi-plus-circle me-1"></i>Nueva Sala</a>
+    {% endif %}
+  </div>
+</div>
+
+<form method="get" class="v9-card p-3 mb-4">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label small text-muted-v9 mb-1">Buscar sala, código o equipamiento</label>
+      <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Ej. SSL, Neumann, Showcase...">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-muted-v9 mb-1">Tipo</label>
+      <select name="tipo" class="form-select form-select-sm">
+        <option value="">Todos</option>
+        {% for code, label in tipos %}
+          <option value="{{ code }}" {% if tipo == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted-v9 mb-1">Estado</label>
+      <select name="estado" class="form-select form-select-sm">
+        <option value="">Todos</option>
+        {% for code, label in estados %}
+          <option value="{{ code }}" {% if estado == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-flex gap-1">
+      <button type="submit" class="btn btn-vamp btn-sm flex-grow-1">Filtrar</button>
+      <a href="{% url 'studio:sala_lista' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-x-lg"></i></a>
+    </div>
+  </div>
+</form>
+
+<div class="row g-4">
+  {% for sala in page_obj %}
+    <div class="col-md-6 col-lg-4">
+      <div class="v9-card v9-card-hover p-4 h-100 d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <code class="text-info">{{ sala.codigo }}</code>
+          <span class="badge {% if sala.esta_disponible %}bg-success{% else %}bg-warning text-dark{% endif %}">
+            {{ sala.get_estado_display }}
+          </span>
+        </div>
+        <h2 class="h5 fw-bold text-white">{{ sala.nombre }}</h2>
+        <div class="small text-muted-v9 mb-2">
+          <i class="bi bi-tag me-1"></i>{{ sala.get_tipo_display }} ·
+          <i class="bi bi-people ms-1 me-1"></i>Máx. {{ sala.capacidad_personas }} personas
+        </div>
+        <p class="small text-light opacity-75 mb-2"><i class="bi bi-sliders text-danger me-1"></i>{{ sala.equipamiento_destacado }}</p>
+        <p class="small text-muted-v9 mb-3">{{ sala.descripcion }}</p>
+
+        <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fs-5 fw-bold text-white">{{ sala.tarifa_bloque_clp|clp }}</div>
+            <div class="small text-muted-v9">{{ sala.tarifa_bloque_clp|a_usd:indicadores.dolar }} / bloque</div>
+          </div>
+          <div class="d-flex gap-1">
+            {% if sala.esta_disponible %}
+              <a href="{% url 'studio:reserva_crear' %}?sala={{ sala.pk }}" class="btn btn-sm btn-vamp">Reservar</a>
+            {% else %}
+              <span class="badge bg-secondary align-self-center">No disponible</span>
+            {% endif %}
+            {% if perfil_usuario.es_admin %}
+              <a href="{% url 'studio:sala_editar' sala.pk %}" class="btn btn-sm btn-outline-light" title="Editar"><i class="bi bi-pencil"></i></a>
+              <a href="{% url 'studio:sala_eliminar' sala.pk %}" class="btn btn-sm btn-outline-danger" title="Eliminar"><i class="bi bi-trash"></i></a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12"><div class="v9-card p-5 text-center text-muted-v9">No se encontraron salas con esos filtros.</div></div>
+  {% endfor %}
+</div>
+
+{% include "partials/pagination.html" %}
+{% endblock %}

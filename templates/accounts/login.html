@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión — vamp9 Studio & Discografía{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center py-4 g-4">
+  <div class="col-lg-5">
+    <div class="v9-card p-4 p-md-5">
+      <div class="text-center mb-4">
+        <span class="v9-brand-mark mb-3 mx-auto" style="width:52px;height:52px;font-size:1.5rem;"><i class="bi bi-vinyl-fill"></i></span>
+        <h1 class="h3 fw-bold mb-1">Iniciar Sesión</h1>
+        <p class="text-muted-v9 small mb-0">Accede para comprar o reservar discos de <strong>vamp9</strong> y agendar sesiones de estudio.</p>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2 small">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{{ form.username.label }}</label>
+          {{ form.username }}
+        </div>
+        <div class="mb-4">
+          <label class="form-label small fw-semibold">{{ form.password.label }}</label>
+          {{ form.password }}
+        </div>
+        <button type="submit" class="btn btn-vamp w-100 py-2">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Entrar al Sistema
+        </button>
+      </form>
+
+      <div class="text-center mt-4 small text-muted-v9">
+        ¿Nuevo fan o artista? <a href="{% url 'accounts:register' %}" class="text-danger fw-semibold text-decoration-none">Crear cuenta de Cliente</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="v9-card p-4">
+      <h2 class="h6 fw-bold text-uppercase text-danger mb-3"><i class="bi bi-key-fill me-2"></i>Cuentas de Demostración (3 Roles)</h2>
+      <p class="small text-muted-v9">Usa cualquiera de estas cuentas precargadas para validar permisos y funcionalidades diferenciadas:</p>
+      <div class="d-grid gap-2 small">
+        <div class="p-3 rounded-3" style="background: rgba(225,29,72,0.08); border: 1px solid rgba(225,29,72,0.25);">
+          <div class="d-flex justify-content-between"><strong class="text-white">Administrador</strong><span class="badge bg-danger">ADMIN</span></div>
+          <div class="text-muted-v9 mt-1">Usuario: <code class="text-white">admin_vamp9</code> · Clave: <code class="text-white">Vamp9Admin2026!</code></div>
+        </div>
+        <div class="p-3 rounded-3" style="background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25);">
+          <div class="d-flex justify-content-between"><strong class="text-white">Productor / Staff</strong><span class="badge bg-warning text-dark">PRODUCTOR</span></div>
+          <div class="text-muted-v9 mt-1">Usuario: <code class="text-white">productor_vamp9</code> · Clave: <code class="text-white">Vamp9Prod2026!</code></div>
+        </div>
+        <div class="p-3 rounded-3" style="background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.25);">
+          <div class="d-flex justify-content-between"><strong class="text-white">Cliente / Artista</strong><span class="badge bg-info text-dark">CLIENTE</span></div>
+          <div class="text-muted-v9 mt-1">Usuario: <code class="text-white">cliente_vamp9</code> · Clave: <code class="text-white">Vamp9Cliente2026!</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

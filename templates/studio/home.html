@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load studio_extras %}
+{% block title %}vamp9 Studio & Discografía — Estudio de Grabación y Tienda Oficial{% endblock %}
+{% block content %}
+<section class="v9-hero p-4 p-md-5 mb-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-50 px-3 py-2 mb-3">
+        <i class="bi bi-soundwave me-1"></i>ESTUDIO DE GRABACIÓN · DISCOGRAFÍA OFICIAL · SHOWCASES
+      </span>
+      <h1 class="display-5 fw-bold text-white mb-3">
+        El sonido de <span class="text-danger">vamp9</span> en estudio y en tu colección.
+      </h1>
+      <p class="lead text-muted-v9 mb-4">
+        Inicia sesión para <strong>comprar o pedir reservas de preventa</strong> de la discografía oficial de <strong>vamp9</strong>, agendar bloques en nuestras salas de grabación y acceder a comprobantes digitales con código QR.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        {% if user.is_authenticated %}
+          <a href="{% url 'studio:disco_lista' %}" class="btn btn-vamp btn-lg px-4">
+            <i class="bi bi-disc-fill me-2"></i>Explorar Discografía
+          </a>
+          <a href="{% url 'studio:reserva_crear' %}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-mic-fill me-2"></i>Reservar Estudio
+          </a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-vamp btn-lg px-4">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+          </a>
+          <a href="{% url 'accounts:register' %}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-person-plus me-2"></i>Crear Cuenta Gratis
+          </a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="v9-card p-4">
+        <div class="row g-3 text-center">
+          <div class="col-6">
+            <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.04);">
+              <div class="fs-2 fw-bold text-white">{{ total_discos }}</div>
+              <div class="small text-muted-v9">Ediciones vamp9</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.04);">
+              <div class="fs-2 fw-bold text-danger">{{ total_salas }}</div>
+              <div class="small text-muted-v9">Salas &amp; Escenario</div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background:rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.22);">
+              <div class="text-start">
+                <div class="small text-info fw-semibold"><i class="bi bi-currency-exchange me-1"></i>Indicadores en vivo</div>
+                <div class="small text-muted-v9">{{ indicadores.fuente }}</div>
+              </div>
+              <div class="text-end small">
+                <div><strong>USD:</strong> {{ indicadores.dolar|clp }}</div>
+                <div><strong>UF:</strong> {{ indicadores.uf|clp }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <h2 class="h4 fw-bold mb-1"><i class="bi bi-vinyl-fill text-danger me-2"></i>Discografía Destacada de vamp9</h2>
+      <p class="text-muted-v9 small mb-0">Vinilos, CDs, Casetes y Boxsets en preventa disponibles al iniciar sesión.</p>
+    </div>
+    {% if user.is_authenticated %}
+      <a href="{% url 'studio:disco_lista' %}" class="btn btn-sm btn-outline-vamp">Ver catálogo completo</a>
+    {% else %}
+      <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-outline-vamp">Inicia sesión para comprar/reservar</a>
+    {% endif %}
+  </div>
+  <div class="row g-4">
+    {% for disco in discos_destacados %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="v9-card v9-card-hover h-100 p-3 d-flex flex-column">
+          <div class="vinyl-cover mb-3">
+            {% if disco.portada_url %}
+              <img src="{{ disco.portada_url }}" alt="{{ disco.titulo }}">
+            {% else %}
+              <div class="vinyl-disc-art"></div>
+            {% endif %}
+            <span class="position-absolute top-0 start-0 m-2 badge {% if disco.es_preventa %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+              {% if disco.es_preventa %}Preventa{% else %}{{ disco.get_formato_display }}{% endif %}
+            </span>
+          </div>
+          <div class="small text-muted-v9">{{ disco.genero }} · {{ disco.anio_lanzamiento }}</div>
+          <h3 class="h6 fw-bold text-white mt-1">{{ disco.titulo }}</h3>
+          <div class="mt-auto pt-2 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-bold text-white">{{ disco.precio_clp|clp }}</div>
+              <div class="small text-muted-v9">{{ disco.precio_clp|a_usd:indicadores.dolar }}</div>
+            </div>
+            {% if user.is_authenticated %}
+              <a href="{% url 'studio:pedido_crear' %}?disco={{ disco.pk }}" class="btn btn-sm btn-vamp">
+                {% if disco.es_preventa %}Reservar{% else %}Comprar{% endif %}
+              </a>
+            {% else %}
+              <a href="{% url 'accounts:login' %}?next={% url 'studio:pedido_crear' %}%3Fdisco%3D{{ disco.pk }}" class="btn btn-sm btn-outline-light">Pedir</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="row g-4">
+  <div class="col-lg-6">
+    <div class="v9-card p-4 h-100">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-soundwave text-info me-2"></i>Salas de Grabación &amp; Ensayo</h2>
+      <div class="d-grid gap-3">
+        {% for sala in salas_destacadas %}
+          <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background:rgba(255,255,255,0.03); border:1px solid var(--v9-border);">
+            <div>
+              <div class="fw-semibold text-white">{{ sala.nombre }}</div>
+              <div class="small text-muted-v9">{{ sala.get_tipo_display }} · Hasta {{ sala.capacidad_personas }} personas</div>
+            </div>
+            <div class="text-end">
+              <div class="fw-bold text-info">{{ sala.tarifa_bloque_clp|clp }}</div>
+              <div class="small text-muted-v9">bloque 2h</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="v9-card p-4 h-100">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-stars text-warning me-2"></i>Próximos Showcases &amp; Lanzamientos</h2>
+      <div class="d-grid gap-3">
+        {% for ev in eventos_proximos %}
+          <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background:rgba(255,255,255,0.03); border:1px solid var(--v9-border);">
+            <div>
+              <div class="fw-semibold text-white">{{ ev.titulo }}</div>
+              <div class="small text-muted-v9"><i class="bi bi-geo-alt me-1"></i>{{ ev.ciudad }} · {{ ev.fecha_hora|date:"d/m/Y H:i" }}</div>
+            </div>
+            <span class="badge bg-warning text-dark">Aforo {{ ev.aforo_maximo }}</span>
+          </div>
+        {% empty %}
+          <p class="text-muted-v9 small mb-0">No hay showcases programados por el momento.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load studio_extras %}
+{% block title %}Dashboard — vamp9 Studio & Discografía{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Panel Principal — vamp9 Studio</h1>
+    <p class="text-muted-v9 small mb-0">
+      Sesión activa como <strong>{{ user.get_full_name|default:user.username }}</strong> ·
+      <span class="badge {{ perfil.badge_class }}">{{ perfil.get_rol_display }}</span>
+    </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'studio:pedido_crear' %}" class="btn btn-vamp btn-sm px-3">
+      <i class="bi bi-bag-plus me-1"></i>Comprar / Reservar Disco
+    </a>
+    <a href="{% url 'studio:reserva_crear' %}" class="btn btn-outline-light btn-sm px-3">
+      <i class="bi bi-calendar-plus me-1"></i>Agendar Estudio
+    </a>
+    {% if perfil.es_staff_estudio %}
+      <a href="{% url 'studio:reportes' %}" class="btn btn-outline-info btn-sm px-3">
+        <i class="bi bi-file-earmark-bar-graph me-1"></i>Reportes
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- 4 Indicadores KPI dinámicos desde BD (RF08) -->
+<div class="row g-3 mb-4">
+  {% for kpi in kpis %}
+    <div class="col-sm-6 col-xl-3">
+      <div class="v9-card p-3 p-md-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted-v9 fw-semibold">{{ kpi.titulo }}</div>
+            <div class="fs-3 fw-bold text-white mt-1">
+              {% if kpi.es_moneda %}{{ kpi.valor|clp }}{% else %}{{ kpi.valor }}{% endif %}
+            </div>
+            <div class="small text-muted-v9 mt-1">{{ kpi.subtitulo }}</div>
+          </div>
+          <span class="kpi-icon {{ kpi.color }}"><i class="bi {{ kpi.icono }}"></i></span>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Gráficos Chart.js dinámicos (RF08) -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="v9-card p-4 h-100">
+      <h2 class="h6 fw-bold mb-3"><i class="bi bi-pie-chart-fill text-danger me-2"></i>Pedidos y Preventas de Discos por Estado</h2>
+      <div style="height: 260px;">
+        <canvas id="chartPedidos"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="v9-card p-4 h-100">
+      <h2 class="h6 fw-bold mb-3"><i class="bi bi-bar-chart-fill text-info me-2"></i>{{ chart_salas.titulo }}</h2>
+      <div style="height: 260px;">
+        <canvas id="chartSalas"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Resumen reciente (RF08) -->
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="v9-card p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold mb-0"><i class="bi bi-disc-fill text-warning me-2"></i>Pedidos / Reservas de Discos Recientes</h2>
+        <a href="{% url 'studio:pedido_lista' %}" class="small text-danger text-decoration-none">Ver todos</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr><th>Código</th><th>Disco</th><th>Estado</th><th class="text-end">Total</th></tr>
+          </thead>
+          <tbody>
+            {% for p in ultimos_pedidos %}
+              <tr>
+                <td><a href="{% url 'studio:pedido_detalle' p.pk %}" class="text-white fw-semibold text-decoration-none">{{ p.codigo_pedido }}</a></td>
+                <td class="small">{{ p.disco.titulo|truncatechars:28 }} (x{{ p.cantidad }})</td>
+                <td><span class="badge {{ p.badge_class }}">{{ p.get_estado_display }}</span></td>
+                <td class="text-end small fw-semibold">{{ p.total_clp|clp }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-center text-muted-v9 py-3">Aún no hay pedidos registrados.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="v9-card p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold mb-0"><i class="bi bi-clock-history text-info me-2"></i>Actividad Reciente del Sistema</h2>
+        {% if perfil.es_staff_estudio %}
+          <a href="{% url 'studio:historial' %}" class="small text-info text-decoration-none">Auditoría completa</a>
+        {% endif %}
+      </div>
+      <div class="d-grid gap-2">
+        {% for act in actividades %}
+          <div class="p-2 rounded-3 small d-flex justify-content-between align-items-start gap-2" style="background:rgba(255,255,255,0.03);">
+            <div>
+              <span class="badge {{ act.badge_class }} me-1">{{ act.get_accion_display }}</span>
+              <span class="text-white">{{ act.detalle|truncatechars:85 }}</span>
+            </div>
+            <span class="text-muted-v9 text-nowrap">{{ act.fecha_hora|date:"d/m H:i" }}</span>
+          </div>
+        {% empty %}
+          <div class="text-muted-v9 small">Sin actividades registradas todavía.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ chart_pedidos|json_script:"chart-pedidos-data" }}
+{{ chart_salas|json_script:"chart-salas-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  const pedidosData = JSON.parse(document.getElementById("chart-pedidos-data").textContent);
+  const salasData = JSON.parse(document.getElementById("chart-salas-data").textContent);
+
+  Chart.defaults.color = "#94a3b8";
+  Chart.defaults.borderColor = "rgba(255,255,255,0.08)";
+
+  new Chart(document.getElementById("chartPedidos"), {
+    type: "doughnut",
+    data: {
+      labels: pedidosData.labels,
+      datasets: [{
+        data: pedidosData.data,
+        backgroundColor: ["#f59e0b", "#06b6d4", "#8b5cf6", "#10b981", "#64748b"],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom" } }
+    }
+  });
+
+  new Chart(document.getElementById("chartSalas"), {
+    type: "bar",
+    data: {
+      labels: salasData.labels,
+      datasets: [{
+        label: "Reservas",
+        data: salasData.data,
+        backgroundColor: "rgba(225, 29, 72, 0.78)",
+        borderColor: "#fb7185",
+        borderWidth: 1,
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+</script>
+{% endblock %}
