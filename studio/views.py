@@ -134,10 +134,10 @@ def dashboard_view(request):
             "color": "vamp-gold",
         },
         {
-            "titulo": "Ingresos Activos (CLP)" if es_staff else "Total Mis Solicitudes",
+            "titulo": "Ingresos Activos (CLP)" if es_staff else "Total Mis Solicitudes (CLP)",
             "valor": total_ingresos,
             "es_moneda": True,
-            "subtitulo": f"≈ US${total_ingresos / indicadores['dolar']:,.2f} ({indicadores['fuente']})",
+            "subtitulo": "Pesos chilenos (CLP) en solicitudes activas",
             "icono": "bi-cash-stack",
             "color": "vamp-emerald",
         },

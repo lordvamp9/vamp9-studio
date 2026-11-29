@@ -18,11 +18,14 @@
   --v9-text: #1d1d1f;
   --v9-text-secondary: #6e6e73;
   --v9-text-tertiary: #86868b;
-  --v9-accent: #fa243c;
-  --v9-accent-hover: #d91b31;
-  --v9-accent-soft: rgba(250, 36, 60, 0.10);
-  --v9-blue: #0071e3;
-  --v9-blue-soft: rgba(0, 113, 227, 0.10);
+  --v9-accent: #5b3df5;
+  --v9-accent-hover: #4628d9;
+  --v9-accent-blue: #2563eb;
+  --v9-accent-gradient: linear-gradient(135deg, #6d28d9 0%, #4f46e5 52%, #2563eb 100%);
+  --v9-accent-gradient-hover: linear-gradient(135deg, #5b21b6 0%, #4338ca 52%, #1d4ed8 100%);
+  --v9-accent-soft: rgba(91, 61, 245, 0.10);
+  --v9-blue: #2563eb;
+  --v9-blue-soft: rgba(37, 99, 235, 0.11);
   --v9-amber: #b45309;
   --v9-amber-soft: rgba(245, 158, 11, 0.14);
   --v9-green: #15803d;
@@ -48,11 +51,14 @@
   --v9-text: #f5f5f7;
   --v9-text-secondary: #a1a1a6;
   --v9-text-tertiary: #6e6e73;
-  --v9-accent: #fa2d48;
-  --v9-accent-hover: #ff455f;
-  --v9-accent-soft: rgba(250, 45, 72, 0.16);
-  --v9-blue: #2997ff;
-  --v9-blue-soft: rgba(41, 151, 255, 0.16);
+  --v9-accent: #8165ff;
+  --v9-accent-hover: #967eff;
+  --v9-accent-blue: #3b82f6;
+  --v9-accent-gradient: linear-gradient(135deg, #7c3aed 0%, #6366f1 52%, #3b82f6 100%);
+  --v9-accent-gradient-hover: linear-gradient(135deg, #8b5cf6 0%, #818cf8 52%, #60a5fa 100%);
+  --v9-accent-soft: rgba(129, 101, 255, 0.18);
+  --v9-blue: #3b82f6;
+  --v9-blue-soft: rgba(59, 130, 246, 0.18);
   --v9-amber: #fbbf24;
   --v9-amber-soft: rgba(251, 191, 36, 0.16);
   --v9-green: #34d399;
@@ -151,15 +157,25 @@ a:hover {
 }
 
 .v9-brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: linear-gradient(145deg, #fa243c, #fb5c74);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--v9-accent-gradient);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(250, 36, 60, 0.28);
+  box-shadow: 0 3px 12px rgba(91, 61, 245, 0.30);
+}
+
+.v9-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--v9-border-strong);
+  box-shadow: 0 3px 12px rgba(91, 61, 245, 0.28);
 }
 
 .v9-header-link {
@@ -398,7 +414,7 @@ a:hover {
 }
 
 .v9-cover-badge-accent {
-  background: rgba(250, 36, 60, 0.92);
+  background: var(--v9-accent-gradient);
   color: #ffffff;
 }
 
@@ -429,20 +445,20 @@ a:hover {
    Buttons
    ========================================================================== */
 .btn-vamp {
-  background: var(--v9-accent);
+  background: var(--v9-accent-gradient);
   border: 1px solid transparent;
   color: #ffffff;
   font-weight: 600;
   border-radius: 999px;
   padding-inline: 18px;
-  transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+  transition: background 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
 }
 
 .btn-vamp:hover,
 .btn-vamp:focus {
-  background: var(--v9-accent-hover);
+  background: var(--v9-accent-gradient-hover);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(250, 36, 60, 0.28);
+  box-shadow: 0 6px 20px rgba(91, 61, 245, 0.32);
 }
 
 .btn-v9-secondary {

@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}vamp9 studio &amp; discografía{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'img/brand/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/brand/apple-touch-icon.png' %}">
   <script>
     (function () {
       var saved = localStorage.getItem("vamp9_theme") || "light";
@@ -31,9 +33,7 @@
           </button>
         {% endif %}
         <a class="v9-brand" href="{% url 'studio:home' %}">
-          <span class="v9-brand-mark">
-            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-music"></use></svg>
-          </span>
+          <img src="{% static 'img/brand/vamp9-icon.webp' %}" alt="vamp9" class="v9-brand-icon">
           <span>vamp9 <span class="fw-normal v9-muted">studio &amp; discografía</span></span>
         </a>
         <a class="v9-header-link" href="{% url 'api:root' %}" target="_blank" rel="noopener">
@@ -105,7 +105,10 @@
     <!-- Drawer móvil estilo Apple Music -->
     <div class="offcanvas offcanvas-start v9-offcanvas no-print" tabindex="-1" id="mobileSidebar" style="width:270px;">
       <div class="offcanvas-header border-bottom" style="border-color: var(--v9-border) !important;">
-        <span class="fw-semibold v9-text">vamp9 studio</span>
+        <span class="d-inline-flex align-items-center gap-2 fw-semibold v9-text">
+          <img src="{% static 'img/brand/vamp9-icon.webp' %}" alt="vamp9" width="24" height="24" class="rounded-2 object-fit-cover">
+          vamp9 studio
+        </span>
         <button type="button" class="v9-icon-btn" data-bs-dismiss="offcanvas" aria-label="Cerrar">
           <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-x"></use></svg>
         </button>
@@ -169,8 +172,9 @@
 
   <footer class="v9-footer py-4 mt-auto no-print">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
-      <div>
-        <strong class="v9-text">vamp9 studio &amp; discografía</strong> · Django + DRF · TI3041
+      <div class="d-inline-flex align-items-center gap-2">
+        <img src="{% static 'img/brand/vamp9-icon.webp' %}" alt="vamp9" width="20" height="20" class="rounded-1 object-fit-cover">
+        <span><strong class="v9-text">vamp9 studio &amp; discografía</strong> · Django + DRF · TI3041</span>
       </div>
       <div class="d-flex align-items-center gap-3">
         <a href="{% url 'api:root' %}" class="v9-muted text-decoration-none d-inline-flex align-items-center gap-1" target="_blank">

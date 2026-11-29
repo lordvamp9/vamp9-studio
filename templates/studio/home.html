@@ -57,18 +57,13 @@
         </div>
         <div class="v9-card-subtle p-3 d-flex justify-content-between align-items-center">
           <div class="d-flex align-items-center gap-2 text-start">
-            <span class="v9-kpi-icon v9-kpi-blue" style="width:36px;height:36px;">
-              <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-dollar"></use></svg>
-            </span>
+            <img src="{% static 'img/brand/vamp9-icon.webp' %}" alt="vamp9" width="38" height="38" class="rounded-3 object-fit-cover">
             <div>
-              <div class="small fw-semibold v9-text">Referencia en vivo</div>
-              <div class="v9-muted" style="font-size:0.75rem;">{{ indicadores.fuente }}</div>
+              <div class="small fw-semibold v9-text">Precios oficiales en CLP</div>
+              <div class="v9-muted" style="font-size:0.75rem;">Retiro en estudio o despacho · Pase QR incluido</div>
             </div>
           </div>
-          <div class="text-end small">
-            <div class="v9-text"><strong>USD</strong> {{ indicadores.dolar|clp }}</div>
-            <div class="v9-muted"><strong>UF</strong> {{ indicadores.uf|clp }}</div>
-          </div>
+          <span class="v9-pill">CLP</span>
         </div>
       </div>
     </div>
@@ -120,8 +115,7 @@
               <p class="small v9-muted mb-4">{{ disco.descripcion|truncatechars:125 }}</p>
               <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
                 <div>
-                  <div class="fs-5 fw-bold v9-text">{{ disco.precio_clp|clp }}</div>
-                  <div class="small v9-muted">{{ disco.precio_clp|a_usd:indicadores.dolar }}</div>
+                  <div class="fs-5 fw-bold v9-text">{{ disco.precio_clp|clp }} <span class="small fw-normal v9-muted">CLP</span></div>
                 </div>
                 {% if user.is_authenticated %}
                   <a href="{% url 'studio:pedido_crear' %}?disco={{ disco.pk }}" class="btn btn-sm btn-vamp px-3 py-2">
