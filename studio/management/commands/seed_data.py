@@ -35,22 +35,22 @@ class Command(BaseCommand):
             (
                 "productor_vamp9",
                 "Vamp9Prod2026!",
-                "Matías",
-                "Araya",
+                "Matias",
+                "Aravena",
                 "productor@vamp9.cl",
                 PerfilUsuario.ROL_PRODUCTOR,
-                "Mati Beats / Ingeniero",
+                "Matias Aravena / Productor",
                 True,
                 False,
             ),
             (
                 "cliente_vamp9",
                 "Vamp9Cliente2026!",
-                "Sofía",
-                "Muñoz",
+                "Pia",
+                "Duran",
                 "cliente@vamp9.cl",
                 PerfilUsuario.ROL_CLIENTE,
-                "Luna Nocturna",
+                "Pia Duran",
                 False,
                 False,
             ),
@@ -71,6 +71,11 @@ class Command(BaseCommand):
             if created:
                 user.set_password(pwd)
                 user.save()
+            else:
+                if user.first_name != fn or user.last_name != ln:
+                    user.first_name = fn
+                    user.last_name = ln
+                    user.save(update_fields=["first_name", "last_name"])
             perfil, _ = PerfilUsuario.objects.get_or_create(user=user)
             perfil.rol = rol
             perfil.nombre_artistico = artistico
@@ -372,7 +377,7 @@ class Command(BaseCommand):
                     PedidoDisco.ENTREGA_DESPACHO,
                     "Av. Manso de Velasco 450, Curicó",
                     PedidoDisco.ESTADO_PENDIENTE,
-                    "Reserva de preventa con dedicatoria para Sofía.",
+                    "Reserva de preventa con dedicatoria para Pia.",
                 ),
                 (
                     users_map["cliente_vamp9"],

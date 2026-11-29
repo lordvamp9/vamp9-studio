@@ -62,10 +62,10 @@ class Vamp9StudioEndToEndTests(TestCase):
         resp_post = self.client.post(
             reverse("accounts:perfil"),
             {
-                "first_name": "Sofía",
-                "last_name": "Muñoz",
+                "first_name": "Pia",
+                "last_name": "Duran",
                 "email": "cliente@vamp9.cl",
-                "nombre_artistico": "Luna Vamp9",
+                "nombre_artistico": "Pia Vamp9",
                 "telefono": "+56 9 1111 2222",
                 "ciudad": "Curicó",
                 "biografia": "Fan oficial",
@@ -73,7 +73,7 @@ class Vamp9StudioEndToEndTests(TestCase):
         )
         self.assertEqual(resp_post.status_code, 302)
         self.cliente.refresh_from_db()
-        self.assertEqual(self.cliente.perfil.nombre_artistico, "Luna Vamp9")
+        self.assertEqual(self.cliente.perfil.nombre_artistico, "Pia Vamp9")
 
     # RF04 + RF10: Compra de disco descuenta stock y cancelar lo restaura; preventa validada
     def test_reglas_negocio_pedido_disco_stock_y_estados(self):
