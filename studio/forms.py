@@ -61,7 +61,7 @@ class DiscoForm(forms.ModelForm):
             "es_preventa": forms.CheckboxInput(attrs={"class": "form-check-input"}),
             "activo": forms.CheckboxInput(attrs={"class": "form-check-input"}),
             "track_destacado": forms.TextInput(attrs={"class": "form-control", "placeholder": "Nombre del single principal"}),
-            "portada_url": forms.URLInput(attrs={"class": "form-control", "placeholder": "https://... (puedes autocompletar con iTunes)"}),
+            "portada_url": forms.TextInput(attrs={"class": "form-control", "placeholder": "https://... o /static/img/covers/..."}),
             "preview_audio_url": forms.URLInput(attrs={"class": "form-control", "placeholder": "URL MP3/M4A 30s (autocompletable con iTunes)"}),
             "descripcion": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
         }

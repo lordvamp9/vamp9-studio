@@ -102,7 +102,9 @@ class Disco(models.Model):
         default=False,
         verbose_name="Disponible en modalidad Preventa / Reserva",
     )
-    portada_url = models.URLField(blank=True, verbose_name="URL de portada")
+    portada_url = models.CharField(
+        max_length=500, blank=True, verbose_name="URL o ruta de portada"
+    )
     preview_audio_url = models.URLField(
         blank=True, verbose_name="URL preview de audio (30s)"
     )
