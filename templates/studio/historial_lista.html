@@ -1,19 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Historial de Operaciones — vamp9 Studio{% endblock %}
+{% load static %}
+{% block title %}Historial de Operaciones — vamp9 studio{% endblock %}
 {% block content %}
 <div class="mb-4">
-  <h1 class="h3 fw-bold mb-1"><i class="bi bi-clock-history text-info me-2"></i>Historial de Operaciones (Auditoría)</h1>
-  <p class="text-muted-v9 small mb-0">Registro automático de creaciones, ediciones, eliminaciones, cambios de estado e ingresos vía API REST (RF12).</p>
+  <h1 class="h2 fw-bold mb-1">Historial de Operaciones</h1>
+  <p class="v9-muted small mb-0">Auditoría automática de creaciones, ediciones, eliminaciones, cambios de estado e ingresos vía API REST (RF12).</p>
 </div>
 
 <form method="get" class="v9-card p-3 mb-4">
   <div class="row g-2 align-items-end">
     <div class="col-md-5">
-      <label class="form-label small text-muted-v9 mb-1">Buscar usuario, código o detalle</label>
+      <label class="form-label small v9-muted mb-1">Buscar usuario, código o detalle</label>
       <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Ej. admin_vamp9, V9-DSC, API...">
     </div>
     <div class="col-md-3">
-      <label class="form-label small text-muted-v9 mb-1">Tipo de operación</label>
+      <label class="form-label small v9-muted mb-1">Tipo de operación</label>
       <select name="accion" class="form-select form-select-sm">
         <option value="">Todas</option>
         {% for code, label in acciones %}
@@ -22,7 +23,7 @@
       </select>
     </div>
     <div class="col-md-2">
-      <label class="form-label small text-muted-v9 mb-1">Entidad</label>
+      <label class="form-label small v9-muted mb-1">Entidad</label>
       <select name="entidad" class="form-select form-select-sm">
         <option value="">Todas</option>
         {% for ent in entidades %}
@@ -32,7 +33,9 @@
     </div>
     <div class="col-md-2 d-flex gap-1">
       <button type="submit" class="btn btn-vamp btn-sm flex-grow-1">Filtrar</button>
-      <a href="{% url 'studio:historial' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-x-lg"></i></a>
+      <a href="{% url 'studio:historial' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-x"></use></svg>
+      </a>
     </div>
   </div>
 </form>
@@ -53,15 +56,15 @@
       <tbody>
         {% for reg in page_obj %}
           <tr>
-            <td class="small text-muted-v9 text-nowrap">{{ reg.fecha_hora|date:"d/m/Y H:i:s" }}</td>
-            <td class="small fw-semibold">{% if reg.usuario %}@{{ reg.usuario.username }}{% else %}<span class="text-info">API Pública</span>{% endif %}</td>
+            <td class="small v9-muted text-nowrap">{{ reg.fecha_hora|date:"d/m/Y H:i:s" }}</td>
+            <td class="small fw-semibold v9-text">{% if reg.usuario %}@{{ reg.usuario.username }}{% else %}<span class="v9-accent-text">API Pública</span>{% endif %}</td>
             <td><span class="badge {{ reg.badge_class }}">{{ reg.get_accion_display }}</span></td>
-            <td class="small">{{ reg.entidad }}</td>
-            <td class="small"><code>{{ reg.referencia_id|default:"—" }}</code></td>
-            <td class="small">{{ reg.detalle }}</td>
+            <td class="small v9-text">{{ reg.entidad }}</td>
+            <td class="small"><span class="v9-pill py-0 px-2">{{ reg.referencia_id|default:"—" }}</span></td>
+            <td class="small v9-text">{{ reg.detalle }}</td>
           </tr>
         {% empty %}
-          <tr><td colspan="6" class="text-center text-muted-v9 py-4">No hay registros en el historial para los filtros seleccionados.</td></tr>
+          <tr><td colspan="6" class="text-center v9-muted py-4">No hay registros en el historial para los filtros seleccionados.</td></tr>
         {% endfor %}
       </tbody>
     </table>

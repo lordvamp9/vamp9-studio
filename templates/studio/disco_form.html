@@ -1,23 +1,29 @@
 {% extends "base.html" %}
-{% block title %}{{ modo }} — Discografía vamp9{% endblock %}
+{% load static %}
+{% block title %}{{ modo }} — vamp9 studio{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-9">
     <div class="v9-card p-4 p-md-5">
       <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h4 fw-bold mb-0"><i class="bi bi-disc-fill text-danger me-2"></i>{{ modo }}</h1>
-        <a href="{% url 'studio:disco_lista' %}" class="btn btn-sm btn-outline-secondary">Volver</a>
+        <h1 class="h4 fw-bold mb-0 d-inline-flex align-items-center gap-2">
+          <svg class="v9-icon v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-disc"></use></svg>
+          {{ modo }}
+        </h1>
+        <a href="{% url 'studio:disco_lista' %}" class="btn btn-sm btn-v9-secondary">Volver</a>
       </div>
 
-      <!-- Widget API Externa iTunes Search para autocompletar portada y preview (RF15) -->
-      <div class="p-3 rounded-3 mb-4" style="background:rgba(139,92,246,0.08); border:1px solid rgba(139,92,246,0.3);">
-        <div class="fw-semibold small text-white mb-2">
-          <i class="bi bi-music-note-list text-info me-1"></i>Autocompletar portada y preview 30s vía iTunes Search API (gratis, sin API key)
+      <!-- Widget API Externa iTunes Search -->
+      <div class="v9-card-subtle p-3 mb-4">
+        <div class="fw-semibold small v9-text mb-2 d-inline-flex align-items-center gap-2">
+          <svg class="v9-icon v9-icon-sm v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-music"></use></svg>
+          Autocompletar portada y preview 30s vía iTunes Search API
         </div>
         <div class="input-group input-group-sm mb-2">
-          <input type="text" id="input-itunes-query" class="form-control" placeholder="Ej. Daft Punk Instant Crush, Kavinsky Nightcall...">
-          <button type="button" id="btn-buscar-itunes" data-modo="disco" class="btn btn-outline-info">
-            <i class="bi bi-search me-1"></i>Buscar en iTunes
+          <input type="text" id="input-itunes-query" class="form-control" placeholder="Ej. Radiohead In Rainbows, Grimes Visions...">
+          <button type="button" id="btn-buscar-itunes" data-modo="disco" class="btn btn-vamp d-inline-flex align-items-center gap-1">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-search"></use></svg>
+            Buscar en iTunes
           </button>
         </div>
         <div id="itunes-resultados"></div>
@@ -92,8 +98,11 @@
           </div>
         </div>
         <div class="mt-4 d-flex justify-content-end gap-2">
-          <a href="{% url 'studio:disco_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
-          <button type="submit" class="btn btn-vamp px-4"><i class="bi bi-save me-2"></i>Guardar Disco</button>
+          <a href="{% url 'studio:disco_lista' %}" class="btn btn-v9-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-vamp px-4 d-inline-flex align-items-center gap-2">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-check"></use></svg>
+            Guardar Disco
+          </button>
         </div>
       </form>
     </div>

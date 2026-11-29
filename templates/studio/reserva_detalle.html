@@ -1,14 +1,23 @@
 {% extends "base.html" %}
-{% load studio_extras %}
-{% block title %}Reserva {{ reserva.codigo_reserva }} — vamp9 Studio{% endblock %}
+{% load static studio_extras %}
+{% block title %}Reserva {{ reserva.codigo_reserva }} — vamp9 studio{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3 no-print">
-  <a href="{% url 'studio:reserva_lista' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Volver a Reservas</a>
+  <a href="{% url 'studio:reserva_lista' %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1">
+    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-arrow-left"></use></svg>
+    Volver a Reservas
+  </a>
   <div class="d-flex gap-2">
-    <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-light"><i class="bi bi-printer me-1"></i>Imprimir Pase</button>
+    <button type="button" onclick="window.print()" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1">
+      <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-print"></use></svg>
+      Imprimir Pase
+    </button>
     {% if reserva.es_editable %}
       {% if es_staff or reserva.estado == 'PENDIENTE' %}
-        <a href="{% url 'studio:reserva_editar' reserva.pk %}" class="btn btn-sm btn-outline-info"><i class="bi bi-pencil me-1"></i>Editar</a>
+        <a href="{% url 'studio:reserva_editar' reserva.pk %}" class="btn btn-sm btn-v9-accent-soft d-inline-flex align-items-center gap-1">
+          <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-edit"></use></svg>
+          Editar
+        </a>
       {% endif %}
     {% endif %}
   </div>
@@ -19,7 +28,7 @@
     <div class="v9-card p-4">
       <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
         <div>
-          <span class="small text-muted-v9">PASE DE SESIÓN DE ESTUDIO</span>
+          <span class="small v9-muted text-uppercase fw-semibold" style="letter-spacing:0.05em;">Pase de Sesión de Estudio</span>
           <h1 class="h3 fw-bold mb-0">{{ reserva.codigo_reserva }}</h1>
         </div>
         <span class="badge {{ reserva.badge_class }} fs-6 px-3 py-2">{{ reserva.get_estado_display }}</span>
@@ -27,58 +36,75 @@
 
       <div class="row g-3 small mt-2">
         <div class="col-md-6">
-          <div class="text-muted-v9">Sala reservada</div>
-          <div class="fw-bold fs-6 text-white">{{ reserva.sala.nombre }}</div>
-          <div class="text-muted-v9">{{ reserva.sala.get_tipo_display }} · {{ reserva.sala.equipamiento_destacado|truncatechars:65 }}</div>
+          <div class="v9-muted">Sala reservada</div>
+          <div class="fw-bold fs-6 v9-text">{{ reserva.sala.nombre }}</div>
+          <div class="v9-muted">{{ reserva.sala.get_tipo_display }} · {{ reserva.sala.equipamiento_destacado|truncatechars:65 }}</div>
         </div>
         <div class="col-md-6">
-          <div class="text-muted-v9">Artista / Responsable</div>
-          <div class="fw-bold text-white">{{ reserva.usuario.get_full_name|default:reserva.usuario.username }} (@{{ reserva.usuario.username }})</div>
-          <div class="text-muted-v9">Asistentes declarados: {{ reserva.cantidad_asistentes }} / máx. {{ reserva.sala.capacidad_personas }}</div>
+          <div class="v9-muted">Artista / Responsable</div>
+          <div class="fw-bold v9-text">{{ reserva.usuario.get_full_name|default:reserva.usuario.username }} (@{{ reserva.usuario.username }})</div>
+          <div class="v9-muted">Asistentes declarados: {{ reserva.cantidad_asistentes }} / máx. {{ reserva.sala.capacidad_personas }}</div>
         </div>
         <div class="col-md-4">
-          <div class="text-muted-v9">Fecha</div>
-          <div class="fw-semibold">{{ reserva.fecha|date:"d/m/Y" }}</div>
+          <div class="v9-muted">Fecha</div>
+          <div class="fw-semibold v9-text">{{ reserva.fecha|date:"d/m/Y" }}</div>
         </div>
         <div class="col-md-4">
-          <div class="text-muted-v9">Bloque horario</div>
-          <div class="fw-semibold text-info">{{ reserva.bloque_horario }}</div>
+          <div class="v9-muted">Bloque horario</div>
+          <div class="fw-semibold v9-text">{{ reserva.bloque_horario }}</div>
         </div>
         <div class="col-md-4">
-          <div class="text-muted-v9">Total estimado</div>
-          <div class="fw-bold text-danger fs-5">{{ reserva.total_clp|clp }}</div>
-          <div class="text-muted-v9">{{ reserva.total_clp|a_usd:indicadores.dolar }}</div>
+          <div class="v9-muted">Total estimado</div>
+          <div class="fw-bold v9-accent-text fs-5">{{ reserva.total_clp|clp }}</div>
+          <div class="v9-muted">{{ reserva.total_clp|a_usd:indicadores.dolar }}</div>
         </div>
         <div class="col-12">
-          <div class="text-muted-v9">Tipo de servicio</div>
-          <div class="fw-semibold">{{ reserva.get_tipo_servicio_display }}</div>
+          <div class="v9-muted">Tipo de servicio</div>
+          <div class="fw-semibold v9-text">{{ reserva.get_tipo_servicio_display }}</div>
         </div>
         {% if reserva.notas %}
           <div class="col-12">
-            <div class="text-muted-v9">Notas técnicas</div>
-            <div class="p-2 rounded-2 mt-1" style="background:rgba(255,255,255,0.04);">{{ reserva.notas }}</div>
+            <div class="v9-muted">Notas técnicas</div>
+            <div class="v9-card-subtle p-2 px-3 mt-1 v9-text">{{ reserva.notas }}</div>
           </div>
         {% endif %}
       </div>
 
       {% if reserva.referencia_musical %}
-        <div class="mt-4 p-3 rounded-3 d-flex align-items-center gap-3" style="background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.28);">
-          {% if reserva.referencia_portada_url %}
-            <img src="{{ reserva.referencia_portada_url }}" alt="" width="56" height="56" class="rounded-2 object-fit-cover">
-          {% endif %}
-          <div class="flex-grow-1">
-            <div class="small text-info fw-semibold"><i class="bi bi-music-note-beamed me-1"></i>Referencia sonora para el productor</div>
-            <div class="fw-bold text-white">{{ reserva.referencia_musical }}</div>
-            {% if reserva.referencia_preview_url %}
-              <audio controls class="audio-mini mt-2" src="{{ reserva.referencia_preview_url }}"></audio>
+        <div class="mt-4 v9-card-subtle p-3 d-flex align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3 min-w-0">
+            {% if reserva.referencia_portada_url %}
+              <img src="{{ reserva.referencia_portada_url }}" alt="" width="52" height="52" class="rounded-3 object-fit-cover flex-shrink-0">
             {% endif %}
+            <div class="min-w-0">
+              <div class="small v9-accent-text fw-semibold d-inline-flex align-items-center gap-1">
+                <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-headphones"></use></svg>
+                Referencia sonora para el productor
+              </div>
+              <div class="fw-semibold v9-text text-truncate">{{ reserva.referencia_musical }}</div>
+            </div>
           </div>
+          {% if reserva.referencia_preview_url %}
+            <button
+              type="button"
+              class="btn btn-sm btn-vamp flex-shrink-0 d-inline-flex align-items-center gap-1 js-play-preview"
+              data-preview="{{ reserva.referencia_preview_url }}"
+              data-title="{{ reserva.referencia_musical }}"
+              data-artist="Referencia de sesión"
+              data-cover="{{ reserva.referencia_portada_url }}">
+              <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-play"></use></svg>
+              Preview
+            </button>
+          {% endif %}
         </div>
       {% endif %}
 
       <!-- Gestión de Estados (RF10) -->
-      <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 no-print">
-        <h2 class="h6 fw-bold mb-2"><i class="bi bi-arrow-repeat text-warning me-1"></i>Gestión de Estado de la Sesión</h2>
+      <div class="mt-4 pt-3 no-print" style="border-top:1px solid var(--v9-border);">
+        <h2 class="h6 fw-bold mb-2 d-inline-flex align-items-center gap-2">
+          <svg class="v9-icon v9-icon-sm v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-refresh"></use></svg>
+          Gestión de Estado de la Sesión
+        </h2>
         {% if reserva.siguientes_estados %}
           <div class="d-flex flex-wrap gap-2">
             {% for code, label in reserva.siguientes_estados %}
@@ -86,16 +112,16 @@
                 <form method="post" action="{% url 'studio:reserva_estado' reserva.pk %}">
                   {% csrf_token %}
                   <input type="hidden" name="nuevo_estado" value="{{ code }}">
-                  <button type="submit" class="btn btn-sm {% if code == 'CANCELADA' %}btn-outline-danger{% else %}btn-vamp{% endif %}">
+                  <button type="submit" class="btn btn-sm {% if code == 'CANCELADA' %}btn-outline-danger rounded-pill{% else %}btn-vamp{% endif %}">
                     Pasar a: {{ label }}
                   </button>
                 </form>
               {% endif %}
             {% endfor %}
           </div>
-          <div class="small text-muted-v9 mt-2">Flujo: Pendiente → Confirmada → En Sesión → Finalizada (o Cancelada antes de iniciar).</div>
+          <div class="small v9-muted mt-2">Flujo: Pendiente → Confirmada → En Sesión → Finalizada (o Cancelada antes de iniciar).</div>
         {% else %}
-          <div class="small text-muted-v9">Esta sesión se encuentra en estado final ({{ reserva.get_estado_display }}).</div>
+          <div class="small v9-muted">Esta sesión se encuentra en estado final ({{ reserva.get_estado_display }}).</div>
         {% endif %}
       </div>
     </div>
@@ -103,13 +129,13 @@
 
   <div class="col-lg-4">
     <div class="v9-card p-4 text-center h-100 d-flex flex-column justify-content-center align-items-center">
-      <div class="small text-uppercase text-info fw-bold mb-2">Check-In QR — vamp9 Studio</div>
+      <div class="small text-uppercase v9-accent-text fw-bold mb-2" style="letter-spacing:0.06em;">Check-In QR — Estudio</div>
       <div class="qr-ticket-box mb-3">
         <img src="{{ qr_data_uri }}" alt="QR {{ reserva.codigo_reserva }}" width="190" height="190">
       </div>
-      <div class="fw-bold text-white">{{ reserva.codigo_reserva }}</div>
-      <p class="small text-muted-v9 mt-1 mb-0">
-        Escanea este pase al llegar al estudio para iniciar tu bloque horario sin filas.
+      <div class="fw-bold v9-text">{{ reserva.codigo_reserva }}</div>
+      <p class="small v9-muted mt-1 mb-0">
+        Escanea este pase al llegar a <strong>vamp9 studio</strong> para iniciar tu bloque horario.
       </p>
     </div>
   </div>

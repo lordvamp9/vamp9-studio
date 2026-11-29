@@ -1,13 +1,22 @@
 {% extends "base.html" %}
-{% load studio_extras %}
-{% block title %}Pedido {{ pedido.codigo_pedido }} — vamp9{% endblock %}
+{% load static studio_extras %}
+{% block title %}Pedido {{ pedido.codigo_pedido }} — vamp9 studio{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3 no-print">
-  <a href="{% url 'studio:pedido_lista' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Volver a Pedidos</a>
+  <a href="{% url 'studio:pedido_lista' %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1">
+    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-arrow-left"></use></svg>
+    Volver a Pedidos
+  </a>
   <div class="d-flex gap-2">
-    <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-light"><i class="bi bi-printer me-1"></i>Imprimir Comprobante</button>
+    <button type="button" onclick="window.print()" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1">
+      <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-print"></use></svg>
+      Imprimir Comprobante
+    </button>
     {% if es_staff and pedido.es_editable %}
-      <a href="{% url 'studio:pedido_editar' pedido.pk %}" class="btn btn-sm btn-outline-info"><i class="bi bi-pencil me-1"></i>Editar</a>
+      <a href="{% url 'studio:pedido_editar' pedido.pk %}" class="btn btn-sm btn-v9-accent-soft d-inline-flex align-items-center gap-1">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-edit"></use></svg>
+        Editar
+      </a>
     {% endif %}
   </div>
 </div>
@@ -17,7 +26,7 @@
     <div class="v9-card p-4">
       <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
         <div>
-          <span class="small text-muted-v9">COMPROBANTE OFICIAL DE DISCOGRAFÍA</span>
+          <span class="small v9-muted text-uppercase fw-semibold" style="letter-spacing:0.05em;">Comprobante Oficial de Discografía</span>
           <h1 class="h3 fw-bold mb-0">{{ pedido.codigo_pedido }}</h1>
         </div>
         <span class="badge {{ pedido.badge_class }} fs-6 px-3 py-2">{{ pedido.get_estado_display }}</span>
@@ -25,55 +34,66 @@
 
       <div class="row g-3 small mt-2">
         <div class="col-md-6">
-          <div class="text-muted-v9">Disco solicitado</div>
-          <div class="fw-bold fs-6 text-white">{{ pedido.disco.titulo }}</div>
-          <div class="text-muted-v9">{{ pedido.disco.artista }} · {{ pedido.disco.get_formato_display }} ({{ pedido.disco.sku }})</div>
+          <div class="v9-muted">Disco solicitado</div>
+          <div class="fw-bold fs-6 v9-text">{{ pedido.disco.titulo }}</div>
+          <div class="v9-muted">{{ pedido.disco.artista }} · {{ pedido.disco.get_formato_display }} ({{ pedido.disco.sku }})</div>
         </div>
         <div class="col-md-6">
-          <div class="text-muted-v9">Cliente</div>
-          <div class="fw-bold text-white">{{ pedido.usuario.get_full_name|default:pedido.usuario.username }} (@{{ pedido.usuario.username }})</div>
-          <div class="text-muted-v9">{{ pedido.usuario.email }}</div>
+          <div class="v9-muted">Cliente</div>
+          <div class="fw-bold v9-text">{{ pedido.usuario.get_full_name|default:pedido.usuario.username }} (@{{ pedido.usuario.username }})</div>
+          <div class="v9-muted">{{ pedido.usuario.email }}</div>
         </div>
         <div class="col-md-4">
-          <div class="text-muted-v9">Modalidad</div>
-          <div class="fw-semibold">{{ pedido.get_tipo_solicitud_display }}</div>
+          <div class="v9-muted">Modalidad</div>
+          <div class="fw-semibold v9-text">{{ pedido.get_tipo_solicitud_display }}</div>
         </div>
         <div class="col-md-4">
-          <div class="text-muted-v9">Cantidad</div>
-          <div class="fw-semibold">{{ pedido.cantidad }} unidad(es)</div>
+          <div class="v9-muted">Cantidad</div>
+          <div class="fw-semibold v9-text">{{ pedido.cantidad }} unidad(es)</div>
         </div>
         <div class="col-md-4">
-          <div class="text-muted-v9">Total</div>
-          <div class="fw-bold text-danger fs-5">{{ pedido.total_clp|clp }}</div>
-          <div class="text-muted-v9">{{ pedido.total_clp|a_usd:indicadores.dolar }}</div>
+          <div class="v9-muted">Total</div>
+          <div class="fw-bold v9-accent-text fs-5">{{ pedido.total_clp|clp }}</div>
+          <div class="v9-muted">{{ pedido.total_clp|a_usd:indicadores.dolar }}</div>
         </div>
         <div class="col-md-6">
-          <div class="text-muted-v9">Forma de entrega</div>
-          <div class="fw-semibold">{{ pedido.get_tipo_entrega_display }}</div>
-          {% if pedido.direccion_entrega %}<div class="text-muted-v9">{{ pedido.direccion_entrega }}</div>{% endif %}
+          <div class="v9-muted">Forma de entrega</div>
+          <div class="fw-semibold v9-text">{{ pedido.get_tipo_entrega_display }}</div>
+          {% if pedido.direccion_entrega %}<div class="v9-muted">{{ pedido.direccion_entrega }}</div>{% endif %}
         </div>
         <div class="col-md-6">
-          <div class="text-muted-v9">Fecha de registro</div>
-          <div class="fw-semibold">{{ pedido.creado_en|date:"d/m/Y H:i" }}</div>
+          <div class="v9-muted">Fecha de registro</div>
+          <div class="fw-semibold v9-text">{{ pedido.creado_en|date:"d/m/Y H:i" }}</div>
         </div>
         {% if pedido.notas %}
           <div class="col-12">
-            <div class="text-muted-v9">Notas / Dedicatoria</div>
-            <div class="p-2 rounded-2 mt-1" style="background:rgba(255,255,255,0.04);">{{ pedido.notas }}</div>
+            <div class="v9-muted">Notas / Dedicatoria</div>
+            <div class="v9-card-subtle p-2 px-3 mt-1 v9-text">{{ pedido.notas }}</div>
           </div>
         {% endif %}
       </div>
 
       {% if pedido.disco.preview_audio_url %}
-        <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 no-print">
-          <div class="small text-info mb-1"><i class="bi bi-music-note-beamed me-1"></i>Escuchar preview de {{ pedido.disco.titulo }}:</div>
-          <audio controls class="audio-mini" src="{{ pedido.disco.preview_audio_url }}"></audio>
+        <div class="mt-4 pt-3 no-print" style="border-top:1px solid var(--v9-border);">
+          <button
+            type="button"
+            class="btn btn-sm btn-v9-accent-soft d-inline-flex align-items-center gap-2 js-play-preview"
+            data-preview="{{ pedido.disco.preview_audio_url }}"
+            data-title="{{ pedido.disco.track_destacado|default:pedido.disco.titulo }} — {{ pedido.disco.titulo }}"
+            data-artist="{{ pedido.disco.artista }}"
+            data-cover="{{ pedido.disco.portada_url }}">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-play"></use></svg>
+            Escuchar preview de {{ pedido.disco.titulo }}
+          </button>
         </div>
       {% endif %}
 
       <!-- Gestión de Estados (RF10) -->
-      <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 no-print">
-        <h2 class="h6 fw-bold mb-2"><i class="bi bi-arrow-repeat text-warning me-1"></i>Gestión de Estado del Pedido</h2>
+      <div class="mt-4 pt-3 no-print" style="border-top:1px solid var(--v9-border);">
+        <h2 class="h6 fw-bold mb-2 d-inline-flex align-items-center gap-2">
+          <svg class="v9-icon v9-icon-sm v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-refresh"></use></svg>
+          Gestión de Estado del Pedido
+        </h2>
         {% if pedido.siguientes_estados %}
           <div class="d-flex flex-wrap gap-2">
             {% for code, label in pedido.siguientes_estados %}
@@ -81,18 +101,18 @@
                 <form method="post" action="{% url 'studio:pedido_estado' pedido.pk %}">
                   {% csrf_token %}
                   <input type="hidden" name="nuevo_estado" value="{{ code }}">
-                  <button type="submit" class="btn btn-sm {% if code == 'CANCELADO' %}btn-outline-danger{% else %}btn-vamp{% endif %}">
+                  <button type="submit" class="btn btn-sm {% if code == 'CANCELADO' %}btn-outline-danger rounded-pill{% else %}btn-vamp{% endif %}">
                     Pasar a: {{ label }}
                   </button>
                 </form>
               {% endif %}
             {% endfor %}
           </div>
-          <div class="small text-muted-v9 mt-2">
-            Flujo controlado: Pendiente → Confirmado → En Preparación → Entregado. Cancelar devuelve automáticamente el stock al disco.
+          <div class="small v9-muted mt-2">
+            Flujo: Pendiente → Confirmado → En Preparación → Entregado. Cancelar devuelve el stock al disco automáticamente.
           </div>
         {% else %}
-          <div class="small text-muted-v9">Este pedido alcanzó un estado final ({{ pedido.get_estado_display }}) y no admite más cambios.</div>
+          <div class="small v9-muted">Este pedido alcanzó un estado final ({{ pedido.get_estado_display }}) y no admite más cambios.</div>
         {% endif %}
       </div>
     </div>
@@ -101,13 +121,13 @@
   <!-- Ticket Digital QR (RF15) -->
   <div class="col-lg-4">
     <div class="v9-card p-4 text-center h-100 d-flex flex-column justify-content-center align-items-center">
-      <div class="small text-uppercase text-danger fw-bold mb-2">Pase Digital QR — vamp9</div>
+      <div class="small text-uppercase v9-accent-text fw-bold mb-2" style="letter-spacing:0.06em;">Pase Digital QR</div>
       <div class="qr-ticket-box mb-3">
         <img src="{{ qr_data_uri }}" alt="QR {{ pedido.codigo_pedido }}" width="190" height="190">
       </div>
-      <div class="fw-bold text-white">{{ pedido.codigo_pedido }}</div>
-      <p class="small text-muted-v9 mt-1 mb-0">
-        Presenta este código QR en <strong>vamp9 Studio</strong> para retirar tu disco o validar tu reserva de preventa.
+      <div class="fw-bold v9-text">{{ pedido.codigo_pedido }}</div>
+      <p class="small v9-muted mt-1 mb-0">
+        Presenta este código QR en <strong>vamp9 studio</strong> para retirar tu disco o validar tu reserva de preventa.
       </p>
     </div>
   </div>

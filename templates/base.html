@@ -1,145 +1,185 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="es-CL" data-bs-theme="dark">
+<html lang="es-CL" data-theme="light" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}vamp9 Studio & Discografía{% endblock %}</title>
+  <title>{% block title %}vamp9 studio &amp; discografía{% endblock %}</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("vamp9_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      document.documentElement.setAttribute("data-bs-theme", saved);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="{% static 'css/vamp9.css' %}" rel="stylesheet">
   {% block extra_css %}{% endblock %}
 </head>
-<body>
-  <nav class="navbar navbar-expand-lg v9-navbar sticky-top">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2 text-white fw-bold brand-font" href="{% url 'studio:home' %}">
-        <span class="v9-brand-mark"><i class="bi bi-vinyl-fill"></i></span>
-        <span>vamp9 <span class="text-danger">Studio</span></span>
-      </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+<body data-icon-sprite="{% static 'img/icons.svg' %}">
 
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
-          {% if user.is_authenticated %}
-            <li class="nav-item">
-              <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'studio:dashboard' %}">
-                <i class="bi bi-speedometer2 me-1"></i>Dashboard
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link {% if 'disco' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'studio:disco_lista' %}">
-                <i class="bi bi-disc-fill me-1"></i>Discografía
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link {% if 'pedido' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'studio:pedido_lista' %}">
-                <i class="bi bi-bag-heart me-1"></i>Pedidos Discos
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link {% if 'sala' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'studio:sala_lista' %}">
-                <i class="bi bi-soundwave me-1"></i>Salas
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link {% if 'reserva' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'studio:reserva_lista' %}">
-                <i class="bi bi-calendar-check me-1"></i>Reservas Estudio
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link {% if 'evento' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'studio:evento_lista' %}">
-                <i class="bi bi-stars me-1"></i>Showcases
-              </a>
-            </li>
-            {% if perfil_usuario and perfil_usuario.es_staff_estudio %}
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                  <i class="bi bi-sliders me-1"></i>Gestión
-                </a>
-                <ul class="dropdown-menu dropdown-menu-dark border-secondary">
-                  <li><a class="dropdown-item" href="{% url 'studio:reportes' %}"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reportes y Exportación</a></li>
-                  <li><a class="dropdown-item" href="{% url 'studio:historial' %}"><i class="bi bi-clock-history me-2"></i>Historial de Operaciones</a></li>
-                  {% if perfil_usuario.es_admin %}
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="{% url 'accounts:usuarios' %}"><i class="bi bi-people-fill me-2"></i>Usuarios y Roles</a></li>
-                  {% endif %}
-                  <li><hr class="dropdown-divider"></li>
-                  <li><a class="dropdown-item" href="{% url 'api:root' %}" target="_blank"><i class="bi bi-braces me-2"></i>API RESTful (DRF)</a></li>
-                </ul>
-              </li>
-            {% endif %}
-          {% else %}
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'api:root' %}" target="_blank">
-                <i class="bi bi-braces me-1"></i>API REST
-              </a>
-            </li>
-          {% endif %}
-        </ul>
+  <!-- Encabezado Minimalista estilo Apple Music: solo marca + API REST + toggle tema + Iniciar Sesión/Cuenta -->
+  <header class="v9-header no-print">
+    <div class="{% if user.is_authenticated and request.resolver_match.url_name != 'home' %}container-fluid px-3 px-lg-4{% else %}container{% endif %} v9-header-inner">
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        {% if user.is_authenticated and request.resolver_match.url_name != 'home' %}
+          <button class="v9-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Abrir navegación">
+            <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-menu"></use></svg>
+          </button>
+        {% endif %}
+        <a class="v9-brand" href="{% url 'studio:home' %}">
+          <span class="v9-brand-mark">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-music"></use></svg>
+          </span>
+          <span>vamp9 <span class="fw-normal v9-muted">studio &amp; discografía</span></span>
+        </a>
+        <a class="v9-header-link" href="{% url 'api:root' %}" target="_blank" rel="noopener">
+          <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-code"></use></svg>
+          <span>API REST</span>
+        </a>
+      </div>
 
-        <div class="d-flex align-items-center gap-2">
-          {% if user.is_authenticated %}
-            <div class="dropdown">
-              <button class="btn btn-sm btn-outline-light dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-3" type="button" data-bs-toggle="dropdown">
-                <i class="bi bi-person-circle"></i>
-                <span>{{ user.username }}</span>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" id="btn-theme-toggle" class="v9-icon-btn" title="Cambiar a modo oscuro" aria-label="Cambiar a modo oscuro">
+          <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-moon"></use></svg>
+        </button>
+
+        {% if user.is_authenticated %}
+          <div class="dropdown">
+            <button class="btn btn-sm btn-v9-secondary dropdown-toggle d-flex align-items-center gap-2 px-3 py-1" type="button" data-bs-toggle="dropdown">
+              <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-user"></use></svg>
+              <span class="d-none d-sm-inline">{{ user.username }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li class="px-3 py-2 small">
+                <div class="fw-semibold v9-text">{{ user.get_full_name|default:user.username }}</div>
                 {% if perfil_usuario %}
-                  <span class="badge {{ perfil_usuario.badge_class }}">{{ perfil_usuario.get_rol_display }}</span>
+                  <div class="v9-muted">{{ perfil_usuario.get_rol_display }}</div>
                 {% endif %}
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border-secondary">
-                <li><a class="dropdown-item" href="{% url 'accounts:perfil' %}"><i class="bi bi-person-badge me-2"></i>Mi Perfil</a></li>
-                <li><a class="dropdown-item" href="{% url 'accounts:cambiar_password' %}"><i class="bi bi-key me-2"></i>Cambiar Contraseña</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li>
-                  <form method="post" action="{% url 'accounts:logout' %}">
-                    {% csrf_token %}
-                    <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión</button>
-                  </form>
-                </li>
-              </ul>
-            </div>
-          {% else %}
-            <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-outline-light rounded-pill px-3">Iniciar Sesión</a>
-            <a href="{% url 'accounts:register' %}" class="btn btn-sm btn-vamp rounded-pill px-3">Crear Cuenta</a>
-          {% endif %}
-        </div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item" href="{% url 'studio:dashboard' %}">
+                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-grid"></use></svg>
+                  Dashboard
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{% url 'accounts:perfil' %}">
+                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-user"></use></svg>
+                  Mi Perfil
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{% url 'accounts:cambiar_password' %}">
+                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-key"></use></svg>
+                  Cambiar Contraseña
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{% url 'accounts:logout' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item text-danger">
+                    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-logout"></use></svg>
+                    Cerrar Sesión
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-vamp d-inline-flex align-items-center gap-2 px-3 py-2">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-login"></use></svg>
+            <span>Iniciar Sesión</span>
+          </a>
+        {% endif %}
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="container py-4 flex-grow-1">
-    {% if messages %}
-      <div class="mb-3 no-print">
-        {% for message in messages %}
-          <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show border-0 shadow-sm" role="alert">
-            <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill{% elif message.tags == 'error' %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %} me-2"></i>
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-          </div>
-        {% endfor %}
+  {% if user.is_authenticated and request.resolver_match.url_name != 'home' %}
+    <!-- Drawer móvil estilo Apple Music -->
+    <div class="offcanvas offcanvas-start v9-offcanvas no-print" tabindex="-1" id="mobileSidebar" style="width:270px;">
+      <div class="offcanvas-header border-bottom" style="border-color: var(--v9-border) !important;">
+        <span class="fw-semibold v9-text">vamp9 studio</span>
+        <button type="button" class="v9-icon-btn" data-bs-dismiss="offcanvas" aria-label="Cerrar">
+          <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-x"></use></svg>
+        </button>
       </div>
-    {% endif %}
+      <div class="offcanvas-body p-3">
+        {% include "partials/sidebar_nav.html" %}
+      </div>
+    </div>
 
-    {% block content %}{% endblock %}
-  </main>
+    <div class="v9-shell">
+      <aside class="v9-sidebar no-print">
+        {% include "partials/sidebar_nav.html" %}
+      </aside>
+      <main class="v9-main">
+        <div class="container-xl px-0">
+  {% else %}
+    <main class="container py-4 py-md-5 flex-grow-1">
+  {% endif %}
 
-  <footer class="py-4 mt-auto border-top border-secondary border-opacity-25 no-print">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-muted-v9">
+      {% if messages %}
+        <div class="mb-4 no-print">
+          {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show d-flex align-items-center gap-2 rounded-4 border-0 shadow-sm" role="alert">
+              <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#{% if message.tags == 'success' %}icon-check{% else %}icon-alert{% endif %}"></use></svg>
+              <div class="flex-grow-1 small fw-medium">{{ message }}</div>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+
+  {% if user.is_authenticated and request.resolver_match.url_name != 'home' %}
+        </div>
+      </main>
+    </div>
+  {% else %}
+    </main>
+  {% endif %}
+
+  <!-- Reproductor flotante estilo Apple Music para previews de 30s -->
+  <div id="v9-player-bar" class="v9-player-bar no-print" role="region" aria-label="Reproductor de preview">
+    <img id="v9-player-cover" src="" alt="" class="v9-player-cover">
+    <div class="flex-grow-1 min-w-0">
+      <div class="d-flex justify-content-between align-items-center gap-2">
+        <div class="min-w-0">
+          <div id="v9-player-title" class="fw-semibold small text-truncate v9-text">—</div>
+          <div id="v9-player-artist" class="small text-truncate v9-muted" style="font-size:0.76rem;">—</div>
+        </div>
+        <span id="v9-player-time" class="small v9-muted text-nowrap" style="font-size:0.74rem;">0:00 / 0:30</span>
+      </div>
+      <input type="range" id="v9-player-progress" class="v9-player-progress mt-1" min="0" max="100" value="0" aria-label="Progreso">
+    </div>
+    <button type="button" id="v9-player-toggle" class="btn btn-vamp btn-sm rounded-circle p-0 d-inline-flex align-items-center justify-content-center" style="width:36px;height:36px;" aria-label="Reproducir o pausar">
+      <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-play"></use></svg>
+    </button>
+    <button type="button" id="v9-player-close" class="v9-icon-btn" style="width:32px;height:32px;" aria-label="Cerrar reproductor">
+      <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-x"></use></svg>
+    </button>
+  </div>
+
+  <footer class="v9-footer py-4 mt-auto no-print">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
       <div>
-        <strong class="text-white">vamp9 Studio &amp; Discografía</strong> · Plataforma Django + DRF · Evaluación Back-End TI3041
+        <strong class="v9-text">vamp9 studio &amp; discografía</strong> · Django + DRF · TI3041
       </div>
-      <div class="d-flex gap-3">
-        <a href="{% url 'api:root' %}" class="text-muted-v9 text-decoration-none" target="_blank"><i class="bi bi-braces me-1"></i>API REST</a>
+      <div class="d-flex align-items-center gap-3">
+        <a href="{% url 'api:root' %}" class="v9-muted text-decoration-none d-inline-flex align-items-center gap-1" target="_blank">
+          <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-code"></use></svg>
+          API REST
+        </a>
         {% if user.is_authenticated %}
-          <a href="{% url 'studio:disco_lista' %}" class="text-muted-v9 text-decoration-none">Discografía</a>
-          <a href="{% url 'studio:reserva_lista' %}" class="text-muted-v9 text-decoration-none">Estudio</a>
+          <a href="{% url 'studio:dashboard' %}" class="v9-muted text-decoration-none">Dashboard</a>
+          <a href="{% url 'studio:disco_lista' %}" class="v9-muted text-decoration-none">Discografía</a>
         {% endif %}
       </div>
     </div>

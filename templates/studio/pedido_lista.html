@@ -1,23 +1,26 @@
 {% extends "base.html" %}
-{% load studio_extras %}
-{% block title %}Pedidos y Reservas de Discos — vamp9{% endblock %}
+{% load static studio_extras %}
+{% block title %}Pedidos y Reservas de Discos — vamp9 studio{% endblock %}
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
   <div>
-    <h1 class="h3 fw-bold mb-1"><i class="bi bi-bag-heart-fill text-danger me-2"></i>{% if es_staff %}Pedidos y Reservas de Discografía{% else %}Mis Compras y Reservas de Discos{% endif %}</h1>
-    <p class="text-muted-v9 small mb-0">Gestiona compras directas y pre-órdenes de la discografía de <strong>vamp9</strong> con control real de stock.</p>
+    <h1 class="h2 fw-bold mb-1">{% if es_staff %}Pedidos y Reservas de Discografía{% else %}Mis Compras y Reservas{% endif %}</h1>
+    <p class="v9-muted small mb-0">Gestiona compras directas y pre-órdenes con control real de stock.</p>
   </div>
-  <a href="{% url 'studio:pedido_crear' %}" class="btn btn-vamp btn-sm px-3"><i class="bi bi-plus-circle me-1"></i>Comprar / Reservar Disco</a>
+  <a href="{% url 'studio:pedido_crear' %}" class="btn btn-vamp btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-plus"></use></svg>
+    Comprar / Reservar Disco
+  </a>
 </div>
 
 <form method="get" class="v9-card p-3 mb-4">
   <div class="row g-2 align-items-end">
     <div class="col-md-5">
-      <label class="form-label small text-muted-v9 mb-1">Buscar código, disco o cliente</label>
+      <label class="form-label small v9-muted mb-1">Buscar código, disco o cliente</label>
       <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Ej. V9-DSC, loveless, tehom...">
     </div>
     <div class="col-md-2">
-      <label class="form-label small text-muted-v9 mb-1">Estado</label>
+      <label class="form-label small v9-muted mb-1">Estado</label>
       <select name="estado" class="form-select form-select-sm">
         <option value="">Todos</option>
         {% for code, label in estados %}
@@ -26,7 +29,7 @@
       </select>
     </div>
     <div class="col-md-3">
-      <label class="form-label small text-muted-v9 mb-1">Modalidad</label>
+      <label class="form-label small v9-muted mb-1">Modalidad</label>
       <select name="tipo_solicitud" class="form-select form-select-sm">
         <option value="">Todas</option>
         {% for code, label in tipos %}
@@ -36,7 +39,9 @@
     </div>
     <div class="col-md-2 d-flex gap-1">
       <button type="submit" class="btn btn-vamp btn-sm flex-grow-1">Filtrar</button>
-      <a href="{% url 'studio:pedido_lista' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-x-lg"></i></a>
+      <a href="{% url 'studio:pedido_lista' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-x"></use></svg>
+      </a>
     </div>
   </div>
 </form>
@@ -60,29 +65,35 @@
       <tbody>
         {% for p in page_obj %}
           <tr>
-            <td><a href="{% url 'studio:pedido_detalle' p.pk %}" class="fw-bold text-white text-decoration-none">{{ p.codigo_pedido }}</a></td>
-            {% if es_staff %}<td class="small">@{{ p.usuario.username }}</td>{% endif %}
+            <td><a href="{% url 'studio:pedido_detalle' p.pk %}" class="fw-semibold text-decoration-none">{{ p.codigo_pedido }}</a></td>
+            {% if es_staff %}<td class="small v9-muted">@{{ p.usuario.username }}</td>{% endif %}
             <td>
-              <div class="fw-semibold">{{ p.disco.titulo }}</div>
-              <div class="small text-muted-v9">{{ p.disco.get_formato_display }}</div>
+              <div class="fw-semibold v9-text">{{ p.disco.titulo }}</div>
+              <div class="small v9-muted">{{ p.disco.get_formato_display }}</div>
             </td>
-            <td><span class="badge {% if p.tipo_solicitud == 'RESERVA_PREVENTA' %}bg-warning text-dark{% else %}bg-dark border border-secondary{% endif %}">{{ p.get_tipo_solicitud_display }}</span></td>
-            <td>{{ p.cantidad }}</td>
-            <td class="fw-semibold">{{ p.total_clp|clp }}</td>
+            <td><span class="v9-pill">{{ p.get_tipo_solicitud_display }}</span></td>
+            <td class="v9-text">{{ p.cantidad }}</td>
+            <td class="fw-semibold v9-text">{{ p.total_clp|clp }}</td>
             <td><span class="badge {{ p.badge_class }}">{{ p.get_estado_display }}</span></td>
-            <td class="small text-muted-v9">{{ p.creado_en|date:"d/m/Y H:i" }}</td>
+            <td class="small v9-muted">{{ p.creado_en|date:"d/m/Y H:i" }}</td>
             <td class="text-end text-nowrap">
-              <a href="{% url 'studio:pedido_detalle' p.pk %}" class="btn btn-sm btn-outline-info" title="Ver QR y estados"><i class="bi bi-qr-code"></i></a>
+              <a href="{% url 'studio:pedido_detalle' p.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center" title="Ver QR y estados">
+                <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-qr"></use></svg>
+              </a>
               {% if es_staff and p.es_editable %}
-                <a href="{% url 'studio:pedido_editar' p.pk %}" class="btn btn-sm btn-outline-light" title="Editar"><i class="bi bi-pencil"></i></a>
+                <a href="{% url 'studio:pedido_editar' p.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center" title="Editar">
+                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-edit"></use></svg>
+                </a>
               {% endif %}
               {% if perfil_usuario.es_admin %}
-                <a href="{% url 'studio:pedido_eliminar' p.pk %}" class="btn btn-sm btn-outline-danger" title="Eliminar"><i class="bi bi-trash"></i></a>
+                <a href="{% url 'studio:pedido_eliminar' p.pk %}" class="btn btn-sm btn-outline-danger rounded-pill d-inline-flex align-items-center" title="Eliminar">
+                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-trash"></use></svg>
+                </a>
               {% endif %}
             </td>
           </tr>
         {% empty %}
-          <tr><td colspan="9" class="text-center text-muted-v9 py-4">No existen pedidos o reservas registrados con esos filtros.</td></tr>
+          <tr><td colspan="9" class="text-center v9-muted py-4">No existen pedidos o reservas registrados con esos filtros.</td></tr>
         {% endfor %}
       </tbody>
     </table>

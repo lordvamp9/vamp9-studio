@@ -1,19 +1,23 @@
 {% extends "base.html" %}
-{% block title %}{{ modo }} — vamp9{% endblock %}
+{% load static %}
+{% block title %}{{ modo }} — vamp9 studio{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-8">
     <div class="v9-card p-4 p-md-5">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h1 class="h4 fw-bold mb-1"><i class="bi bi-bag-heart-fill text-danger me-2"></i>{{ modo }}</h1>
-          <p class="small text-muted-v9 mb-0">El stock se valida y descuenta automáticamente al confirmar tu solicitud.</p>
+          <h1 class="h4 fw-bold mb-1 d-inline-flex align-items-center gap-2">
+            <svg class="v9-icon v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-bag"></use></svg>
+            {{ modo }}
+          </h1>
+          <p class="small v9-muted mb-0">El stock se valida y descuenta automáticamente al confirmar tu solicitud.</p>
         </div>
-        <a href="{% url 'studio:pedido_lista' %}" class="btn btn-sm btn-outline-secondary">Volver</a>
+        <a href="{% url 'studio:pedido_lista' %}" class="btn btn-sm btn-v9-secondary">Volver</a>
       </div>
 
       {% if discos_info %}
-        <div id="pedido-resumen-dinamico" class="p-3 rounded-3 mb-4" style="background:rgba(225,29,72,0.08); border:1px solid rgba(225,29,72,0.28);"></div>
+        <div id="pedido-resumen-dinamico" class="v9-card-subtle p-3 mb-4"></div>
         {{ discos_info|json_script:"discos-json-data" }}
       {% endif %}
 
@@ -51,8 +55,11 @@
           </div>
         </div>
         <div class="mt-4 d-flex justify-content-end gap-2">
-          <a href="{% url 'studio:pedido_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
-          <button type="submit" class="btn btn-vamp px-4"><i class="bi bi-check2-circle me-2"></i>Confirmar Solicitud</button>
+          <a href="{% url 'studio:pedido_lista' %}" class="btn btn-v9-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-vamp px-4 d-inline-flex align-items-center gap-2">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-check"></use></svg>
+            Confirmar Solicitud
+          </button>
         </div>
       </form>
     </div>

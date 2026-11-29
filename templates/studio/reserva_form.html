@@ -1,26 +1,32 @@
 {% extends "base.html" %}
-{% block title %}{{ modo }} — vamp9 Studio{% endblock %}
+{% load static %}
+{% block title %}{{ modo }} — vamp9 studio{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-9">
     <div class="v9-card p-4 p-md-5">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h1 class="h4 fw-bold mb-1"><i class="bi bi-calendar-plus-fill text-info me-2"></i>{{ modo }}</h1>
-          <p class="small text-muted-v9 mb-0">El sistema valida automáticamente que la sala no esté ocupada en ese bloque ni en mantenimiento.</p>
+          <h1 class="h4 fw-bold mb-1 d-inline-flex align-items-center gap-2">
+            <svg class="v9-icon v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-calendar"></use></svg>
+            {{ modo }}
+          </h1>
+          <p class="small v9-muted mb-0">El sistema valida automáticamente que la sala no esté ocupada ni en mantenimiento.</p>
         </div>
-        <a href="{% url 'studio:reserva_lista' %}" class="btn btn-sm btn-outline-secondary">Volver</a>
+        <a href="{% url 'studio:reserva_lista' %}" class="btn btn-sm btn-v9-secondary">Volver</a>
       </div>
 
-      <!-- Widget API Externa iTunes Search para pista de referencia sonora (RF15) -->
-      <div class="p-3 rounded-3 mb-4" style="background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.28);">
-        <div class="fw-semibold small text-white mb-2">
-          <i class="bi bi-headphones text-info me-1"></i>¿Buscas un sonido de referencia para el productor? Busca gratis en iTunes Search API:
+      <!-- Widget API Externa iTunes Search -->
+      <div class="v9-card-subtle p-3 mb-4">
+        <div class="fw-semibold small v9-text mb-2 d-inline-flex align-items-center gap-2">
+          <svg class="v9-icon v9-icon-sm v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-headphones"></use></svg>
+          Adjunta una referencia sonora para el productor vía iTunes Search API
         </div>
         <div class="input-group input-group-sm mb-2">
-          <input type="text" id="input-itunes-query" class="form-control" placeholder="Ej. The Weeknd After Hours, Kavinsky Nightcall...">
-          <button type="button" id="btn-buscar-itunes" data-modo="reserva" class="btn btn-outline-info">
-            <i class="bi bi-search me-1"></i>Buscar Referencia
+          <input type="text" id="input-itunes-query" class="form-control" placeholder="Ej. my bloody valentine loveless, Radiohead Reckoner...">
+          <button type="button" id="btn-buscar-itunes" data-modo="reserva" class="btn btn-vamp d-inline-flex align-items-center gap-1">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-search"></use></svg>
+            Buscar Referencia
           </button>
         </div>
         <div id="itunes-resultados"></div>
@@ -66,8 +72,11 @@
           </div>
         </div>
         <div class="mt-4 d-flex justify-content-end gap-2">
-          <a href="{% url 'studio:reserva_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
-          <button type="submit" class="btn btn-vamp px-4"><i class="bi bi-check2-circle me-2"></i>Confirmar Reserva</button>
+          <a href="{% url 'studio:reserva_lista' %}" class="btn btn-v9-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-vamp px-4 d-inline-flex align-items-center gap-2">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-check"></use></svg>
+            Confirmar Reserva
+          </button>
         </div>
       </form>
     </div>

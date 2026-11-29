@@ -1,254 +1,684 @@
-:root {
-  --v9-bg: #090b12;
-  --v9-surface: #121625;
-  --v9-surface-2: #191f33;
-  --v9-border: rgba(255, 255, 255, 0.08);
-  --v9-accent: #e11d48;
-  --v9-accent-glow: rgba(225, 29, 72, 0.35);
-  --v9-violet: #8b5cf6;
-  --v9-cyan: #06b6d4;
-  --v9-gold: #f59e0b;
-  --v9-emerald: #10b981;
-  --v9-text: #f1f5f9;
-  --v9-muted: #94a3b8;
+/* ==========================================================================
+   vamp9 studio & discografía — Apple Music / iTunes Design System (Beta)
+   Light Mode Default + Full Adaptive Dark Mode + Pure SVG Icons
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --v9-bg: #ffffff;
+  --v9-bg-subtle: #f5f5f7;
+  --v9-surface: #ffffff;
+  --v9-surface-2: #f5f5f7;
+  --v9-surface-hover: #ebebef;
+  --v9-header-bg: rgba(255, 255, 255, 0.84);
+  --v9-sidebar-bg: rgba(247, 247, 249, 0.92);
+  --v9-player-bg: rgba(255, 255, 255, 0.88);
+  --v9-border: rgba(0, 0, 0, 0.08);
+  --v9-border-strong: rgba(0, 0, 0, 0.14);
+  --v9-text: #1d1d1f;
+  --v9-text-secondary: #6e6e73;
+  --v9-text-tertiary: #86868b;
+  --v9-accent: #fa243c;
+  --v9-accent-hover: #d91b31;
+  --v9-accent-soft: rgba(250, 36, 60, 0.10);
+  --v9-blue: #0071e3;
+  --v9-blue-soft: rgba(0, 113, 227, 0.10);
+  --v9-amber: #b45309;
+  --v9-amber-soft: rgba(245, 158, 11, 0.14);
+  --v9-green: #15803d;
+  --v9-green-soft: rgba(22, 163, 74, 0.12);
+  --v9-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --v9-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --v9-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --v9-shadow-cover: 0 12px 28px rgba(0, 0, 0, 0.14);
+  --v9-input-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --v9-bg: #121214;
+  --v9-bg-subtle: #1c1c1e;
+  --v9-surface: #1c1c1e;
+  --v9-surface-2: #242426;
+  --v9-surface-hover: #2c2c2e;
+  --v9-header-bg: rgba(18, 18, 20, 0.84);
+  --v9-sidebar-bg: rgba(28, 28, 30, 0.92);
+  --v9-player-bg: rgba(28, 28, 30, 0.90);
+  --v9-border: rgba(255, 255, 255, 0.09);
+  --v9-border-strong: rgba(255, 255, 255, 0.16);
+  --v9-text: #f5f5f7;
+  --v9-text-secondary: #a1a1a6;
+  --v9-text-tertiary: #6e6e73;
+  --v9-accent: #fa2d48;
+  --v9-accent-hover: #ff455f;
+  --v9-accent-soft: rgba(250, 45, 72, 0.16);
+  --v9-blue: #2997ff;
+  --v9-blue-soft: rgba(41, 151, 255, 0.16);
+  --v9-amber: #fbbf24;
+  --v9-amber-soft: rgba(251, 191, 36, 0.16);
+  --v9-green: #34d399;
+  --v9-green-soft: rgba(52, 211, 153, 0.16);
+  --v9-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --v9-shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --v9-shadow-md: 0 16px 38px rgba(0, 0, 0, 0.45);
+  --v9-shadow-cover: 0 16px 34px rgba(0, 0, 0, 0.52);
+  --v9-input-bg: #161618;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   background-color: var(--v9-bg);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(225, 29, 72, 0.14), transparent),
-    radial-gradient(ellipse 70% 45% at 85% 0%, rgba(139, 92, 246, 0.14), transparent);
   color: var(--v9-text);
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-h1, h2, h3, h4, h5, .brand-font {
-  font-family: "Space Grotesk", "Inter", sans-serif;
-  letter-spacing: -0.02em;
+body.has-player {
+  padding-bottom: 84px;
 }
 
-/* Navbar */
-.v9-navbar {
-  background: rgba(11, 14, 24, 0.88);
-  backdrop-filter: blur(14px);
+h1, h2, h3, h4, h5, .display-font {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--v9-text);
+}
+
+a {
+  color: var(--v9-accent);
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--v9-accent-hover);
+}
+
+/* SVG Icon Utility */
+.v9-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -0.18em;
+}
+
+.v9-icon-sm { width: 15px; height: 15px; }
+.v9-icon-lg { width: 22px; height: 22px; }
+.v9-icon-xl { width: 32px; height: 32px; }
+
+/* ==========================================================================
+   Minimalist Top Header (Apple Music / iTunes Style)
+   ONLY: brand "vamp9 studio & discografía" + "API REST" + theme toggle + login/account
+   ========================================================================== */
+.v9-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  height: 60px;
+  background: var(--v9-header-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--v9-border);
 }
 
+.v9-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.v9-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--v9-text);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.v9-brand:hover {
+  color: var(--v9-text);
+}
+
 .v9-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #fa243c, #fb5c74);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 3px 10px rgba(250, 36, 60, 0.28);
+}
+
+.v9-header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--v9-text-secondary);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.v9-header-link:hover {
+  background-color: var(--v9-surface-2);
+  color: var(--v9-text);
+}
+
+.v9-icon-btn {
   width: 36px;
   height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--v9-border);
+  background: var(--v9-surface);
+  color: var(--v9-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
+}
+
+.v9-icon-btn:hover {
+  background: var(--v9-surface-2);
+  border-color: var(--v9-border-strong);
+}
+
+/* ==========================================================================
+   App Shell with Apple Music Sidebar (for authenticated views)
+   ========================================================================== */
+.v9-shell {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 60px);
+}
+
+.v9-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--v9-sidebar-bg);
+  border-right: 1px solid var(--v9-border);
+  padding: 20px 14px;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.v9-sidebar-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--v9-text-tertiary);
+  padding: 12px 12px 6px;
+}
+
+.v9-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--v9-accent), var(--v9-violet));
-  box-shadow: 0 0 18px var(--v9-accent-glow);
-  color: #fff;
-  font-weight: 700;
-}
-
-.nav-link {
-  color: var(--v9-muted) !important;
+  font-size: 0.9rem;
   font-weight: 500;
-  border-radius: 8px;
-  transition: all 0.18s ease;
+  color: var(--v9-text);
+  text-decoration: none;
+  margin-bottom: 2px;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: #fff !important;
-  background: rgba(255, 255, 255, 0.06);
+.v9-sidebar-link svg {
+  color: var(--v9-accent);
+  opacity: 0.88;
 }
 
-/* Surfaces & Cards */
+.v9-sidebar-link:hover {
+  background: var(--v9-surface-hover);
+  color: var(--v9-text);
+}
+
+.v9-sidebar-link.active {
+  background: var(--v9-accent-soft);
+  color: var(--v9-accent);
+  font-weight: 600;
+}
+
+.v9-sidebar-link.active svg {
+  color: var(--v9-accent);
+  opacity: 1;
+}
+
+.v9-main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px 48px;
+}
+
+@media (max-width: 991.98px) {
+  .v9-sidebar {
+    display: none;
+  }
+  .v9-main {
+    padding: 20px 16px 40px;
+  }
+}
+
+/* Mobile Drawer */
+.v9-offcanvas {
+  background: var(--v9-surface);
+  color: var(--v9-text);
+  border-right: 1px solid var(--v9-border);
+}
+
+/* ==========================================================================
+   Surfaces, Cards & Apple Editorial Hero
+   ========================================================================== */
 .v9-card {
   background: var(--v9-surface);
   border: 1px solid var(--v9-border);
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: var(--v9-shadow-xs);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.v9-card-subtle {
+  background: var(--v9-surface-2);
+  border: 1px solid var(--v9-border);
+  border-radius: 16px;
 }
 
 .v9-card-hover:hover {
-  transform: translateY(-3px);
-  border-color: rgba(225, 29, 72, 0.45);
+  transform: translateY(-2px);
+  box-shadow: var(--v9-shadow-md);
+  border-color: var(--v9-border-strong);
 }
 
 .v9-hero {
-  background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(139, 92, 246, 0.16) 55%, rgba(6, 182, 212, 0.12));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--v9-bg-subtle);
+  border: 1px solid var(--v9-border);
   border-radius: 24px;
   position: relative;
   overflow: hidden;
 }
 
-/* Buttons */
-.btn-vamp {
-  background: linear-gradient(135deg, var(--v9-accent), #be123c);
+.v9-exclusive-card {
+  background: var(--v9-surface);
+  border: 1px solid var(--v9-border);
+  border-radius: 20px;
+  box-shadow: var(--v9-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.v9-exclusive-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--v9-shadow-md);
+}
+
+/* ==========================================================================
+   Album Artwork & Play Button Overlay (Apple Music Style)
+   ========================================================================== */
+.v9-cover {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--v9-surface-2);
+  border: 1px solid var(--v9-border);
+  box-shadow: var(--v9-shadow-cover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v9-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v9-album-card:hover .v9-cover img,
+.v9-exclusive-card:hover .v9-cover img {
+  transform: scale(1.03);
+}
+
+.v9-play-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
   border: none;
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0 6px 18px var(--v9-accent-glow);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--v9-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
-.btn-vamp:hover {
-  background: linear-gradient(135deg, #f43f5e, var(--v9-accent));
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-.btn-outline-vamp {
-  border: 1px solid rgba(225, 29, 72, 0.6);
-  color: #fda4af;
-  font-weight: 500;
-}
-
-.btn-outline-vamp:hover {
+.v9-play-btn:hover,
+.v9-play-btn.is-playing {
   background: var(--v9-accent);
-  border-color: var(--v9-accent);
-  color: #fff;
+  color: #ffffff;
+  transform: scale(1.06);
 }
 
-/* KPI Icons */
-.kpi-icon {
-  width: 48px;
-  height: 48px;
+.v9-cover-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.v9-cover-badge-accent {
+  background: rgba(250, 36, 60, 0.92);
+  color: #ffffff;
+}
+
+.v9-cover-badge-glass {
+  background: rgba(255, 255, 255, 0.86);
+  color: #1d1d1f;
+}
+
+[data-theme="dark"] .v9-cover-badge-glass {
+  background: rgba(28, 28, 30, 0.82);
+  color: #f5f5f7;
+}
+
+.v9-cover-badge-amber {
+  background: rgba(245, 158, 11, 0.94);
+  color: #111827;
+}
+
+.v9-vinyl-fallback {
+  width: 66%;
+  height: 66%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, var(--v9-accent) 0 18%, #1d1d1f 19% 23%, #2c2c2e 24% 48%, #1d1d1f 49% 100%);
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn-vamp {
+  background: var(--v9-accent);
+  border: 1px solid transparent;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 999px;
+  padding-inline: 18px;
+  transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.btn-vamp:hover,
+.btn-vamp:focus {
+  background: var(--v9-accent-hover);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(250, 36, 60, 0.28);
+}
+
+.btn-v9-secondary {
+  background: var(--v9-surface-2);
+  border: 1px solid var(--v9-border);
+  color: var(--v9-text);
+  font-weight: 500;
+  border-radius: 999px;
+  padding-inline: 16px;
+}
+
+.btn-v9-secondary:hover {
+  background: var(--v9-surface-hover);
+  border-color: var(--v9-border-strong);
+  color: var(--v9-text);
+}
+
+.btn-v9-outline {
+  background: transparent;
+  border: 1px solid var(--v9-border-strong);
+  color: var(--v9-text);
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+.btn-v9-outline:hover {
+  background: var(--v9-surface-2);
+  color: var(--v9-text);
+}
+
+.btn-v9-accent-soft {
+  background: var(--v9-accent-soft);
+  border: 1px solid transparent;
+  color: var(--v9-accent);
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.btn-v9-accent-soft:hover {
+  background: var(--v9-accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   KPI Tiles & Semantic Pills
+   ========================================================================== */
+.v9-kpi-icon {
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
 }
 
-.vamp-accent { background: rgba(225, 29, 72, 0.16); color: #fb7185; }
-.vamp-cyan { background: rgba(6, 182, 212, 0.16); color: #22d3ee; }
-.vamp-gold { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-.vamp-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+.v9-kpi-accent { background: var(--v9-accent-soft); color: var(--v9-accent); }
+.v9-kpi-blue { background: var(--v9-blue-soft); color: var(--v9-blue); }
+.v9-kpi-amber { background: var(--v9-amber-soft); color: var(--v9-amber); }
+.v9-kpi-green { background: var(--v9-green-soft); color: var(--v9-green); }
 
-/* Vinyl Placeholder Artwork */
-.vinyl-cover {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: 14px;
-  overflow: hidden;
-  background: radial-gradient(circle at 30% 30%, #2a1738, #0f1322 72%);
-  display: flex;
+.v9-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--v9-surface-2);
+  color: var(--v9-text-secondary);
   border: 1px solid var(--v9-border);
 }
 
-.vinyl-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.v9-text { color: var(--v9-text) !important; }
+.v9-muted { color: var(--v9-text-secondary) !important; }
+.v9-accent-text { color: var(--v9-accent) !important; }
 
-.vinyl-disc-art {
-  width: 72%;
-  height: 72%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at center, #e11d48 0 18%, #0b0d14 19% 22%, #181d2e 23% 45%, #111524 46% 65%, #1f263b 66% 100%);
-  box-shadow: 0 0 30px rgba(225, 29, 72, 0.28);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: spinSlow 16s linear infinite;
-}
-
-.vinyl-disc-art::after {
-  content: "";
-  width: 12%;
-  height: 12%;
-  border-radius: 50%;
-  background: #090b12;
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Forms & Tables in Dark Mode */
+/* ==========================================================================
+   Forms, Tables, Dropdowns & Pagination (Adaptive Light/Dark)
+   ========================================================================== */
 .form-control,
 .form-select {
-  background-color: #0d111e;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: var(--v9-input-bg);
+  border: 1px solid var(--v9-border-strong);
   color: var(--v9-text);
   border-radius: 10px;
 }
 
 .form-control:focus,
 .form-select:focus {
-  background-color: #101526;
+  background-color: var(--v9-input-bg);
   border-color: var(--v9-accent);
-  color: #fff;
-  box-shadow: 0 0 0 0.2rem rgba(225, 29, 72, 0.22);
+  color: var(--v9-text);
+  box-shadow: 0 0 0 3px var(--v9-accent-soft);
 }
 
 .form-control::placeholder {
-  color: #64748b;
+  color: var(--v9-text-tertiary);
 }
 
 .table {
   --bs-table-bg: transparent;
   --bs-table-color: var(--v9-text);
-  --bs-table-border-color: rgba(255, 255, 255, 0.08);
-  --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
-  --bs-table-hover-color: #fff;
+  --bs-table-border-color: var(--v9-border);
+  --bs-table-hover-bg: var(--v9-surface-2);
+  --bs-table-hover-color: var(--v9-text);
 }
 
 .table thead th {
-  color: var(--v9-muted);
-  font-size: 0.78rem;
+  color: var(--v9-text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   border-bottom-width: 1px;
 }
 
-.text-muted-v9 {
-  color: var(--v9-muted) !important;
-}
-
-/* QR Pass */
-.qr-ticket-box {
-  background: #ffffff;
-  padding: 14px;
+.dropdown-menu {
+  background-color: var(--v9-surface);
+  border: 1px solid var(--v9-border-strong);
   border-radius: 14px;
-  display: inline-block;
+  box-shadow: var(--v9-shadow-md);
+  padding: 6px;
 }
 
-.audio-mini {
-  width: 100%;
-  height: 36px;
-  filter: invert(0.92) hue-rotate(180deg);
+.dropdown-item {
+  color: var(--v9-text);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
 }
 
-/* Pagination */
-.page-link {
+.dropdown-item:hover {
   background-color: var(--v9-surface-2);
-  border-color: var(--v9-border);
   color: var(--v9-text);
 }
 
+.dropdown-divider {
+  border-color: var(--v9-border);
+}
+
+.page-link {
+  background-color: var(--v9-surface);
+  border-color: var(--v9-border);
+  color: var(--v9-text);
+  border-radius: 8px !important;
+  margin: 0 2px;
+}
+
 .page-link:hover {
-  background-color: rgba(225, 29, 72, 0.25);
-  border-color: var(--v9-accent);
-  color: #fff;
+  background-color: var(--v9-surface-2);
+  border-color: var(--v9-border-strong);
+  color: var(--v9-accent);
 }
 
 .page-item.active .page-link {
   background-color: var(--v9-accent);
   border-color: var(--v9-accent);
+  color: #ffffff;
+}
+
+.page-item.disabled .page-link {
+  background-color: var(--v9-surface-2);
+  color: var(--v9-text-tertiary);
+}
+
+/* ==========================================================================
+   Floating Now Playing Bar (Apple Music Style)
+   ========================================================================== */
+.v9-player-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%) translateY(120%);
+  width: min(760px, calc(100% - 24px));
+  z-index: 1050;
+  background: var(--v9-player-bg);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid var(--v9-border-strong);
+  border-radius: 18px;
+  box-shadow: var(--v9-shadow-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.v9-player-bar.is-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.v9-player-cover {
+  width: 46px;
+  height: 46px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid var(--v9-border);
+  flex-shrink: 0;
+}
+
+.v9-player-progress {
+  width: 100%;
+  accent-color: var(--v9-accent);
+  height: 4px;
+  cursor: pointer;
+}
+
+/* QR Box */
+.qr-ticket-box {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--v9-border);
+  display: inline-block;
+  box-shadow: var(--v9-shadow-xs);
+}
+
+/* Footer */
+.v9-footer {
+  border-top: 1px solid var(--v9-border);
+  background: var(--v9-bg);
+  color: var(--v9-text-secondary);
 }
 
 /* Print QR ticket cleanly */
 @media print {
-  .no-print, nav, footer { display: none !important; }
-  body { background: #fff !important; color: #000 !important; }
-  .v9-card { background: #fff !important; color: #000 !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+  .no-print, header, aside, footer, .v9-player-bar { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding-bottom: 0 !important; }
+  .v9-card { background: #fff !important; color: #000 !important; border: 1px solid #d1d5db !important; box-shadow: none !important; }
 }

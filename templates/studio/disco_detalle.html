@@ -1,70 +1,101 @@
 {% extends "base.html" %}
-{% load studio_extras %}
-{% block title %}{{ disco.titulo }} — Discografía vamp9{% endblock %}
+{% load static studio_extras %}
+{% block title %}{{ disco.titulo }} — vamp9 studio{% endblock %}
 {% block content %}
 <div class="mb-3">
-  <a href="{% url 'studio:disco_lista' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Volver a Discografía</a>
+  <a href="{% url 'studio:disco_lista' %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1">
+    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-arrow-left"></use></svg>
+    Volver a Discografía
+  </a>
 </div>
 
 <div class="v9-card p-4 p-md-5">
   <div class="row g-4 align-items-center">
     <div class="col-md-4">
-      <div class="vinyl-cover">
+      <div class="v9-cover">
         {% if disco.portada_url %}
           <img src="{{ disco.portada_url }}" alt="{{ disco.titulo }}">
         {% else %}
-          <div class="vinyl-disc-art"></div>
+          <div class="v9-vinyl-fallback"></div>
+        {% endif %}
+        {% if disco.preview_audio_url %}
+          <button
+            type="button"
+            class="v9-play-btn js-play-preview"
+            data-preview="{{ disco.preview_audio_url }}"
+            data-title="{{ disco.track_destacado|default:disco.titulo }} — {{ disco.titulo }}"
+            data-artist="{{ disco.artista }}"
+            data-cover="{{ disco.portada_url }}"
+            aria-label="Reproducir preview">
+            <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-play"></use></svg>
+          </button>
         {% endif %}
       </div>
     </div>
     <div class="col-md-8">
       <div class="d-flex flex-wrap gap-2 mb-2">
-        <span class="badge bg-danger">{{ disco.get_formato_display }}</span>
-        <span class="badge bg-secondary">{{ disco.genero }}</span>
+        <span class="v9-pill">{{ disco.get_formato_display }}</span>
+        <span class="v9-pill">{{ disco.genero }}</span>
         {% if disco.es_preventa %}
-          <span class="badge bg-warning text-dark">Modalidad Preventa / Reserva</span>
+          <span class="v9-pill" style="color:var(--v9-amber);background:var(--v9-amber-soft);border-color:transparent;">Preventa / Reserva</span>
         {% else %}
-          <span class="badge bg-success">Compra Directa</span>
+          <span class="v9-pill" style="color:var(--v9-green);background:var(--v9-green-soft);border-color:transparent;">Compra Directa</span>
         {% endif %}
-        <span class="badge bg-dark border border-secondary">SKU: {{ disco.sku }}</span>
+        <span class="v9-pill">SKU: {{ disco.sku }}</span>
       </div>
-      <h1 class="h2 fw-bold text-white mb-1">{{ disco.titulo }}</h1>
-      <div class="text-muted-v9 mb-3">Artista: <strong class="text-white">{{ disco.artista }}</strong> · Año {{ disco.anio_lanzamiento }}</div>
+      <h1 class="h2 fw-bold mb-1">{{ disco.titulo }}</h1>
+      <div class="v9-muted mb-3">Artista: <strong class="v9-text">{{ disco.artista }}</strong> · Año {{ disco.anio_lanzamiento }}</div>
 
-      <p class="text-light opacity-75">{{ disco.descripcion|default:"Edición oficial del catálogo de vamp9." }}</p>
+      <p class="v9-muted">{{ disco.descripcion|default:"Edición oficial del catálogo de vamp9." }}</p>
 
       {% if disco.track_destacado %}
-        <div class="mb-2 small text-info"><i class="bi bi-music-note-beamed me-1"></i>Track destacado: <strong>{{ disco.track_destacado }}</strong></div>
-      {% endif %}
-      {% if disco.preview_audio_url %}
-        <div class="mb-3">
-          <div class="small text-muted-v9 mb-1">Preview de audio (30s):</div>
-          <audio controls class="audio-mini" src="{{ disco.preview_audio_url }}"></audio>
+        <div class="mb-3 small v9-accent-text d-inline-flex align-items-center gap-1 fw-medium">
+          <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-music"></use></svg>
+          Track destacado: {{ disco.track_destacado }}
         </div>
       {% endif %}
 
-      <div class="p-3 rounded-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3" style="background:rgba(255,255,255,0.04); border:1px solid var(--v9-border);">
+      <div class="v9-card-subtle p-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
-          <div class="small text-muted-v9">Precio oficial</div>
-          <div class="fs-3 fw-bold text-white">{{ disco.precio_clp|clp }} <span class="fs-6 text-muted-v9">({{ disco.precio_clp|a_usd:indicadores.dolar }})</span></div>
+          <div class="small v9-muted">Precio oficial</div>
+          <div class="fs-3 fw-bold v9-text">{{ disco.precio_clp|clp }} <span class="fs-6 v9-muted fw-normal">({{ disco.precio_clp|a_usd:indicadores.dolar }})</span></div>
         </div>
         <div class="text-end">
-          <div class="small text-muted-v9">Disponibilidad</div>
+          <div class="small v9-muted">Disponibilidad</div>
           <div class="fs-5 fw-bold {% if disco.stock_disponible > 0 %}text-success{% else %}text-danger{% endif %}">{{ disco.stock_disponible }} unidad(es)</div>
         </div>
       </div>
 
       <div class="d-flex flex-wrap gap-2">
         {% if disco.stock_disponible > 0 %}
-          <a href="{% url 'studio:pedido_crear' %}?disco={{ disco.pk }}" class="btn btn-vamp px-4">
-            <i class="bi bi-bag-heart-fill me-2"></i>{% if disco.es_preventa %}Pedir Reserva / Pre-orden{% else %}Comprar Disco{% endif %}
+          <a href="{% url 'studio:pedido_crear' %}?disco={{ disco.pk }}" class="btn btn-vamp px-4 d-inline-flex align-items-center gap-2">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-bag"></use></svg>
+            {% if disco.es_preventa %}Pedir Reserva / Pre-orden{% else %}Comprar Disco{% endif %}
           </a>
         {% endif %}
+        {% if disco.preview_audio_url %}
+          <button
+            type="button"
+            class="btn btn-v9-accent-soft px-3 d-inline-flex align-items-center gap-2 js-play-preview"
+            data-preview="{{ disco.preview_audio_url }}"
+            data-title="{{ disco.track_destacado|default:disco.titulo }} — {{ disco.titulo }}"
+            data-artist="{{ disco.artista }}"
+            data-cover="{{ disco.portada_url }}">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-play"></use></svg>
+            Escuchar Preview
+          </button>
+        {% endif %}
         {% if perfil_usuario.es_staff_estudio %}
-          <a href="{% url 'studio:disco_editar' disco.pk %}" class="btn btn-outline-light"><i class="bi bi-pencil me-1"></i>Editar</a>
+          <a href="{% url 'studio:disco_editar' disco.pk %}" class="btn btn-v9-secondary d-inline-flex align-items-center gap-1">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-edit"></use></svg>
+            Editar
+          </a>
         {% endif %}
         {% if perfil_usuario.es_admin %}
-          <a href="{% url 'studio:disco_eliminar' disco.pk %}" class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Eliminar</a>
+          <a href="{% url 'studio:disco_eliminar' disco.pk %}" class="btn btn-outline-danger rounded-pill d-inline-flex align-items-center gap-1">
+            <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-trash"></use></svg>
+            Eliminar
+          </a>
         {% endif %}
       </div>
     </div>
@@ -73,13 +104,16 @@
 
 {% if eventos %}
 <div class="v9-card p-4 mt-4">
-  <h2 class="h5 fw-bold mb-3"><i class="bi bi-stars text-warning me-2"></i>Showcases donde se presenta este disco</h2>
+  <h2 class="h5 fw-bold mb-3 d-inline-flex align-items-center gap-2">
+    <svg class="v9-icon v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-sparkles"></use></svg>
+    Showcases donde se presenta este disco
+  </h2>
   <div class="row g-3">
     {% for ev in eventos %}
       <div class="col-md-6">
-        <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.03); border:1px solid var(--v9-border);">
-          <div class="fw-bold">{{ ev.titulo }}</div>
-          <div class="small text-muted-v9">{{ ev.sala.nombre }} · {{ ev.ciudad }} · {{ ev.fecha_hora|date:"d/m/Y H:i" }}</div>
+        <div class="v9-card-subtle p-3">
+          <div class="fw-semibold v9-text">{{ ev.titulo }}</div>
+          <div class="small v9-muted">{{ ev.sala.nombre }} · {{ ev.ciudad }} · {{ ev.fecha_hora|date:"d/m/Y H:i" }}</div>
         </div>
       </div>
     {% endfor %}

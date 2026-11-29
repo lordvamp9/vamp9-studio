@@ -1,20 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Confirmar Eliminación — vamp9 Studio{% endblock %}
+{% load static %}
+{% block title %}Confirmar Eliminación — vamp9 studio{% endblock %}
 {% block content %}
 <div class="row justify-content-center py-4">
   <div class="col-md-6">
     <div class="v9-card p-4 p-md-5 text-center">
-      <div class="display-4 text-danger mb-3"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      <span class="v9-kpi-icon v9-kpi-accent mx-auto mb-3" style="width:60px;height:60px;">
+        <svg class="v9-icon v9-icon-xl"><use href="{% static 'img/icons.svg' %}#icon-alert"></use></svg>
+      </span>
       <h1 class="h4 fw-bold">¿Confirmar eliminación?</h1>
-      <p class="text-muted-v9 mt-2">
-        Estás a punto de eliminar el registro de <strong>{{ tipo }}</strong>:<br>
-        <span class="text-white fw-semibold">{{ objeto }}</span>
+      <p class="v9-muted mt-2">
+        Estás a punto de eliminar el registro de <strong class="v9-text">{{ tipo }}</strong>:<br>
+        <span class="v9-text fw-semibold">{{ objeto }}</span>
       </p>
-      <p class="small text-warning">Esta acción quedará registrada en el Historial de Operaciones.</p>
-      <form method="post" class="d-flex justify-content-center gap-3 mt-4">
+      <p class="small v9-muted">Esta acción quedará registrada en el Historial de Operaciones.</p>
+      <form method="post" class="d-flex justify-content-center gap-2 mt-4">
         {% csrf_token %}
-        <a href="{% url volver_url %}" class="btn btn-outline-secondary px-4">Cancelar</a>
-        <button type="submit" class="btn btn-danger px-4"><i class="bi bi-trash me-2"></i>Sí, Eliminar</button>
+        <a href="{% url volver_url %}" class="btn btn-v9-secondary px-4">Cancelar</a>
+        <button type="submit" class="btn btn-danger rounded-pill px-4 d-inline-flex align-items-center gap-2">
+          <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-trash"></use></svg>
+          Sí, Eliminar
+        </button>
       </form>
     </div>
   </div>

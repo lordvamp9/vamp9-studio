@@ -1,21 +1,24 @@
 {% extends "base.html" %}
-{% load studio_extras %}
-{% block title %}Reportes y Exportación — vamp9 Studio{% endblock %}
+{% load static studio_extras %}
+{% block title %}Reportes y Exportación — vamp9 studio{% endblock %}
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
   <div>
-    <h1 class="h3 fw-bold mb-1"><i class="bi bi-file-earmark-bar-graph-fill text-danger me-2"></i>Reportes y Exportación</h1>
-    <p class="text-muted-v9 small mb-0">Los archivos CSV, Excel y PDF exportan exactamente los mismos registros filtrados en pantalla (RF11).</p>
+    <h1 class="h2 fw-bold mb-1">Reportes y Exportación</h1>
+    <p class="v9-muted small mb-0">Los archivos CSV, Excel y PDF exportan exactamente los mismos registros filtrados en pantalla (RF11).</p>
   </div>
   <div class="d-flex flex-wrap gap-2">
-    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=csv" class="btn btn-sm btn-outline-light">
-      <i class="bi bi-filetype-csv me-1"></i>Exportar CSV
+    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=csv" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1 px-3 py-2">
+      <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-download"></use></svg>
+      CSV
     </a>
-    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=xlsx" class="btn btn-sm btn-outline-success">
-      <i class="bi bi-file-earmark-excel me-1"></i>Exportar Excel
+    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=xlsx" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1 px-3 py-2">
+      <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-download"></use></svg>
+      Excel
     </a>
-    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=pdf" class="btn btn-sm btn-vamp">
-      <i class="bi bi-file-earmark-pdf me-1"></i>Exportar PDF
+    <a href="?modulo={{ modulo }}&estado={{ estado }}&fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}&export=pdf" class="btn btn-sm btn-vamp d-inline-flex align-items-center gap-1 px-3 py-2">
+      <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-download"></use></svg>
+      Exportar PDF
     </a>
   </div>
 </div>
@@ -23,14 +26,14 @@
 <form method="get" class="v9-card p-3 mb-4">
   <div class="row g-2 align-items-end">
     <div class="col-md-3">
-      <label class="form-label small text-muted-v9 mb-1">Tipo de reporte</label>
+      <label class="form-label small v9-muted mb-1">Tipo de reporte</label>
       <select name="modulo" class="form-select form-select-sm" onchange="this.form.submit()">
         <option value="pedidos" {% if modulo == 'pedidos' %}selected{% endif %}>Pedidos / Preventas de Discos</option>
         <option value="reservas" {% if modulo == 'reservas' %}selected{% endif %}>Reservas de Estudio</option>
       </select>
     </div>
     <div class="col-md-3">
-      <label class="form-label small text-muted-v9 mb-1">Estado</label>
+      <label class="form-label small v9-muted mb-1">Estado</label>
       <select name="estado" class="form-select form-select-sm">
         <option value="">Todos los estados</option>
         {% for code, label in estados_disponibles %}
@@ -39,16 +42,18 @@
       </select>
     </div>
     <div class="col-md-2">
-      <label class="form-label small text-muted-v9 mb-1">Desde</label>
+      <label class="form-label small v9-muted mb-1">Desde</label>
       <input type="date" name="fecha_desde" value="{{ fecha_desde }}" class="form-control form-control-sm">
     </div>
     <div class="col-md-2">
-      <label class="form-label small text-muted-v9 mb-1">Hasta</label>
+      <label class="form-label small v9-muted mb-1">Hasta</label>
       <input type="date" name="fecha_hasta" value="{{ fecha_hasta }}" class="form-control form-control-sm">
     </div>
     <div class="col-md-2 d-flex gap-1">
       <button type="submit" class="btn btn-vamp btn-sm flex-grow-1">Aplicar</button>
-      <a href="{% url 'studio:reportes' %}?modulo={{ modulo }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-x-lg"></i></a>
+      <a href="{% url 'studio:reportes' %}?modulo={{ modulo }}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-x"></use></svg>
+      </a>
     </div>
   </div>
 </form>
@@ -57,8 +62,8 @@
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <h2 class="h5 fw-bold mb-0">{{ titulo }}</h2>
     <div class="d-flex gap-3 small">
-      <span>Registros: <strong class="text-white">{{ total_registros }}</strong></span>
-      <span>Monto acumulado: <strong class="text-danger">{{ total_monto|clp }}</strong></span>
+      <span class="v9-muted">Registros: <strong class="v9-text">{{ total_registros }}</strong></span>
+      <span class="v9-muted">Monto acumulado: <strong class="v9-accent-text">{{ total_monto|clp }}</strong></span>
     </div>
   </div>
   <div class="table-responsive">
@@ -72,13 +77,13 @@
         {% for fila in filas %}
           <tr>
             {% for col in fila %}
-              <td class="{% if forloop.last %}fw-bold text-end{% endif %}">
+              <td class="{% if forloop.last %}fw-bold text-end v9-text{% else %}v9-text{% endif %}">
                 {% if forloop.last %}{{ col|clp }}{% else %}{{ col }}{% endif %}
               </td>
             {% endfor %}
           </tr>
         {% empty %}
-          <tr><td colspan="{{ headers|length }}" class="text-center text-muted-v9 py-4">Sin datos para los filtros seleccionados.</td></tr>
+          <tr><td colspan="{{ headers|length }}" class="text-center v9-muted py-4">Sin datos para los filtros seleccionados.</td></tr>
         {% endfor %}
       </tbody>
     </table>

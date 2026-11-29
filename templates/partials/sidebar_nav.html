@@ -1,0 +1,58 @@
+{% load static %}
+{% with current=request.resolver_match.url_name %}
+<div class="v9-sidebar-label">Explorar</div>
+<a class="v9-sidebar-link {% if current == 'dashboard' %}active{% endif %}" href="{% url 'studio:dashboard' %}">
+  <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-grid"></use></svg>
+  <span>Dashboard</span>
+</a>
+<a class="v9-sidebar-link {% if 'disco' in current %}active{% endif %}" href="{% url 'studio:disco_lista' %}">
+  <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-disc"></use></svg>
+  <span>Discografía</span>
+</a>
+<a class="v9-sidebar-link {% if 'evento' in current %}active{% endif %}" href="{% url 'studio:evento_lista' %}">
+  <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-sparkles"></use></svg>
+  <span>Showcases</span>
+</a>
+
+<div class="v9-sidebar-label mt-2">Estudio &amp; Tienda</div>
+<a class="v9-sidebar-link {% if 'sala' in current %}active{% endif %}" href="{% url 'studio:sala_lista' %}">
+  <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-waveform"></use></svg>
+  <span>Salas de Estudio</span>
+</a>
+<a class="v9-sidebar-link {% if 'pedido' in current %}active{% endif %}" href="{% url 'studio:pedido_lista' %}">
+  <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-bag"></use></svg>
+  <span>{% if perfil_usuario.es_staff_estudio %}Pedidos Discos{% else %}Mis Pedidos{% endif %}</span>
+</a>
+<a class="v9-sidebar-link {% if 'reserva' in current %}active{% endif %}" href="{% url 'studio:reserva_lista' %}">
+  <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-calendar"></use></svg>
+  <span>{% if perfil_usuario.es_staff_estudio %}Reservas Estudio{% else %}Mis Reservas{% endif %}</span>
+</a>
+
+{% if perfil_usuario and perfil_usuario.es_staff_estudio %}
+  <div class="v9-sidebar-label mt-2">Gestión</div>
+  <a class="v9-sidebar-link {% if current == 'reportes' %}active{% endif %}" href="{% url 'studio:reportes' %}">
+    <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-chart"></use></svg>
+    <span>Reportes</span>
+  </a>
+  <a class="v9-sidebar-link {% if current == 'historial' %}active{% endif %}" href="{% url 'studio:historial' %}">
+    <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-clock"></use></svg>
+    <span>Historial</span>
+  </a>
+  {% if perfil_usuario.es_admin %}
+    <a class="v9-sidebar-link {% if current == 'usuarios' %}active{% endif %}" href="{% url 'accounts:usuarios' %}">
+      <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-users"></use></svg>
+      <span>Usuarios y Roles</span>
+    </a>
+  {% endif %}
+{% endif %}
+
+<div class="v9-sidebar-label mt-2">Cuenta</div>
+<a class="v9-sidebar-link {% if current == 'perfil' %}active{% endif %}" href="{% url 'accounts:perfil' %}">
+  <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-user"></use></svg>
+  <span>Mi Perfil</span>
+</a>
+<a class="v9-sidebar-link {% if current == 'cambiar_password' %}active{% endif %}" href="{% url 'accounts:cambiar_password' %}">
+  <svg class="v9-icon"><use href="{% static 'img/icons.svg' %}#icon-key"></use></svg>
+  <span>Contraseña</span>
+</a>
+{% endwith %}

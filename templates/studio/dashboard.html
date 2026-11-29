@@ -1,77 +1,147 @@
 {% extends "base.html" %}
-{% load studio_extras %}
-{% block title %}Dashboard — vamp9 Studio & Discografía{% endblock %}
+{% load static studio_extras %}
+{% block title %}Dashboard — vamp9 studio &amp; discografía{% endblock %}
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+<!-- Cabecera Contextual según Rol (Admin / Productor / Cliente) -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
   <div>
-    <h1 class="h3 fw-bold mb-1">Panel Principal — vamp9 Studio</h1>
-    <p class="text-muted-v9 small mb-0">
-      Sesión activa como <strong>{{ user.get_full_name|default:user.username }}</strong> ·
-      <span class="badge {{ perfil.badge_class }}">{{ perfil.get_rol_display }}</span>
+    <div class="d-inline-flex align-items-center gap-2 mb-1">
+      <span class="v9-pill">
+        <svg class="v9-icon v9-icon-sm v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-shield"></use></svg>
+        {{ perfil.get_rol_display }}
+      </span>
+      <span class="small v9-muted">@{{ user.username }}</span>
+    </div>
+    <h1 class="h2 fw-bold mb-1">
+      {% if perfil.es_admin %}
+        Panel de Administración
+      {% elif perfil.es_productor %}
+        Estudio &amp; Producción
+      {% else %}
+        Hola, {{ user.first_name|default:user.username }}
+      {% endif %}
+    </h1>
+    <p class="v9-muted small mb-0">
+      {% if perfil.es_admin %}
+        Control integral de discografía, salas, pedidos, reservas, reportes y roles de usuario.
+      {% elif perfil.es_productor %}
+        Gestiona sesiones activas del estudio, despachos de discografía y reportes operativos.
+      {% else %}
+        Administra tus compras y reservas de discos de vamp9 y tus bloques agendados en estudio.
+      {% endif %}
     </p>
   </div>
+
+  <!-- Acciones rápidas diferenciadas por rol -->
   <div class="d-flex flex-wrap gap-2">
-    <a href="{% url 'studio:pedido_crear' %}" class="btn btn-vamp btn-sm px-3">
-      <i class="bi bi-bag-plus me-1"></i>Comprar / Reservar Disco
-    </a>
-    <a href="{% url 'studio:reserva_crear' %}" class="btn btn-outline-light btn-sm px-3">
-      <i class="bi bi-calendar-plus me-1"></i>Agendar Estudio
-    </a>
-    {% if perfil.es_staff_estudio %}
-      <a href="{% url 'studio:reportes' %}" class="btn btn-outline-info btn-sm px-3">
-        <i class="bi bi-file-earmark-bar-graph me-1"></i>Reportes
+    {% if perfil.es_admin %}
+      <a href="{% url 'studio:disco_crear' %}" class="btn btn-vamp btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-plus"></use></svg>
+        Nuevo Disco
+      </a>
+      <a href="{% url 'studio:sala_crear' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-waveform"></use></svg>
+        Nueva Sala
+      </a>
+      <a href="{% url 'accounts:usuarios' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-users"></use></svg>
+        Roles
+      </a>
+      <a href="{% url 'studio:reportes' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-chart"></use></svg>
+        Reportes
+      </a>
+    {% elif perfil.es_productor %}
+      <a href="{% url 'studio:reserva_lista' %}" class="btn btn-vamp btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-calendar"></use></svg>
+        Gestionar Sesiones
+      </a>
+      <a href="{% url 'studio:pedido_lista' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-bag"></use></svg>
+        Gestionar Pedidos
+      </a>
+      <a href="{% url 'studio:reportes' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-chart"></use></svg>
+        Reportes
+      </a>
+    {% else %}
+      <a href="{% url 'studio:pedido_crear' %}" class="btn btn-vamp btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-bag"></use></svg>
+        Comprar / Reservar Disco
+      </a>
+      <a href="{% url 'studio:reserva_crear' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-calendar"></use></svg>
+        Agendar Estudio
+      </a>
+      <a href="{% url 'studio:disco_lista' %}" class="btn btn-v9-secondary btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
+        <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-disc"></use></svg>
+        Explorar Catálogo
       </a>
     {% endif %}
   </div>
 </div>
 
-<!-- 4 Indicadores KPI dinámicos desde BD (RF08) -->
+<!-- 4 Indicadores KPI (RF08) con iconos SVG puros -->
 <div class="row g-3 mb-4">
   {% for kpi in kpis %}
     <div class="col-sm-6 col-xl-3">
       <div class="v9-card p-3 p-md-4 h-100">
-        <div class="d-flex justify-content-between align-items-start">
-          <div>
-            <div class="small text-muted-v9 fw-semibold">{{ kpi.titulo }}</div>
-            <div class="fs-3 fw-bold text-white mt-1">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <div class="small v9-muted fw-medium">{{ kpi.titulo }}</div>
+            <div class="fs-3 fw-bold v9-text mt-1" style="font-variant-numeric: tabular-nums;">
               {% if kpi.es_moneda %}{{ kpi.valor|clp }}{% else %}{{ kpi.valor }}{% endif %}
             </div>
-            <div class="small text-muted-v9 mt-1">{{ kpi.subtitulo }}</div>
+            <div class="v9-muted mt-1" style="font-size:0.78rem;">{{ kpi.subtitulo }}</div>
           </div>
-          <span class="kpi-icon {{ kpi.color }}"><i class="bi {{ kpi.icono }}"></i></span>
+          <span class="v9-kpi-icon {% if 'vinyl' in kpi.icono %}v9-kpi-accent{% elif 'mic' in kpi.icono %}v9-kpi-blue{% elif 'bag' in kpi.icono %}v9-kpi-amber{% else %}v9-kpi-green{% endif %}">
+            <svg class="v9-icon">
+              <use href="{% static 'img/icons.svg' %}#{% if 'vinyl' in kpi.icono %}icon-disc{% elif 'mic' in kpi.icono %}icon-mic{% elif 'bag' in kpi.icono %}icon-bag{% else %}icon-dollar{% endif %}"></use>
+            </svg>
+          </span>
         </div>
       </div>
     </div>
   {% endfor %}
 </div>
 
-<!-- Gráficos Chart.js dinámicos (RF08) -->
+<!-- Gráficos Chart.js adaptativos Claro/Oscuro (RF08) -->
 <div class="row g-4 mb-4">
-  <div class="col-lg-6">
+  <div class="col-lg-5">
     <div class="v9-card p-4 h-100">
-      <h2 class="h6 fw-bold mb-3"><i class="bi bi-pie-chart-fill text-danger me-2"></i>Pedidos y Preventas de Discos por Estado</h2>
-      <div style="height: 260px;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold mb-0">Pedidos y Preventas por Estado</h2>
+        <span class="v9-pill">En vivo</span>
+      </div>
+      <div style="height: 255px;">
         <canvas id="chartPedidos"></canvas>
       </div>
     </div>
   </div>
-  <div class="col-lg-6">
+  <div class="col-lg-7">
     <div class="v9-card p-4 h-100">
-      <h2 class="h6 fw-bold mb-3"><i class="bi bi-bar-chart-fill text-info me-2"></i>{{ chart_salas.titulo }}</h2>
-      <div style="height: 260px;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold mb-0">{{ chart_salas.titulo }}</h2>
+        <span class="v9-pill">Estudio</span>
+      </div>
+      <div style="height: 255px;">
         <canvas id="chartSalas"></canvas>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Resumen reciente (RF08) -->
+<!-- Listados Recientes Optimizados por Rol -->
 <div class="row g-4">
   <div class="col-lg-6">
     <div class="v9-card p-4 h-100">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h6 fw-bold mb-0"><i class="bi bi-disc-fill text-warning me-2"></i>Pedidos / Reservas de Discos Recientes</h2>
-        <a href="{% url 'studio:pedido_lista' %}" class="small text-danger text-decoration-none">Ver todos</a>
+        <h2 class="h6 fw-bold mb-0 d-inline-flex align-items-center gap-2">
+          <svg class="v9-icon v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-bag"></use></svg>
+          {% if perfil.es_staff_estudio %}Pedidos de Discografía Recientes{% else %}Mis Compras y Reservas{% endif %}
+        </h2>
+        <a href="{% url 'studio:pedido_lista' %}" class="small fw-semibold text-decoration-none">Ver todos</a>
       </div>
       <div class="table-responsive">
         <table class="table table-sm align-middle mb-0">
@@ -81,13 +151,13 @@
           <tbody>
             {% for p in ultimos_pedidos %}
               <tr>
-                <td><a href="{% url 'studio:pedido_detalle' p.pk %}" class="text-white fw-semibold text-decoration-none">{{ p.codigo_pedido }}</a></td>
-                <td class="small">{{ p.disco.titulo|truncatechars:28 }} (x{{ p.cantidad }})</td>
+                <td><a href="{% url 'studio:pedido_detalle' p.pk %}" class="fw-semibold text-decoration-none">{{ p.codigo_pedido }}</a></td>
+                <td class="small v9-text">{{ p.disco.titulo|truncatechars:26 }} <span class="v9-muted">×{{ p.cantidad }}</span></td>
                 <td><span class="badge {{ p.badge_class }}">{{ p.get_estado_display }}</span></td>
-                <td class="text-end small fw-semibold">{{ p.total_clp|clp }}</td>
+                <td class="text-end small fw-semibold v9-text">{{ p.total_clp|clp }}</td>
               </tr>
             {% empty %}
-              <tr><td colspan="4" class="text-center text-muted-v9 py-3">Aún no hay pedidos registrados.</td></tr>
+              <tr><td colspan="4" class="text-center v9-muted py-4 small">Aún no hay pedidos registrados.</td></tr>
             {% endfor %}
           </tbody>
         </table>
@@ -96,27 +166,55 @@
   </div>
 
   <div class="col-lg-6">
-    <div class="v9-card p-4 h-100">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h6 fw-bold mb-0"><i class="bi bi-clock-history text-info me-2"></i>Actividad Reciente del Sistema</h2>
-        {% if perfil.es_staff_estudio %}
-          <a href="{% url 'studio:historial' %}" class="small text-info text-decoration-none">Auditoría completa</a>
-        {% endif %}
+    {% if not perfil.es_staff_estudio %}
+      <!-- Para Cliente: sus próximas sesiones de estudio + acceso QR -->
+      <div class="v9-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold mb-0 d-inline-flex align-items-center gap-2">
+            <svg class="v9-icon v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-calendar"></use></svg>
+            Mis Sesiones de Estudio
+          </h2>
+          <a href="{% url 'studio:reserva_lista' %}" class="small fw-semibold text-decoration-none">Ver todas</a>
+        </div>
+        <div class="d-grid gap-2">
+          {% for r in proximas_reservas %}
+            <a href="{% url 'studio:reserva_detalle' r.pk %}" class="v9-card-subtle p-3 d-flex justify-content-between align-items-center text-decoration-none">
+              <div class="min-w-0">
+                <div class="fw-semibold small v9-text text-truncate">{{ r.sala.nombre }}</div>
+                <div class="small v9-muted" style="font-size:0.78rem;">{{ r.fecha|date:"d/m/Y" }} · {{ r.bloque_horario }} · {{ r.codigo_reserva }}</div>
+              </div>
+              <span class="badge {{ r.badge_class }}">{{ r.get_estado_display }}</span>
+            </a>
+          {% empty %}
+            <div class="text-center v9-muted py-4 small">Aún no tienes sesiones agendadas.</div>
+          {% endfor %}
+        </div>
       </div>
-      <div class="d-grid gap-2">
-        {% for act in actividades %}
-          <div class="p-2 rounded-3 small d-flex justify-content-between align-items-start gap-2" style="background:rgba(255,255,255,0.03);">
-            <div>
-              <span class="badge {{ act.badge_class }} me-1">{{ act.get_accion_display }}</span>
-              <span class="text-white">{{ act.detalle|truncatechars:85 }}</span>
+    {% else %}
+      <!-- Para Admin / Productor: Auditoría reciente en vivo -->
+      <div class="v9-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold mb-0 d-inline-flex align-items-center gap-2">
+            <svg class="v9-icon v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-clock"></use></svg>
+            Actividad Reciente del Sistema
+          </h2>
+          <a href="{% url 'studio:historial' %}" class="small fw-semibold text-decoration-none">Auditoría completa</a>
+        </div>
+        <div class="d-grid gap-2">
+          {% for act in actividades %}
+            <div class="v9-card-subtle p-2 px-3 small d-flex justify-content-between align-items-start gap-2">
+              <div class="min-w-0">
+                <span class="badge {{ act.badge_class }} me-1">{{ act.get_accion_display }}</span>
+                <span class="v9-text">{{ act.detalle|truncatechars:78 }}</span>
+              </div>
+              <span class="v9-muted text-nowrap" style="font-size:0.75rem;">{{ act.fecha_hora|date:"d/m H:i" }}</span>
             </div>
-            <span class="text-muted-v9 text-nowrap">{{ act.fecha_hora|date:"d/m H:i" }}</span>
-          </div>
-        {% empty %}
-          <div class="text-muted-v9 small">Sin actividades registradas todavía.</div>
-        {% endfor %}
+          {% empty %}
+            <div class="v9-muted small">Sin actividades registradas todavía.</div>
+          {% endfor %}
+        </div>
       </div>
-    </div>
+    {% endif %}
   </div>
 </div>
 
@@ -130,45 +228,66 @@
   const pedidosData = JSON.parse(document.getElementById("chart-pedidos-data").textContent);
   const salasData = JSON.parse(document.getElementById("chart-salas-data").textContent);
 
-  Chart.defaults.color = "#94a3b8";
-  Chart.defaults.borderColor = "rgba(255,255,255,0.08)";
+  let chartPedidosInstance = null;
+  let chartSalasInstance = null;
 
-  new Chart(document.getElementById("chartPedidos"), {
-    type: "doughnut",
-    data: {
-      labels: pedidosData.labels,
-      datasets: [{
-        data: pedidosData.data,
-        backgroundColor: ["#f59e0b", "#06b6d4", "#8b5cf6", "#10b981", "#64748b"],
-        borderWidth: 0
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { position: "bottom" } }
-    }
-  });
+  function renderCharts() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const textColor = isDark ? "#a1a1a6" : "#6e6e73";
+    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)";
 
-  new Chart(document.getElementById("chartSalas"), {
-    type: "bar",
-    data: {
-      labels: salasData.labels,
-      datasets: [{
-        label: "Reservas",
-        data: salasData.data,
-        backgroundColor: "rgba(225, 29, 72, 0.78)",
-        borderColor: "#fb7185",
-        borderWidth: 1,
-        borderRadius: 8
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
-      plugins: { legend: { display: false } }
-    }
-  });
+    if (chartPedidosInstance) chartPedidosInstance.destroy();
+    if (chartSalasInstance) chartSalasInstance.destroy();
+
+    chartPedidosInstance = new Chart(document.getElementById("chartPedidos"), {
+      type: "doughnut",
+      data: {
+        labels: pedidosData.labels,
+        datasets: [{
+          data: pedidosData.data,
+          backgroundColor: ["#f59e0b", "#0071e3", "#8b5cf6", "#16a34a", "#9ca3af"],
+          borderWidth: 2,
+          borderColor: isDark ? "#1c1c1e" : "#ffffff"
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "66%",
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { color: textColor, usePointStyle: true, padding: 14 }
+          }
+        }
+      }
+    });
+
+    chartSalasInstance = new Chart(document.getElementById("chartSalas"), {
+      type: "bar",
+      data: {
+        labels: salasData.labels,
+        datasets: [{
+          label: "Reservas",
+          data: salasData.data,
+          backgroundColor: isDark ? "rgba(250, 45, 72, 0.85)" : "rgba(250, 36, 60, 0.85)",
+          borderRadius: 10,
+          maxBarThickness: 42
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { grid: { display: false }, ticks: { color: textColor } },
+          y: { beginAtZero: true, grid: { color: gridColor }, ticks: { stepSize: 1, color: textColor } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  }
+
+  renderCharts();
+  window.addEventListener("vamp9:themechange", renderCharts);
 </script>
 {% endblock %}
