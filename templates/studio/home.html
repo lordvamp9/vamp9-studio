@@ -12,7 +12,7 @@
         El sonido de <span class="text-danger">vamp9</span> en estudio y en tu colección.
       </h1>
       <p class="lead text-muted-v9 mb-4">
-        Inicia sesión para <strong>comprar o pedir reservas de preventa</strong> de la discografía oficial de <strong>vamp9</strong>, agendar bloques en nuestras salas de grabación y acceder a comprobantes digitales con código QR.
+        Inicia sesión para <strong>comprar o pedir reservas de preventa</strong> de los lanzamientos exclusivos de <strong>vamp9</strong> y nuestro catálogo curado en vinilo/CD, agendar sesiones de estudio y descargar pases con código QR.
       </p>
       <div class="d-flex flex-wrap gap-3">
         {% if user.is_authenticated %}
@@ -38,7 +38,7 @@
           <div class="col-6">
             <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.04);">
               <div class="fs-2 fw-bold text-white">{{ total_discos }}</div>
-              <div class="small text-muted-v9">Ediciones vamp9</div>
+              <div class="small text-muted-v9">Álbumes en Catálogo</div>
             </div>
           </div>
           <div class="col-6">
@@ -65,35 +65,100 @@
   </div>
 </section>
 
+<!-- Sección 1: Discografía Exclusiva de vamp9 (2 álbumes propios) -->
+{% if discos_propios %}
 <section class="mb-5">
   <div class="d-flex justify-content-between align-items-end mb-3">
     <div>
-      <h2 class="h4 fw-bold mb-1"><i class="bi bi-vinyl-fill text-danger me-2"></i>Discografía Destacada de vamp9</h2>
-      <p class="text-muted-v9 small mb-0">Vinilos, CDs, Casetes y Boxsets en preventa disponibles al iniciar sesión.</p>
+      <span class="badge bg-danger mb-1">SELLO ORIGINAL</span>
+      <h2 class="h4 fw-bold mb-1"><i class="bi bi-stars text-danger me-2"></i>Discografía Exclusiva de vamp9</h2>
+      <p class="text-muted-v9 small mb-0">Lanzamientos oficiales originales de <strong>vamp9</strong> disponibles para compra o reserva de preventa.</p>
     </div>
     {% if user.is_authenticated %}
-      <a href="{% url 'studio:disco_lista' %}" class="btn btn-sm btn-outline-vamp">Ver catálogo completo</a>
+      <a href="{% url 'studio:disco_lista' %}?coleccion=vamp9" class="btn btn-sm btn-outline-vamp">Ver exclusivos</a>
+    {% endif %}
+  </div>
+  <div class="row g-4">
+    {% for disco in discos_propios %}
+      <div class="col-lg-6">
+        <div class="v9-card v9-card-hover p-3 p-md-4 h-100" style="border-color: rgba(225,29,72,0.42); background: linear-gradient(135deg, rgba(225,29,72,0.08), #121625 65%);">
+          <div class="row g-3 align-items-center">
+            <div class="col-sm-4">
+              <div class="vinyl-cover">
+                {% if disco.portada_url %}
+                  <img src="{{ disco.portada_url }}" alt="{{ disco.titulo }}">
+                {% else %}
+                  <div class="vinyl-disc-art"></div>
+                {% endif %}
+                <span class="position-absolute top-0 start-0 m-2 badge bg-danger">EXCLUSIVO vamp9</span>
+              </div>
+            </div>
+            <div class="col-sm-8 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center small text-muted-v9 mb-1">
+                <span>{{ disco.genero }} · {{ disco.anio_lanzamiento }}</span>
+                <span class="badge {% if disco.es_preventa %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                  {% if disco.es_preventa %}Preventa{% else %}En Stock ({{ disco.stock_disponible }}){% endif %}
+                </span>
+              </div>
+              <h3 class="h4 fw-bold text-white mb-1">{{ disco.titulo }}</h3>
+              <div class="small text-danger fw-semibold mb-2">por {{ disco.artista }} · {{ disco.get_formato_display }}</div>
+              <p class="small text-muted-v9 mb-3">{{ disco.descripcion|truncatechars:120 }}</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fs-5 fw-bold text-white">{{ disco.precio_clp|clp }}</div>
+                  <div class="small text-muted-v9">{{ disco.precio_clp|a_usd:indicadores.dolar }}</div>
+                </div>
+                {% if user.is_authenticated %}
+                  <a href="{% url 'studio:pedido_crear' %}?disco={{ disco.pk }}" class="btn btn-sm btn-vamp px-3">
+                    <i class="bi bi-bag-heart-fill me-1"></i>{% if disco.es_preventa %}Reservar Preventa{% else %}Comprar Disco{% endif %}
+                  </a>
+                {% else %}
+                  <a href="{% url 'accounts:login' %}?next={% url 'studio:pedido_crear' %}%3Fdisco%3D{{ disco.pk }}" class="btn btn-sm btn-vamp px-3">Iniciar sesión para pedir</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Sección 2: Catálogo Curado de vamp9 Studio (6 álbumes reales con portada HD + audio 30s) -->
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <h2 class="h4 fw-bold mb-1"><i class="bi bi-vinyl-fill text-info me-2"></i>Catálogo Curado — Ediciones Físicas</h2>
+      <p class="text-muted-v9 small mb-0">Selección esencial de vinilos, CDs y casetes en <strong>vamp9 Studio</strong> con <em>preview</em> de audio en vivo.</p>
+    </div>
+    {% if user.is_authenticated %}
+      <a href="{% url 'studio:disco_lista' %}" class="btn btn-sm btn-outline-light">Ver catálogo completo</a>
     {% else %}
       <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-outline-vamp">Inicia sesión para comprar/reservar</a>
     {% endif %}
   </div>
   <div class="row g-4">
-    {% for disco in discos_destacados %}
-      <div class="col-sm-6 col-lg-3">
+    {% for disco in discos_curados %}
+      <div class="col-sm-6 col-lg-4">
         <div class="v9-card v9-card-hover h-100 p-3 d-flex flex-column">
           <div class="vinyl-cover mb-3">
             {% if disco.portada_url %}
-              <img src="{{ disco.portada_url }}" alt="{{ disco.titulo }}">
+              <img src="{{ disco.portada_url }}" alt="{{ disco.titulo }} — {{ disco.artista }}" loading="lazy">
             {% else %}
               <div class="vinyl-disc-art"></div>
             {% endif %}
-            <span class="position-absolute top-0 start-0 m-2 badge {% if disco.es_preventa %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+            <span class="position-absolute top-0 start-0 m-2 badge {% if disco.es_preventa %}bg-warning text-dark{% else %}bg-dark bg-opacity-75 border border-secondary{% endif %}">
               {% if disco.es_preventa %}Preventa{% else %}{{ disco.get_formato_display }}{% endif %}
             </span>
           </div>
-          <div class="small text-muted-v9">{{ disco.genero }} · {{ disco.anio_lanzamiento }}</div>
-          <h3 class="h6 fw-bold text-white mt-1">{{ disco.titulo }}</h3>
-          <div class="mt-auto pt-2 d-flex justify-content-between align-items-center">
+          <div class="small text-muted-v9">{{ disco.artista }} · {{ disco.anio_lanzamiento }}</div>
+          <h3 class="h5 fw-bold text-white mt-1 mb-1">{{ disco.titulo }}</h3>
+          <div class="small text-info mb-2"><i class="bi bi-music-note-beamed me-1"></i>{{ disco.track_destacado|default:disco.genero }}</div>
+          {% if disco.preview_audio_url %}
+            <audio controls preload="none" class="audio-mini mb-3" src="{{ disco.preview_audio_url }}"></audio>
+          {% endif %}
+          <div class="mt-auto pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
             <div>
               <div class="fw-bold text-white">{{ disco.precio_clp|clp }}</div>
               <div class="small text-muted-v9">{{ disco.precio_clp|a_usd:indicadores.dolar }}</div>

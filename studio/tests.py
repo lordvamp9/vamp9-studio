@@ -187,8 +187,12 @@ class Vamp9StudioEndToEndTests(TestCase):
         self.assertEqual(discos_p1.status_code, 200)
         self.assertEqual(discos_p2.status_code, 200)
 
-        filtro = self.client.get(reverse("studio:disco_lista"), {"q": "Midnight", "formato": "VINILO"})
-        self.assertContains(filtro, "Midnight Velvet")
+        filtro = self.client.get(reverse("studio:disco_lista"), {"q": "loveless", "formato": "VINILO"})
+        self.assertContains(filtro, "my bloody valentine")
+
+        propios = self.client.get(reverse("studio:disco_lista"), {"coleccion": "vamp9"})
+        self.assertContains(propios, "Four lesson")
+        self.assertContains(propios, "tehom")
 
     # RF11: Reportes y exportación CSV / Excel / PDF
     def test_reportes_exportacion_csv_excel_pdf(self):

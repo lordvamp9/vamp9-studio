@@ -64,7 +64,8 @@ def _mostrar_errores_validation(request, exc):
 # 1. LANDING PÚBLICA & DASHBOARD (RF08)
 # =========================
 def home_view(request):
-    discos_destacados = Disco.objects.filter(activo=True).order_by("-anio_lanzamiento", "titulo")[:4]
+    discos_propios = Disco.objects.filter(activo=True, artista__iexact="vamp9").order_by("sku")
+    discos_curados = Disco.objects.filter(activo=True).exclude(artista__iexact="vamp9").order_by("sku")[:6]
     salas_destacadas = SalaEstudio.objects.filter(estado=SalaEstudio.ESTADO_DISPONIBLE)[:3]
     eventos_proximos = EventoShowcase.objects.select_related("sala", "disco_destacado").filter(
         estado=EventoShowcase.ESTADO_PROGRAMADO
@@ -74,7 +75,8 @@ def home_view(request):
         request,
         "studio/home.html",
         {
-            "discos_destacados": discos_destacados,
+            "discos_propios": discos_propios,
+            "discos_curados": discos_curados,
             "salas_destacadas": salas_destacadas,
             "eventos_proximos": eventos_proximos,
             "indicadores": indicadores,
@@ -197,12 +199,16 @@ def disco_lista_view(request):
     q = request.GET.get("q", "").strip()
     formato = request.GET.get("formato", "").strip()
     modalidad = request.GET.get("modalidad", "").strip()
+    coleccion = request.GET.get("coleccion", "").strip()
     orden = request.GET.get("orden", "-anio_lanzamiento").strip()
 
-    discos = Disco.objects.all()
+    base_qs = Disco.objects.all()
     if not _es_staff_estudio(request.user):
-        discos = discos.filter(activo=True)
+        base_qs = base_qs.filter(activo=True)
 
+    discos_propios = base_qs.filter(artista__iexact="vamp9").order_by("sku")
+
+    discos = base_qs
     if q:
         discos = discos.filter(
             Q(titulo__icontains=q)
@@ -217,6 +223,10 @@ def disco_lista_view(request):
         discos = discos.filter(es_preventa=True)
     elif modalidad == "stock":
         discos = discos.filter(es_preventa=False, stock_disponible__gt=0)
+    if coleccion == "vamp9":
+        discos = discos.filter(artista__iexact="vamp9")
+    elif coleccion == "curado":
+        discos = discos.exclude(artista__iexact="vamp9")
 
     ordenes_validos = {
         "-anio_lanzamiento": ["-anio_lanzamiento", "titulo"],
@@ -229,14 +239,21 @@ def disco_lista_view(request):
     paginator = Paginator(discos, 6)
     page_obj = paginator.get_page(request.GET.get("page"))
 
+    mostrar_seccion_propios = (
+        not q and not formato and not modalidad and not coleccion and page_obj.number == 1
+    )
+
     return render(
         request,
         "studio/disco_lista.html",
         {
             "page_obj": page_obj,
+            "discos_propios": discos_propios,
+            "mostrar_seccion_propios": mostrar_seccion_propios,
             "q": q,
             "formato": formato,
             "modalidad": modalidad,
+            "coleccion": coleccion,
             "orden": orden,
             "formatos": Disco.FORMATOS,
             "indicadores": obtener_indicadores_chile(),

@@ -244,3 +244,14 @@ def obtener_clima_ciudad(lat, lon):
         return data
     except Exception:
         return {"temp": None, "descripcion": "No disponible", "en_vivo": False}
+
+
+def obtener_preview_deezer_track(track_id):
+    """Obtiene una URL fresca de preview MP3 (30s) desde la API pública de Deezer (sin API key)."""
+    try:
+        resp = requests.get(f"https://api.deezer.com/track/{int(track_id)}", timeout=5)
+        resp.raise_for_status()
+        return resp.json().get("preview") or ""
+    except Exception:
+        return ""
+

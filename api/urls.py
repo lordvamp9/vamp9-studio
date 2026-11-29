@@ -13,5 +13,6 @@ urlpatterns = [
     path("eventos/", views.EventoShowcaseListAPIView.as_view(), name="eventos"),
     path("token/", obtain_auth_token, name="token"),
     path("externa/itunes/", views.itunes_search_proxy_view, name="itunes_search"),
+    path("externa/deezer-track/<int:track_id>/", views.deezer_track_preview_redirect_view, name="deezer_preview"),
     path("externa/indicadores/", views.indicadores_chile_proxy_view, name="indicadores"),
 ]

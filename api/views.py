@@ -1,8 +1,13 @@
+from django.http import HttpResponseNotFound, HttpResponseRedirect
 from rest_framework import generics, permissions
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from studio.models import Disco, EventoShowcase, PedidoDisco, ReservaSesion, SalaEstudio
-from studio.services import buscar_itunes, obtener_indicadores_chile
+from studio.services import (
+    buscar_itunes,
+    obtener_indicadores_chile,
+    obtener_preview_deezer_track,
+)
 from .serializers import (
     DiscoSerializer,
     EventoShowcaseSerializer,
@@ -29,6 +34,7 @@ def api_root_view(request):
             },
             "endpoints_apis_externas_rf15": {
                 "itunes_search": f"{base}externa/itunes/?q=daft+punk",
+                "deezer_preview": f"{base}externa/deezer-track/810382142/",
                 "indicadores_chile": f"{base}externa/indicadores/",
             },
         }
@@ -77,3 +83,12 @@ def itunes_search_proxy_view(request):
 @permission_classes([permissions.AllowAny])
 def indicadores_chile_proxy_view(request):
     return Response(obtener_indicadores_chile())
+
+
+def deezer_track_preview_redirect_view(request, track_id):
+    """Redirige a una URL fresca de preview MP3 (30s) de Deezer sin que expire el token."""
+    url = obtener_preview_deezer_track(track_id)
+    if not url:
+        return HttpResponseNotFound("Preview de audio no disponible temporalmente.")
+    return HttpResponseRedirect(url)
+
