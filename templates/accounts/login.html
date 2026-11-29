@@ -43,30 +43,31 @@
         <svg class="v9-icon v9-accent-text"><use href="{% static 'img/icons.svg' %}#icon-key"></use></svg>
         <h2 class="h6 fw-bold mb-0">Cuentas de Demostración (3 Roles)</h2>
       </div>
-      <p class="small v9-muted mb-3">Prueba el sistema y la restricción de rutas con cualquiera de estos usuarios precargados:</p>
+      <p class="small v9-muted mb-3">Haz clic en cualquier cuenta para autocompletar las credenciales automáticamente:</p>
       <div class="d-grid gap-2 small">
-        <div class="v9-card-subtle p-3">
+        <button type="button" class="v9-card-subtle v9-card-hover p-3 text-start w-100 js-fill-demo" data-demo-user="admin_vamp9" data-demo-pass="Vamp9Admin2026!" style="cursor:pointer;">
           <div class="d-flex justify-content-between align-items-center">
             <strong class="v9-text">Administrador</strong>
             <span class="badge bg-danger">ADMIN</span>
           </div>
           <div class="v9-muted mt-1">Usuario: <code class="v9-text">admin_vamp9</code> · Clave: <code class="v9-text">Vamp9Admin2026!</code></div>
-        </div>
-        <div class="v9-card-subtle p-3">
+        </button>
+        <button type="button" class="v9-card-subtle v9-card-hover p-3 text-start w-100 js-fill-demo" data-demo-user="productor_vamp9" data-demo-pass="Vamp9Prod2026!" style="cursor:pointer;">
           <div class="d-flex justify-content-between align-items-center">
             <strong class="v9-text">Productor / Staff</strong>
             <span class="badge bg-warning text-dark">PRODUCTOR</span>
           </div>
           <div class="v9-muted mt-1">Usuario: <code class="v9-text">productor_vamp9</code> · Clave: <code class="v9-text">Vamp9Prod2026!</code></div>
-        </div>
-        <div class="v9-card-subtle p-3">
+        </button>
+        <button type="button" class="v9-card-subtle v9-card-hover p-3 text-start w-100 js-fill-demo" data-demo-user="cliente_vamp9" data-demo-pass="Vamp9Cliente2026!" style="cursor:pointer;">
           <div class="d-flex justify-content-between align-items-center">
             <strong class="v9-text">Cliente / Artista</strong>
             <span class="badge bg-info text-dark">CLIENTE</span>
           </div>
           <div class="v9-muted mt-1">Usuario: <code class="v9-text">cliente_vamp9</code> · Clave: <code class="v9-text">Vamp9Cliente2026!</code></div>
-        </div>
+        </button>
       </div>
+      <div id="demo-fill-feedback" class="small v9-accent-text fw-medium mt-3 d-none"></div>
     </div>
   </div>
 </div>

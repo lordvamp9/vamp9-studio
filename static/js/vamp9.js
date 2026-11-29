@@ -314,4 +314,33 @@ document.addEventListener("DOMContentLoaded", () => {
     inputCantidad.addEventListener("input", actualizarResumen);
     actualizarResumen();
   }
+
+  // =========================================================================
+  // 5. One-Click Demo Credentials Autofill (Login Page)
+  // =========================================================================
+  const demoBtns = document.querySelectorAll(".js-fill-demo");
+  if (demoBtns.length > 0) {
+    const userInput = document.getElementById("id_username");
+    const passInput = document.getElementById("id_password");
+    const feedbackEl = document.getElementById("demo-fill-feedback");
+
+    demoBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const u = btn.dataset.demoUser || "";
+        const p = btn.dataset.demoPass || "";
+        if (userInput) userInput.value = u;
+        if (passInput) passInput.value = p;
+
+        demoBtns.forEach((b) => (b.style.borderColor = ""));
+        btn.style.borderColor = "var(--v9-accent)";
+
+        if (feedbackEl) {
+          feedbackEl.textContent = `Credenciales de "${u}" completadas. Presiona "Entrar al Sistema".`;
+          feedbackEl.classList.remove("d-none");
+        }
+        const submitBtn = document.querySelector('form button[type="submit"]');
+        if (submitBtn) submitBtn.focus();
+      });
+    });
+  }
 });
