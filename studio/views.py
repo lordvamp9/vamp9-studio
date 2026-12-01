@@ -546,6 +546,18 @@ def pedido_editar_view(request, pk):
     form.fields["disco"].disabled = True
     if request.method == "POST" and form.is_valid():
         actualizado = form.save(commit=False)
+        if pedido.estado == PedidoDisco.ESTADO_CANCELADO:
+            actualizado.save()
+            registrar_historial(
+                request.user,
+                HistorialOperacion.ACCION_EDITAR,
+                "PedidoDisco",
+                actualizado.codigo_pedido,
+                f"Editó pedido cancelado {actualizado.codigo_pedido} (Cantidad: {actualizado.cantidad}, Total: ${actualizado.total_clp:,}).",
+            )
+            messages.success(request, f"Pedido {actualizado.codigo_pedido} actualizado.")
+            return redirect("studio:pedido_detalle", pk=actualizado.pk)
+
         diff = actualizado.cantidad - cantidad_anterior
         if diff > 0 and diff > pedido.disco.stock_disponible:
             messages.error(

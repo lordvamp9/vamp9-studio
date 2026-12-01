@@ -40,8 +40,11 @@ def cambiar_estado_reserva(reserva, nuevo_estado, usuario):
         raise ValidationError(
             f"Transición no permitida: no es posible pasar de '{reserva.get_estado_display()}' a '{nuevo_estado}'."
         )
+    estado_anterior_code = reserva.estado
     estado_anterior = reserva.get_estado_display()
     reserva.estado = nuevo_estado
+    if estado_anterior_code == ReservaSesion.ESTADO_CANCELADA:
+        reserva.full_clean()
     reserva.save(update_fields=["estado", "actualizado_en"])
     registrar_historial(
         usuario,
@@ -87,16 +90,27 @@ def cambiar_estado_pedido(pedido, nuevo_estado, usuario):
             f"Transición no permitida: no es posible pasar de '{pedido.get_estado_display()}' a '{nuevo_estado}'."
         )
     with transaction.atomic():
+        estado_anterior_code = pedido.estado
         estado_anterior = pedido.get_estado_display()
-        pedido.estado = nuevo_estado
-        pedido.save(update_fields=["estado", "actualizado_en"])
-
         nota_stock = ""
-        if nuevo_estado == PedidoDisco.ESTADO_CANCELADO:
+
+        if estado_anterior_code == PedidoDisco.ESTADO_CANCELADO and nuevo_estado == PedidoDisco.ESTADO_PENDIENTE:
+            disco = Disco.objects.get(pk=pedido.disco_id)
+            if pedido.cantidad > disco.stock_disponible:
+                raise ValidationError(
+                    f"Stock insuficiente para reactivar el pedido: solo quedan {disco.stock_disponible} unidad(es)."
+                )
+            disco.stock_disponible -= pedido.cantidad
+            disco.save(update_fields=["stock_disponible"])
+            nota_stock = f" Stock descontado nuevamente (-{pedido.cantidad}, ahora {disco.stock_disponible})."
+        elif nuevo_estado == PedidoDisco.ESTADO_CANCELADO:
             disco = Disco.objects.get(pk=pedido.disco_id)
             disco.stock_disponible += pedido.cantidad
             disco.save(update_fields=["stock_disponible"])
             nota_stock = f" Stock restaurado (+{pedido.cantidad}, ahora {disco.stock_disponible})."
+
+        pedido.estado = nuevo_estado
+        pedido.save(update_fields=["estado", "actualizado_en"])
 
         registrar_historial(
             usuario,

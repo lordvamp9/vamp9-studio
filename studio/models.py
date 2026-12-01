@@ -174,7 +174,7 @@ class ReservaSesion(models.Model):
         ESTADO_CONFIRMADA: [ESTADO_EN_SESION, ESTADO_CANCELADA],
         ESTADO_EN_SESION: [ESTADO_FINALIZADA],
         ESTADO_FINALIZADA: [],
-        ESTADO_CANCELADA: [],
+        ESTADO_CANCELADA: [ESTADO_PENDIENTE],
     }
 
     codigo_reserva = models.CharField(max_length=25, unique=True, editable=False)
@@ -275,7 +275,7 @@ class ReservaSesion(models.Model):
 
     @property
     def es_editable(self):
-        return self.estado not in (self.ESTADO_FINALIZADA, self.ESTADO_CANCELADA)
+        return self.estado != self.ESTADO_FINALIZADA
 
     @property
     def siguientes_estados(self):
@@ -330,7 +330,7 @@ class PedidoDisco(models.Model):
         ESTADO_CONFIRMADO: [ESTADO_PREPARACION, ESTADO_CANCELADO],
         ESTADO_PREPARACION: [ESTADO_ENTREGADO, ESTADO_CANCELADO],
         ESTADO_ENTREGADO: [],
-        ESTADO_CANCELADO: [],
+        ESTADO_CANCELADO: [ESTADO_PENDIENTE],
     }
 
     codigo_pedido = models.CharField(max_length=25, unique=True, editable=False)
@@ -410,7 +410,7 @@ class PedidoDisco(models.Model):
 
     @property
     def es_editable(self):
-        return self.estado not in (self.ESTADO_ENTREGADO, self.ESTADO_CANCELADO)
+        return self.estado != self.ESTADO_ENTREGADO
 
     @property
     def siguientes_estados(self):
