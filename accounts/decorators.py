@@ -4,14 +4,12 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
 from .models import PerfilUsuario
 
-
 def obtener_perfil(user):
     if not user or not user.is_authenticated:
         return None
     rol_default = PerfilUsuario.ROL_ADMIN if user.is_superuser else PerfilUsuario.ROL_CLIENTE
     perfil, _ = PerfilUsuario.objects.get_or_create(user=user, defaults={"rol": rol_default})
     return perfil
-
 
 def rol_requerido(*roles_permitidos):
     """Decorador estricto en servidor: bloquea incluso acceso directo por URL con HTTP 403."""
@@ -27,7 +25,6 @@ def rol_requerido(*roles_permitidos):
             )
         return _wrapped
     return decorator
-
 
 class RolRequiredMixin(LoginRequiredMixin):
     roles_permitidos = ()

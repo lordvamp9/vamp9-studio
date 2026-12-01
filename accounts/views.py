@@ -15,7 +15,6 @@ from .forms import (
 )
 from .models import PerfilUsuario
 
-
 def login_view(request):
     if request.user.is_authenticated:
         return redirect("studio:dashboard")
@@ -30,7 +29,6 @@ def login_view(request):
             return redirect(next_url)
         return redirect("studio:dashboard")
     return render(request, "accounts/login.html", {"form": form, "next": request.GET.get("next", "")})
-
 
 def register_view(request):
     if request.user.is_authenticated:
@@ -53,14 +51,12 @@ def register_view(request):
         return redirect("studio:dashboard")
     return render(request, "accounts/register.html", {"form": form})
 
-
 @login_required
 @require_POST
 def logout_view(request):
     logout(request)
     messages.info(request, "Has cerrado sesión correctamente.")
     return redirect("studio:home")
-
 
 @login_required
 def perfil_view(request):
@@ -78,7 +74,6 @@ def perfil_view(request):
         messages.success(request, "Tus datos de perfil fueron actualizados correctamente.")
         return redirect("accounts:perfil")
     return render(request, "accounts/perfil.html", {"form": form, "perfil": perfil})
-
 
 @login_required
 def cambiar_password_view(request):
@@ -98,7 +93,6 @@ def cambiar_password_view(request):
         return redirect("accounts:perfil")
     return render(request, "accounts/cambiar_password.html", {"form": form, "perfil": perfil})
 
-
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 def lista_usuarios_view(request):
     usuarios = User.objects.select_related("perfil").order_by("username")
@@ -112,7 +106,6 @@ def lista_usuarios_view(request):
             "roles": PerfilUsuario.ROLES,
         },
     )
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 @require_POST
@@ -141,7 +134,6 @@ def cambiar_rol_usuario_view(request, user_id):
     else:
         messages.error(request, "No se pudo actualizar el rol seleccionado.")
     return redirect("accounts:usuarios")
-
 
 def error_403_view(request, exception=None):
     return render(

@@ -2,7 +2,6 @@ from django import template
 
 register = template.Library()
 
-
 @register.filter
 def clp(valor):
     try:
@@ -10,7 +9,6 @@ def clp(valor):
         return f"${numero:,}".replace(",", ".")
     except (ValueError, TypeError):
         return "$0"
-
 
 @register.filter
 def a_usd(valor, tasa_dolar):
@@ -21,7 +19,6 @@ def a_usd(valor, tasa_dolar):
         return f"US${float(valor) / tasa:,.2f}"
     except (ValueError, TypeError):
         return "US$0.00"
-
 
 @register.simple_tag(takes_context=True)
 def querystring_con_pagina(context, page_number):

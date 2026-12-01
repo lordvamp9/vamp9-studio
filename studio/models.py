@@ -5,10 +5,8 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
 
-
 def _generar_codigo(prefijo):
     return f"{prefijo}-{uuid.uuid4().hex[:6].upper()}"
-
 
 class SalaEstudio(models.Model):
     TIPO_GRABACION = "GRABACION"
@@ -66,7 +64,6 @@ class SalaEstudio(models.Model):
     @property
     def esta_disponible(self):
         return self.estado == self.ESTADO_DISPONIBLE
-
 
 class Disco(models.Model):
     FORMATO_VINILO = "VINILO"
@@ -128,7 +125,6 @@ class Disco(models.Model):
             self.sku = self.sku.strip().upper()
         if self.precio_clp is not None and self.precio_clp < 1000:
             raise ValidationError({"precio_clp": "El precio mínimo debe ser de $1.000 CLP."})
-
 
 class ReservaSesion(models.Model):
     BLOQUES = [
@@ -229,7 +225,6 @@ class ReservaSesion(models.Model):
         errores = {}
         hoy = timezone.localdate()
 
-        # Regla de negocio 1: No reservar en fechas pasadas (para reservas activas/nuevas)
         if self.fecha and self.fecha < hoy and self.estado not in (
             self.ESTADO_FINALIZADA,
             self.ESTADO_CANCELADA,
@@ -238,7 +233,6 @@ class ReservaSesion(models.Model):
                 errores["fecha"] = "No se pueden agendar sesiones en fechas pasadas."
 
         if self.sala_id:
-            # Regla de negocio 2: No reservar en salas en mantenimiento
             if (
                 self.sala.estado == SalaEstudio.ESTADO_MANTENIMIENTO
                 and self.estado not in (self.ESTADO_FINALIZADA, self.ESTADO_CANCELADA)
@@ -247,7 +241,6 @@ class ReservaSesion(models.Model):
                     f"La sala '{self.sala.nombre}' se encuentra en mantenimiento y no acepta reservas."
                 )
 
-            # Regla de negocio 3: No superar la capacidad máxima de la sala
             if (
                 self.cantidad_asistentes
                 and self.cantidad_asistentes > self.sala.capacidad_personas
@@ -256,7 +249,6 @@ class ReservaSesion(models.Model):
                     f"La sala admite un máximo de {self.sala.capacidad_personas} personas."
                 )
 
-            # Regla de negocio 4: Evitar solapamiento en la misma sala, fecha y bloque horario
             if self.fecha and self.bloque_horario and self.estado != self.ESTADO_CANCELADA:
                 conflicto = ReservaSesion.objects.filter(
                     sala=self.sala,
@@ -301,7 +293,6 @@ class ReservaSesion(models.Model):
             self.ESTADO_FINALIZADA: "bg-success",
             self.ESTADO_CANCELADA: "bg-secondary",
         }.get(self.estado, "bg-secondary")
-
 
 class PedidoDisco(models.Model):
     TIPO_COMPRA = "COMPRA"
@@ -395,7 +386,6 @@ class PedidoDisco(models.Model):
             if not self.disco.activo and not self.pk:
                 errores["disco"] = "Este disco no se encuentra disponible en el catálogo."
 
-            # Regla de negocio: coherencia entre Preventa y Compra directa
             if self.tipo_solicitud == self.TIPO_COMPRA and self.disco.es_preventa:
                 errores["tipo_solicitud"] = (
                     f"'{self.disco.titulo}' está en preventa; selecciona 'Reserva / Pre-orden'."
@@ -438,7 +428,6 @@ class PedidoDisco(models.Model):
             self.ESTADO_ENTREGADO: "bg-success",
             self.ESTADO_CANCELADO: "bg-secondary",
         }.get(self.estado, "bg-secondary")
-
 
 class EventoShowcase(models.Model):
     ESTADO_PROGRAMADO = "PROGRAMADO"
@@ -496,7 +485,6 @@ class EventoShowcase(models.Model):
     def clean(self):
         if self.codigo:
             self.codigo = self.codigo.strip().upper()
-
 
 class HistorialOperacion(models.Model):
     ACCION_CREAR = "CREAR"

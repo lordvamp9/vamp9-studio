@@ -1,13 +1,9 @@
-// vamp9 studio & discografía — Theme Switcher (Light Default / Dark), Apple Music Player & API Helpers
 document.addEventListener("DOMContentLoaded", () => {
   const ICON_SPRITE = document.body.dataset.iconSprite || "/static/img/icons.svg";
 
   const svgIcon = (name, cls = "v9-icon") =>
     `<svg class="${cls}" aria-hidden="true"><use href="${ICON_SPRITE}#${name}"></use></svg>`;
 
-  // =========================================================================
-  // 1. Light / Dark Mode Switcher (Default: Light)
-  // =========================================================================
   const root = document.documentElement;
   const themeBtn = document.getElementById("btn-theme-toggle");
 
@@ -40,9 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // =========================================================================
-  // 2. Apple Music Style Floating Preview Player
-  // =========================================================================
   const playerBar = document.getElementById("v9-player-bar");
   const playerCover = document.getElementById("v9-player-cover");
   const playerTitle = document.getElementById("v9-player-title");
@@ -157,9 +150,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // =========================================================================
-  // 3. iTunes Search API Live Widget (Reserva de Estudio & Nuevo Disco)
-  // =========================================================================
   const btnBuscarItunes = document.getElementById("btn-buscar-itunes");
   const inputItunes = document.getElementById("input-itunes-query");
   const resultadosDiv = document.getElementById("itunes-resultados");
@@ -265,9 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // =========================================================================
-  // 4. Dynamic Order Calculator (Comprar / Reservar Disco)
-  // =========================================================================
   const discosDataEl = document.getElementById("discos-json-data");
   const selectDisco = document.getElementById("id_disco");
   const inputCantidad = document.getElementById("id_cantidad");
@@ -315,9 +302,6 @@ document.addEventListener("DOMContentLoaded", () => {
     actualizarResumen();
   }
 
-  // =========================================================================
-  // 5. One-Click Demo Credentials Autofill (Login Page)
-  // =========================================================================
   const demoBtns = document.querySelectorAll(".js-fill-demo");
   if (demoBtns.length > 0) {
     const userInput = document.getElementById("id_username");

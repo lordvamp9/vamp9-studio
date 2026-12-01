@@ -3,7 +3,6 @@ from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-
 class PerfilUsuario(models.Model):
     ROL_ADMIN = "ADMIN"
     ROL_PRODUCTOR = "PRODUCTOR"
@@ -56,7 +55,6 @@ class PerfilUsuario(models.Model):
         if self.es_productor:
             return "bg-warning text-dark"
         return "bg-info text-dark"
-
 
 @receiver(post_save, sender=User)
 def crear_o_actualizar_perfil(sender, instance, created, **kwargs):

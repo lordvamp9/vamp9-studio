@@ -13,15 +13,14 @@
 [![Vercel](https://img.shields.io/badge/Vercel-Fluid%20Compute-0F172A?style=for-the-badge&logo=vercel&logoColor=FFFFFF)](https://vercel.com/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-6D28D9?style=for-the-badge&logo=bootstrap&logoColor=FFFFFF)](https://getbootstrap.com/)
 [![Tests](https://img.shields.io/badge/Tests-9%2F9%20Passing-059669?style=for-the-badge&logo=checkmarx&logoColor=FFFFFF)](#pruebas-automatizadas)
-[![Evaluación](https://img.shields.io/badge/INACAP%20TI3041-EV--4%20%C2%B7%2090%2F90-5B3DF5?style=for-the-badge)](#cumplimiento-de-requisitos-9090-puntos)
 
 <br />
 
 **[Abrir Sitio en Producción](https://vamp9-studio.vercel.app/)** &nbsp;·&nbsp;
 **[API RESTful (DRF)](https://vamp9-studio.vercel.app/api/)** &nbsp;·&nbsp;
 **[Galería Visual](#galería-visual)** &nbsp;·&nbsp;
-**[Credenciales Demo](#usuarios-de-prueba-3-roles)** &nbsp;·&nbsp;
-**[Instalación Local](#instalación-base-de-datos-y-ejecución-local)**
+**[Estructura](#estructura-del-proyecto)** &nbsp;·&nbsp;
+**[Instalación y .env](#instalación-variables-de-entorno-y-ejecución-local)**
 
 </div>
 
@@ -29,7 +28,7 @@
 
 ## Galería Visual
 
-Interfaz diseñada con estética limpia estilo **Apple Music / iTunes**: encabezado minimalista, **Modo Claro por defecto** con cambio instantáneo a **Modo Oscuro**, identidad visual morado/azul de **`vamp9`**, iconos vectoriales **`.svg`** (cero emojis), precios **100% en CLP** y reproductor flotante de *previews* de 30 segundos.
+Interfaz con estética inspirada en **Apple Music / iTunes**: encabezado minimalista, **Modo Claro por defecto** con cambio instantáneo a **Modo Oscuro**, identidad morado/azul de **`vamp9`**, iconos vectoriales **`.svg`**, precios **100% en CLP** y reproductor flotante de *previews* de 30 segundos.
 
 <table>
   <tr>
@@ -48,7 +47,7 @@ Interfaz diseñada con estética limpia estilo **Apple Music / iTunes**: encabez
     <td width="50%" align="center">
       <img src="docs/images/showcase-dashboard-admin.webp" alt="Panel de Administración y Chart.js" width="100%" />
       <br />
-      <sub><strong>Panel de Administración</strong> · 4 KPIs desde Neon PostgreSQL + 2 gráficos Chart.js</sub>
+      <sub><strong>Panel de Administración</strong> · KPIs desde Neon PostgreSQL + gráficos Chart.js</sub>
     </td>
     <td width="50%" align="center">
       <img src="docs/images/showcase-login-1click.webp" alt="Login con autocompletado en 1 clic" width="100%" />
@@ -87,15 +86,15 @@ Interfaz diseñada con estética limpia estilo **Apple Music / iTunes**: encabez
 
 ---
 
-## Descripción del Proyecto
+## Descripción y Funcionalidades
 
-**vamp9 Studio & Discografía** es una aplicación web desarrollada con **Django 5.2**, **Django REST Framework**, **Bootstrap 5.3** y **PostgreSQL (Neon en Vercel Marketplace)** para la **Evaluación Sumativa N°4 — Programación Back-End (`TI3041`, INACAP Sede Curicó)**.
+**vamp9 Studio & Discografía** es una plataforma web Full-Stack desarrollada en **Django 5.2**, **Django REST Framework**, **Bootstrap 5.3** y **PostgreSQL (Neon)** que centraliza la operación de un estudio de grabación y sello musical:
 
-El sistema unifica tres procesos clave sobre una misma base de datos relacional en la nube:
-- **Estudio de Grabación & Salas de Ensayo:** catálogo de 5 salas con equipamiento detallado y agendamiento por bloques de 2 horas con validación automática **anti-solapamiento**, control de capacidad máxima y bloqueo de salas en mantenimiento.
-- **Discografía Exclusiva de `vamp9` + Capturado en Estudio:** 2 lanzamientos propios (*Four lesson* y *tehom*, con portadas optimizadas en `static/img/covers/`) junto a 6 discos clásicos (*loveless*, *Silent Hill 2 OST*, *gnb*, *Crystal Castles*, *Visions* e *In Rainbows*) con *previews* de audio de 30s, compra directa, preventas y descuento/devolución atómica de stock en CLP.
-- **Showcases en Vivo (Rauco, Curicó y Tel Aviv):** cartelera de presentaciones vinculada a salas y lanzamientos, integrando clima real por ciudad vía **Open-Meteo API**.
-- **Comprobantes y Pases Digitales QR:** generación en memoria de códigos QR imprimibles para cada pedido de disco y cada sesión agendada.
+- **Estudio de Grabación & Salas:** catálogo de 5 salas con equipamiento y reservas por bloques de 2 horas con validación **anti-solapamiento**, control de aforo máximo y bloqueo automático de salas en mantenimiento.
+- **Discografía Oficial y Preventas (CLP):** 2 lanzamientos exclusivos de `vamp9` (*Four lesson* y *tehom*) junto a 6 discos clásicos (*Capturado en Estudio*) con *previews* de audio de 30s, compras directas, preventas y descuento/devolución atómica de stock (`transaction.atomic`).
+- **Showcases en Vivo:** cartelera programada en **Rauco, Curicó y Tel Aviv** con pronóstico climático real vía **Open-Meteo API**.
+- **Roles, Seguridad y Auditoría:** control de acceso basado en 3 roles (`ADMIN`, `PRODUCTOR`, `CLIENTE`) con bloqueo real en backend (`403 Forbidden`), gestión de perfil/contraseña y bitácora automática de operaciones (`/historial/`).
+- **Dashboard, Reportes y Pases QR:** paneles por rol con KPIs y **Chart.js**, búsqueda multi-campo con filtros y paginación persistente, exportación exacta 1:1 a **CSV**, **Excel (`.xlsx`)** y **PDF (`ReportLab`)**, y comprobantes imprimibles con **código QR en memoria**.
 
 ---
 
@@ -108,33 +107,32 @@ flowchart LR
     D --> W["WhiteNoise (CSS / JS / SVG / WebP)"]
     D --> DB[("Neon PostgreSQL Cloud")]
     D --> QR["Generador QR (en memoria)"]
-    D -. "RF15" .-> IT["iTunes Search API (Previews 30s)"]
-    D -. "RF15" .-> DZ["Deezer Proxy Dinámico (Preview gnb)"]
-    D -. "RF15" .-> OM["Open-Meteo API (Rauco · Curicó · Tel Aviv)"]
-    D -. "API" .-> MI["mindicador.cl (Endpoint Indicadores)"]
+    D -.-> IT["iTunes Search API (Previews 30s)"]
+    D -.-> DZ["Deezer Proxy Dinámico (Preview gnb)"]
+    D -.-> OM["Open-Meteo API (Rauco · Curicó · Tel Aviv)"]
+    D -.-> MI["mindicador.cl (Indicadores)"]
 ```
 
 ---
 
-## Cumplimiento de Requisitos (90/90 Puntos)
+## Estructura del Proyecto
 
-| N.º | Requisito | Pts | Implementación en `vamp9 Studio` |
-| :-: | --- | :-: | --- |
-| 1 | **RF01** Django + Bootstrap | 6 | 3 apps desacopladas (`accounts`, `studio`, `api`), plantillas responsivas con Bootstrap 5.3, modo claro/oscuro, identidad visual morado/azul e iconos 100% `.svg`. |
-| 2 | **RF02** Modelos y relaciones | 6 | **7 modelos propios** (sin contar `User`): `PerfilUsuario`, `SalaEstudio`, `Disco`, `ReservaSesion`, `PedidoDisco`, `EventoShowcase` y `HistorialOperacion`, con claves PK/FK. |
-| 3 | **RF03** Operaciones CRUD | 6 | CRUD completo con confirmaciones y mensajes flash en Discografía, Salas, Pedidos/Preventas, Reservas de Estudio y Showcases. |
-| 4 | **RF04** Validaciones y reglas | 6 | Anti-solapamiento por sala/fecha/bloque, bloqueo de fechas pasadas/mantenimiento/capacidad, descuento y devolución atómica de stock, validación Preventa vs Compra e inmutabilidad de estados finales. |
-| 5 | **RF05** Autenticación y sesiones | 6 | Login con autocompletado demo en 1 clic, registro público de clientes, logout por `POST`, identificación de usuario/rol y protección `@login_required`. |
-| 6 | **RF06 + RF07** Roles y Perfil | 6 | **3 roles** (`ADMIN`, `PRODUCTOR`, `CLIENTE`), administración de roles, bloqueo real en servidor (`403 Forbidden` incluso por URL directa), edición de perfil y cambio de contraseña manteniendo la sesión activa. |
-| 7 | **RF08** Dashboard dinámico | 6 | Dashboards adaptados por rol con 4 KPIs desde Neon PostgreSQL, 2 gráficos dinámicos **Chart.js** reactivos al tema claro/oscuro y actividad reciente. |
-| 8 | **RF09** Búsqueda, filtros y paginación | 6 | Buscador multi-campo (`Q`), filtros combinados (colección, formato, modalidad, estado, sala), ordenamiento y paginación preservando los parámetros GET. |
-| 9 | **RF10** Estados y procesos | 6 | Flujos de 5 estados y transiciones controladas en **Pedidos de Discos** (`Pendiente -> Confirmado -> En Preparación -> Entregado / Cancelado`) y **Reservas de Estudio** (`Pendiente -> Confirmada -> En Sesión -> Finalizada / Cancelada`). |
-| 10 | **RF11** Reportes y exportación | 6 | Vista `/reportes/` filtrable por módulo, estado y rango de fechas con descarga exacta 1:1 a **CSV**, **Excel (`.xlsx`)** y **PDF (`ReportLab`)**. |
-| 11 | **RF12** Historial de operaciones | 6 | Auditoría automática con usuario, operación, entidad y fecha/hora (incluyendo `API_POST`), consultable en `/historial/`. |
-| 12 | **RF13** API RESTful (DRF) | 6 | Endpoints JSON `GET` y `POST` con Django REST Framework conectados a la misma BD PostgreSQL y reflejados al instante en la web. |
-| 13 | **RF14** Despliegue en hosting | 6 | Desplegado en producción en **Vercel (Fluid Compute)** conectado a **Neon PostgreSQL**. |
-| 14 | **RF15** Funcionalidad adicional | 6 | APIs externas gratuitas sin API key (`iTunes Search API`, `Deezer API`, `Open-Meteo`, `mindicador.cl`) + **Pases Digitales QR** imprimibles en memoria. |
-| 15 | **Criterio 15** Usabilidad y entregables | 6 | Interfaz responsiva, datos precargados (`seed_data`), 9 pruebas automatizadas, documentación visual completa y declaración de uso de IA. |
+```text
+vamp9_studio/
+├── accounts/                 # Autenticación, perfiles, decoradores de rol (403) y usuarios
+├── api/                      # Endpoints RESTful DRF, serializers y proxies de APIs externas
+├── studio/                   # Modelos del dominio, servicios de negocio, vistas, reportes y tests
+│   ├── management/commands/  # Comando seed_data para inicializar datos de demostración
+│   └── templatetags/         # Filtros de formato CLP y helpers de plantilla
+├── templates/                # Plantillas HTML modulares (Bootstrap 5.3 + tema claro/oscuro)
+├── static/                   # CSS personalizado, JS (player 30s + tema), iconos SVG y portadas WebP
+├── docs/images/              # Banner y capturas visuales para documentación
+├── vamp9_studio/             # Configuración Django, seguridad, URLs raíz y entrypoint WSGI/ASGI
+├── .env.example              # Plantilla segura de variables de entorno (sin credenciales)
+├── pyproject.toml            # Dependencias Python para Vercel Fluid Compute
+├── requirements.txt          # Dependencias para instalación local con pip
+└── vercel.json               # Enrutamiento de despliegue en Vercel
+```
 
 ---
 
@@ -142,13 +140,13 @@ flowchart LR
 
 Precargados en producción (`https://vamp9-studio.vercel.app/accounts/login/`) con **autocompletado en 1 clic** y regenerables con `python manage.py seed_data`:
 
-| Rol | Nombre | Usuario | Contraseña | Capacidades y restricciones |
+| Rol | Nombre | Usuario | Contraseña | Permisos principales |
 | --- | --- | --- | --- | --- |
-| **Administrador** | `vamp9 Administrador` | `admin_vamp9` | `Vamp9Admin2026!` | Control total: Salas, Discos, Showcases, Pedidos, Reservas, Usuarios/Roles, Reportes e Historial completo. |
-| **Productor / Staff** | `Matias Aravena` | `productor_vamp9` | `Vamp9Prod2026!` | Gestiona Discos, Showcases, Pedidos/Reservas (cambios de estado), Reportes y auditoría operativa. Recibe `403` en `/accounts/usuarios/` y `/salas/nueva/`. |
-| **Cliente / Artista** | `Pia Duran` | `cliente_vamp9` | `Vamp9Cliente2026!` | Explora discografía y salas, compra o reserva en preventa, agenda estudio, consulta sus QR y edita su perfil. Recibe `403` en `/reportes/`, `/historial/`, `/discos/nuevo/`, `/salas/nueva/` y `/accounts/usuarios/`. |
+| **Administrador** | `vamp9 Administrador` | `admin_vamp9` | `Vamp9Admin2026!` | Control total: Salas, Discos, Showcases, Pedidos, Reservas, Usuarios/Roles, Reportes e Historial. |
+| **Productor / Staff** | `Matias Aravena` | `productor_vamp9` | `Vamp9Prod2026!` | Gestiona Discos, Showcases, Pedidos/Reservas (estados), Reportes y auditoría operativa (`403` en Usuarios y creación de Salas). |
+| **Cliente / Artista** | `Pia Duran` | `cliente_vamp9` | `Vamp9Cliente2026!` | Compra/reserva discos, agenda sesiones, consulta sus QR y edita su perfil (`403` en Reportes, Historial, Usuarios y gestión administrativa). |
 
-> Nota: también es posible registrar cuentas nuevas con rol **Cliente / Artista** desde `/accounts/register/`.
+> También se pueden registrar cuentas nuevas con rol **Cliente / Artista** desde `/accounts/register/`.
 
 ---
 
@@ -157,22 +155,22 @@ Precargados en producción (`https://vamp9-studio.vercel.app/accounts/login/`) c
 - **Producción:** `https://vamp9-studio.vercel.app/api/`
 - **Local:** `http://127.0.0.1:8000/api/`
 
-Todas las rutas responden en **JSON**, comparten la misma base de datos PostgreSQL del sistema web y funcionan tanto desde **Postman / Insomnia** como desde la **DRF Browsable API**.
+Todas las rutas responden en **JSON**, comparten la misma base de datos PostgreSQL del sistema web y funcionan desde **Postman / Insomnia** o la **DRF Browsable API**.
 
 | Endpoint | Métodos | Descripción |
 | --- | --- | --- |
 | `/api/` | `GET` | Índice JSON con todos los endpoints propios y externos disponibles. |
 | `/api/discos/` | `GET`, `POST` | Lista el catálogo o registra un nuevo disco (visible de inmediato en `/discos/`). |
 | `/api/salas/` | `GET`, `POST` | Lista las salas del estudio o registra una nueva sala. |
-| `/api/pedidos/` | `GET`, `POST` | Lista compras/preventas o crea un nuevo pedido validando y descontando stock real. |
-| `/api/reservas/` | `GET`, `POST` | Lista sesiones o agenda una nueva reserva validando anti-solapamiento, fechas y capacidad. |
-| `/api/eventos/` | `GET` | Cartelera de showcases programados (Rauco, Curicó y Tel Aviv). |
-| `/api/token/` | `POST` | Obtención opcional de Token DRF (`{"username": "...", "password": "..."}`). |
-| `/api/externa/itunes/?q=radiohead` | `GET` | Proxy a iTunes Search API (previews MP3/M4A de 30s y portadas HD). |
-| `/api/externa/deezer-track/810382142/` | `GET` | Redirección dinámica a preview MP3 fresco de Deezer API (evita expiración de enlaces). |
-| `/api/externa/indicadores/` | `GET` | Proxy a `mindicador.cl` (indicadores económicos actualizados en Chile). |
+| `/api/pedidos/` | `GET`, `POST` | Lista compras/preventas o crea un nuevo pedido validando y descontando stock. |
+| `/api/reservas/` | `GET`, `POST` | Lista sesiones o agenda una nueva reserva validando anti-solapamiento y capacidad. |
+| `/api/eventos/` | `GET` | Cartelera de showcases programados. |
+| `/api/token/` | `POST` | Obtención de Token DRF (`{"username": "...", "password": "..."}`). |
+| `/api/externa/itunes/?q=radiohead` | `GET` | Proxy a iTunes Search API (previews de 30s y portadas HD). |
+| `/api/externa/deezer-track/810382142/` | `GET` | Redirección dinámica a preview MP3 fresco de Deezer API. |
+| `/api/externa/indicadores/` | `GET` | Proxy a `mindicador.cl`. |
 
-### Ejemplos de Payload JSON para Postman / Insomnia
+### Ejemplos de Payload JSON
 
 <details>
 <summary><strong>1. POST /api/discos/ — Registrar un nuevo disco</strong></summary>
@@ -192,7 +190,7 @@ Todas las rutas responden en **JSON**, comparten la misma base de datos PostgreS
   "descripcion": "Edición registrada vía API RESTful."
 }
 ```
-Respuesta esperada (`201 Created`): objeto JSON del disco creado con `id` y `creado_en`, reflejado al instante en `/discos/` y registrado en el Historial (`API_POST`).
+Respuesta esperada (`201 Created`): disco creado con `id` y `creado_en`, reflejado al instante en `/discos/` y en `/historial/`.
 </details>
 
 <details>
@@ -224,7 +222,7 @@ Respuesta esperada (`201 Created`): objeto JSON del disco creado con `id` y `cre
   "notas": "Pedido generado desde Postman"
 }
 ```
-Respuesta esperada (`201 Created`): pedido creado con `codigo_pedido`, `total_clp` calculado y stock del disco descontado en BD.
+Respuesta esperada (`201 Created`): pedido creado con `codigo_pedido`, `total_clp` calculado y stock del disco descontado.
 </details>
 
 <details>
@@ -241,16 +239,29 @@ Respuesta esperada (`201 Created`): pedido creado con `codigo_pedido`, `total_cl
   "notas": "Reserva creada desde Postman"
 }
 ```
-Respuesta esperada (`201 Created`): reserva generada con `codigo_reserva` y `total_clp` calculado (si el bloque ya está ocupado, responde `400 Bad Request` por regla anti-solapamiento).
+Respuesta esperada (`201 Created`): reserva generada con `codigo_reserva` y `total_clp` calculado (si el bloque está ocupado, responde `400 Bad Request`).
 </details>
 
 ---
 
-## Instalación, Base de Datos y Ejecución Local
+## Instalación, Variables de Entorno y Ejecución Local
 
-### Requisitos previos
-- Python `3.12` o superior
-- `pip` y `git`
+### Seguridad y configuración de `.env`
+
+Este repositorio **no incluye archivos `.env` ni credenciales reales** (`.env` y `.env.*` están excluidos en `.gitignore`). En producción, Django exige `DJANGO_SECRET_KEY` por entorno y activa cookies `Secure`/`HttpOnly`, `HSTS`, `X-Frame-Options: DENY` y `X-Content-Type-Options: nosniff`.
+
+Para configurar tu entorno local, copia `.env.example` a `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Variables disponibles:
+- `DJANGO_SECRET_KEY`: clave criptográfica única de Django (obligatoria cuando `DEBUG=False`).
+- `DEBUG`: `True` en desarrollo local, `False` en producción.
+- `ALLOWED_HOSTS`: lista separada por comas de dominios permitidos.
+- `CSRF_TRUSTED_ORIGINS`: orígenes confiables HTTPS para protección CSRF.
+- `DATABASE_URL`: cadena de conexión PostgreSQL (por ejemplo, Neon Postgres). Si se deja vacía en local, Django utiliza automáticamente `db.sqlite3`.
 
 ### Pasos para instalar y ejecutar
 
@@ -266,18 +277,14 @@ python -m venv .venv
 # Linux / macOS:
 # source .venv/bin/activate
 
-# 3. Instalar dependencias desde requirements.txt
+# 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Configurar base de datos (opcional)
-# Si se define DATABASE_URL en .env.local (ver .env.example), se conecta a PostgreSQL (Neon).
-# Si no se define DATABASE_URL, Django utiliza automáticamente SQLite en local.
-
-# 5. Generar tablas (migraciones) y poblar datos de prueba
+# 4. Aplicar migraciones y poblar datos iniciales
 python manage.py migrate
 python manage.py seed_data
 
-# 6. Iniciar el servidor local
+# 5. Iniciar el servidor de desarrollo
 python manage.py runserver
 ```
 
@@ -289,31 +296,29 @@ Acceder en el navegador a `http://127.0.0.1:8000/`.
 python manage.py test studio -v 2
 ```
 
-La suite ejecuta **9 pruebas end-to-end** que validan: redirección a login en rutas privadas, bloqueo `403` por URL directa en los 3 roles, edición de perfil, descuento atómico y devolución de stock, regla de preventa, anti-solapamiento y mantenimiento de salas, dashboard y paginación, exportación CSV/Excel/PDF, endpoints DRF `GET`/`POST` y carga del entrypoint WSGI para Vercel.
+La suite ejecuta **9 pruebas end-to-end** que validan: protección de rutas y redirección al login, bloqueo `403` por URL directa en los 3 roles, gestión de perfil, descuento y devolución atómica de stock, regla de preventa, anti-solapamiento y mantenimiento de salas, dashboard y paginación, exportación CSV/Excel/PDF, endpoints DRF `GET`/`POST` y carga del entrypoint WSGI para Vercel.
 
 ---
 
 ## Despliegue en Vercel + Neon PostgreSQL
 
-El proyecto se encuentra desplegado y conectado en modo continuo (CI/CD) desde GitHub hacia Vercel:
-1. Repositorio privado `lordvamp9/vamp9-studio` conectado al proyecto `vamp9-studio` en Vercel (detección nativa de Django 5.2 sobre Python 3.12 Fluid Compute vía `pyproject.toml` y `vercel.json`).
-2. Integración **Neon Postgres** aprovisionada desde **Vercel Marketplace** (`DATABASE_URL` inyectada automáticamente en Production, Preview y Development).
-3. Variables configuradas en Vercel (*Settings -> Environment Variables*): `DJANGO_SECRET_KEY` y `DEBUG=False`.
-4. Esquema y datos de demostración aplicados en Neon mediante `python manage.py migrate` y `python manage.py seed_data`.
+1. Repositorio `lordvamp9/vamp9-studio` conectado a **Vercel Fluid Compute** (Python 3.12) mediante `pyproject.toml` y `vercel.json`.
+2. Base de datos **Neon PostgreSQL** aprovisionada desde **Vercel Marketplace** con `DATABASE_URL` inyectada por entorno.
+3. Variables de entorno configuradas en Vercel: `DJANGO_SECRET_KEY` y `DEBUG=False`.
+4. Migraciones y datos precargados aplicados sobre Neon con `python manage.py migrate` y `python manage.py seed_data`.
 
 ---
 
-## Declaración sobre el Uso de Herramientas de Inteligencia Artificial
+## Declaración de Uso de Herramientas de IA
 
-En cumplimiento con lo solicitado en la **Evaluación Sumativa N°4 (Sección 6)**, se declara el uso de **Antigravity CLI** como herramienta de asistencia puntual durante el desarrollo de **vamp9 Studio & Discografía**.
+Durante el desarrollo de **vamp9 Studio & Discografía** se utilizó **Antigravity CLI** como herramienta de asistencia puntual en la generación de estructura base Django/DRF, configuración de despliegue en Vercel con Neon PostgreSQL y elaboración inicial de pruebas automatizadas.
 
-- **Apoyo asistido con Antigravity CLI:** aceleración en la generación de estructura base de vistas/plantillas Django y DRF, apoyo en la configuración de despliegue en Vercel con Neon PostgreSQL y elaboración inicial de la suite de pruebas automatizadas.
-- **Trabajo manual, decisiones y autoría propia (`vamp9`):** definición del concepto y alcance del proyecto (estudio de grabación combinado con tienda/preventas de discografía), elección y curaduría de los 6 álbumes del catálogo y los 2 lanzamientos propios (*Four lesson* y *tehom*), creación y preparación del icono oficial y las portadas personalizadas de los discos exclusivos, dirección estética del rediseño visual, gestión del repositorio privado en GitHub, habilitación e integración del complemento de Neon en Vercel, revisión visual y funcional tanto en entorno local como en producción, y validación integral del código para su defensa técnica.
+La definición del concepto, alcance funcional, curaduría del catálogo musical, creación del icono oficial y portadas exclusivas (*Four lesson* y *tehom*), dirección estética de la interfaz, gestión de GitHub/Vercel y validación técnica integral corresponden al trabajo propio de **vamp9**.
 
 ---
 
 <div align="center">
   <img src="static/img/brand/vamp9-icon.webp" alt="vamp9" width="28" />
   <br />
-  <sub>Desarrollado por <strong>vamp9</strong> (<a href="https://github.com/lordvamp9">@lordvamp9</a>) &nbsp;·&nbsp; Programación Back-End (TI3041) &nbsp;·&nbsp; INACAP Curicó 2026</sub>
+  <sub>Desarrollado por <strong>vamp9</strong> (<a href="https://github.com/lordvamp9">@lordvamp9</a>) &nbsp;·&nbsp; Programación Back-End (TI3041) &nbsp;·&nbsp; 2026</sub>
 </div>

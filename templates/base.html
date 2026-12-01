@@ -23,7 +23,6 @@
 </head>
 <body data-icon-sprite="{% static 'img/icons.svg' %}">
 
-  <!-- Encabezado Minimalista estilo Apple Music: solo marca + API REST + toggle tema + Iniciar Sesión/Cuenta -->
   <header class="v9-header no-print">
     <div class="{% if user.is_authenticated and request.resolver_match.url_name != 'home' %}container-fluid px-3 px-lg-4{% else %}container{% endif %} v9-header-inner">
       <div class="d-flex align-items-center gap-2 gap-md-3">
@@ -102,7 +101,6 @@
   </header>
 
   {% if user.is_authenticated and request.resolver_match.url_name != 'home' %}
-    <!-- Drawer móvil estilo Apple Music -->
     <div class="offcanvas offcanvas-start v9-offcanvas no-print" tabindex="-1" id="mobileSidebar" style="width:270px;">
       <div class="offcanvas-header border-bottom" style="border-color: var(--v9-border) !important;">
         <span class="d-inline-flex align-items-center gap-2 fw-semibold v9-text">
@@ -149,7 +147,6 @@
     </main>
   {% endif %}
 
-  <!-- Reproductor flotante estilo Apple Music para previews de 30s -->
   <div id="v9-player-bar" class="v9-player-bar no-print" role="region" aria-label="Reproductor de preview">
     <img id="v9-player-cover" src="" alt="" class="v9-player-cover">
     <div class="flex-grow-1 min-w-0">

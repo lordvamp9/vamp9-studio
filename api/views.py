@@ -16,7 +16,6 @@ from .serializers import (
     SalaEstudioSerializer,
 )
 
-
 @api_view(["GET"])
 @permission_classes([permissions.AllowAny])
 def api_root_view(request):
@@ -32,7 +31,7 @@ def api_root_view(request):
                 "reservas_estudio_get_post": f"{base}reservas/",
                 "eventos_showcase_get": f"{base}eventos/",
             },
-            "endpoints_apis_externas_rf15": {
+            "endpoints_externos": {
                 "itunes_search": f"{base}externa/itunes/?q=daft+punk",
                 "deezer_preview": f"{base}externa/deezer-track/810382142/",
                 "indicadores_chile": f"{base}externa/indicadores/",
@@ -40,36 +39,30 @@ def api_root_view(request):
         }
     )
 
-
 class DiscoListCreateAPIView(generics.ListCreateAPIView):
     queryset = Disco.objects.all().order_by("-anio_lanzamiento", "titulo")
     serializer_class = DiscoSerializer
     permission_classes = [permissions.AllowAny]
-
 
 class SalaEstudioListCreateAPIView(generics.ListCreateAPIView):
     queryset = SalaEstudio.objects.all().order_by("nombre")
     serializer_class = SalaEstudioSerializer
     permission_classes = [permissions.AllowAny]
 
-
 class PedidoDiscoListCreateAPIView(generics.ListCreateAPIView):
     queryset = PedidoDisco.objects.select_related("disco", "usuario").order_by("-creado_en")
     serializer_class = PedidoDiscoSerializer
     permission_classes = [permissions.AllowAny]
-
 
 class ReservaSesionListCreateAPIView(generics.ListCreateAPIView):
     queryset = ReservaSesion.objects.select_related("sala", "usuario").order_by("-fecha", "bloque_horario")
     serializer_class = ReservaSesionSerializer
     permission_classes = [permissions.AllowAny]
 
-
 class EventoShowcaseListAPIView(generics.ListAPIView):
     queryset = EventoShowcase.objects.select_related("sala", "disco_destacado").order_by("fecha_hora")
     serializer_class = EventoShowcaseSerializer
     permission_classes = [permissions.AllowAny]
-
 
 @api_view(["GET"])
 @permission_classes([permissions.AllowAny])
@@ -78,12 +71,10 @@ def itunes_search_proxy_view(request):
     limite = request.GET.get("limit", 6)
     return Response(buscar_itunes(q, limite=limite))
 
-
 @api_view(["GET"])
 @permission_classes([permissions.AllowAny])
 def indicadores_chile_proxy_view(request):
     return Response(obtener_indicadores_chile())
-
 
 def deezer_track_preview_redirect_view(request, track_id):
     """Redirige a una URL fresca de preview MP3 (30s) de Deezer sin que expire el token."""

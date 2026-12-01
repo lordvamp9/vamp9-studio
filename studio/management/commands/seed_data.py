@@ -12,14 +12,12 @@ from studio.models import (
     SalaEstudio,
 )
 
-
 class Command(BaseCommand):
     help = "Carga datos de prueba completos e idempotentes para vamp9 Studio & Discografía."
 
     def handle(self, *args, **options):
         self.stdout.write("Iniciando carga de datos de prueba para vamp9 Studio & Discografía...")
 
-        # 1. Usuarios de prueba para los 3 roles (RF06 + Sección 6)
         usuarios_cfg = [
             (
                 "admin_vamp9",
@@ -85,7 +83,6 @@ class Command(BaseCommand):
             perfil.save()
             users_map[username] = user
 
-        # 2. Salas de Estudio (RF02 + Opción 1)
         salas_data = [
             {
                 "codigo": "SALA-A1",
@@ -143,7 +140,6 @@ class Command(BaseCommand):
             sala, _ = SalaEstudio.objects.update_or_create(codigo=item["codigo"], defaults=item)
             salas_map[sala.codigo] = sala
 
-        # 3. Discografía oficial de vamp9 (2 exclusivos propios) + Catálogo Curado (6 álbumes reales)
         discos_data = [
             {
                 "sku": "V9-LP-001",
@@ -273,7 +269,6 @@ class Command(BaseCommand):
 
         hoy = timezone.localdate()
 
-        # 4. Reservas de Estudio de ejemplo (varios estados para Dashboard y pruebas)
         if not ReservaSesion.objects.exists():
             reservas_seed = [
                 (
@@ -356,7 +351,6 @@ class Command(BaseCommand):
                     notas=notas,
                 )
 
-        # 5. Pedidos / Reservas de Discos de la discografía de vamp9
         if not PedidoDisco.objects.exists():
             pedidos_seed = [
                 (
@@ -443,7 +437,6 @@ class Command(BaseCommand):
                     notas=notas,
                 )
 
-        # 6. Eventos Showcase (Puente con Opción 4 + Open-Meteo clima en vivo)
         ahora = timezone.now()
         eventos_data = [
             {
@@ -492,7 +485,6 @@ class Command(BaseCommand):
         for ev in eventos_data:
             EventoShowcase.objects.update_or_create(codigo=ev["codigo"], defaults=ev)
 
-        # 7. Historial inicial de auditoría (RF12)
         if not HistorialOperacion.objects.exists():
             HistorialOperacion.objects.bulk_create(
                 [

@@ -10,7 +10,6 @@ from .models import Disco, HistorialOperacion, PedidoDisco, ReservaSesion
 _CACHE_INDICADORES = {"timestamp": 0, "data": None}
 _CACHE_CLIMA = {}
 
-
 def registrar_historial(usuario, accion, entidad, referencia_id="", detalle=""):
     user_obj = usuario if (usuario and getattr(usuario, "is_authenticated", False)) else None
     return HistorialOperacion.objects.create(
@@ -20,7 +19,6 @@ def registrar_historial(usuario, accion, entidad, referencia_id="", detalle=""):
         referencia_id=str(referencia_id),
         detalle=detalle,
     )
-
 
 def crear_reserva_estudio(reserva, usuario, via_api=False):
     reserva.usuario = usuario
@@ -35,7 +33,6 @@ def crear_reserva_estudio(reserva, usuario, via_api=False):
         f"Reservó '{reserva.sala.nombre}' para {reserva.fecha:%d/%m/%Y} ({reserva.bloque_horario}) - Total ${reserva.total_clp:,} CLP.",
     )
     return reserva
-
 
 def cambiar_estado_reserva(reserva, nuevo_estado, usuario):
     permitidos = ReservaSesion.TRANSICIONES_VALIDAS.get(reserva.estado, [])
@@ -54,7 +51,6 @@ def cambiar_estado_reserva(reserva, nuevo_estado, usuario):
         f"Cambió estado de reserva {reserva.codigo_reserva} de {estado_anterior} a {reserva.get_estado_display()}.",
     )
     return reserva
-
 
 def crear_pedido_disco(pedido, usuario, via_api=False):
     with transaction.atomic():
@@ -84,7 +80,6 @@ def crear_pedido_disco(pedido, usuario, via_api=False):
         )
         return pedido
 
-
 def cambiar_estado_pedido(pedido, nuevo_estado, usuario):
     permitidos = PedidoDisco.TRANSICIONES_VALIDAS.get(pedido.estado, [])
     if nuevo_estado not in permitidos:
@@ -112,7 +107,6 @@ def cambiar_estado_pedido(pedido, nuevo_estado, usuario):
         )
         return pedido
 
-
 def generar_qr_base64(texto):
     qr = qrcode.QRCode(
         version=1,
@@ -127,7 +121,6 @@ def generar_qr_base64(texto):
     img.save(buffer, format="PNG")
     encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
     return f"data:image/png;base64,{encoded}"
-
 
 def obtener_indicadores_chile():
     """Consulta mindicador.cl (API REST pública chilena sin API key) con caché de 15 min y fallback."""
@@ -156,7 +149,6 @@ def obtener_indicadores_chile():
         return data
     except Exception:
         return fallback
-
 
 def buscar_itunes(termino, limite=6):
     """Consulta iTunes Search API (gratis, sin API key) para previews de audio 30s y portadas HD."""
@@ -199,7 +191,6 @@ def buscar_itunes(termino, limite=6):
             "error": "No fue posible conectar con iTunes API en este momento. Puedes ingresar los datos manualmente.",
         }
 
-
 WEATHER_DESC = {
     0: "Despejado",
     1: "Mayormente despejado",
@@ -212,7 +203,6 @@ WEATHER_DESC = {
     80: "Chubascos",
     95: "Tormenta",
 }
-
 
 def obtener_clima_ciudad(lat, lon):
     """Consulta Open-Meteo API (gratis, sin API key) con caché por coordenadas."""
@@ -244,7 +234,6 @@ def obtener_clima_ciudad(lat, lon):
         return data
     except Exception:
         return {"temp": None, "descripcion": "No disponible", "en_vivo": False}
-
 
 def obtener_preview_deezer_track(track_id):
     """Obtiene una URL fresca de preview MP3 (30s) desde la API pública de Deezer (sin API key)."""

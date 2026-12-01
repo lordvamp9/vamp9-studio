@@ -4,7 +4,6 @@ from rest_framework import serializers
 from studio.models import Disco, EventoShowcase, PedidoDisco, ReservaSesion, SalaEstudio
 from studio.services import crear_pedido_disco, crear_reserva_estudio, registrar_historial
 
-
 def _usuario_api_por_defecto(request):
     if request and request.user and request.user.is_authenticated:
         return request.user
@@ -12,7 +11,6 @@ def _usuario_api_por_defecto(request):
         User.objects.filter(username="cliente_vamp9").first()
         or User.objects.order_by("id").first()
     )
-
 
 class DiscoSerializer(serializers.ModelSerializer):
     formato_display = serializers.CharField(source="get_formato_display", read_only=True)
@@ -53,7 +51,6 @@ class DiscoSerializer(serializers.ModelSerializer):
         )
         return disco
 
-
 class SalaEstudioSerializer(serializers.ModelSerializer):
     tipo_display = serializers.CharField(source="get_tipo_display", read_only=True)
     estado_display = serializers.CharField(source="get_estado_display", read_only=True)
@@ -88,7 +85,6 @@ class SalaEstudioSerializer(serializers.ModelSerializer):
             f"Registró sala '{sala.nombre}' ({sala.codigo}) vía API REST.",
         )
         return sala
-
 
 class PedidoDiscoSerializer(serializers.ModelSerializer):
     disco_titulo = serializers.CharField(source="disco.titulo", read_only=True)
@@ -139,7 +135,6 @@ class PedidoDiscoSerializer(serializers.ModelSerializer):
                 exc.message_dict if hasattr(exc, "message_dict") else exc.messages
             )
 
-
 class ReservaSesionSerializer(serializers.ModelSerializer):
     sala_nombre = serializers.CharField(source="sala.nombre", read_only=True)
     usuario_username = serializers.CharField(source="usuario.username", read_only=True)
@@ -185,7 +180,6 @@ class ReservaSesionSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 exc.message_dict if hasattr(exc, "message_dict") else exc.messages
             )
-
 
 class EventoShowcaseSerializer(serializers.ModelSerializer):
     sala_nombre = serializers.CharField(source="sala.nombre", read_only=True)

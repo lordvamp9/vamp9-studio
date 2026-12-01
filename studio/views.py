@@ -44,11 +44,9 @@ from .services import (
     registrar_historial,
 )
 
-
 def _es_staff_estudio(user):
     perfil = obtener_perfil(user)
     return bool(perfil and perfil.es_staff_estudio)
-
 
 def _mostrar_errores_validation(request, exc):
     if hasattr(exc, "message_dict"):
@@ -59,10 +57,6 @@ def _mostrar_errores_validation(request, exc):
         for msg in exc.messages:
             messages.error(request, msg)
 
-
-# =========================
-# 1. LANDING PÚBLICA & DASHBOARD (RF08)
-# =========================
 def home_view(request):
     discos_propios = Disco.objects.filter(activo=True, artista__iexact="vamp9").order_by("sku")
     discos_curados = Disco.objects.filter(activo=True).exclude(artista__iexact="vamp9").order_by("sku")[:6]
@@ -84,7 +78,6 @@ def home_view(request):
             "total_salas": SalaEstudio.objects.count(),
         },
     )
-
 
 @login_required
 def dashboard_view(request):
@@ -143,7 +136,6 @@ def dashboard_view(request):
         },
     ]
 
-    # Gráfico 1: Pedidos de Discos por Estado
     estado_labels_pedidos = dict(PedidoDisco.ESTADOS)
     pedidos_por_estado_raw = pedidos_qs.values("estado").annotate(total=Count("id"))
     pedidos_map = {row["estado"]: row["total"] for row in pedidos_por_estado_raw}
@@ -152,7 +144,6 @@ def dashboard_view(request):
         "data": [pedidos_map.get(code, 0) for code, _ in PedidoDisco.ESTADOS],
     }
 
-    # Gráfico 2: Reservas por Sala (Staff) o por Estado de Reserva (Cliente)
     if es_staff:
         salas_raw = (
             SalaEstudio.objects.annotate(
@@ -190,10 +181,6 @@ def dashboard_view(request):
         },
     )
 
-
-# =========================
-# 2. DISCOGRAFÍA DE vamp9 (RF03, RF09)
-# =========================
 @login_required
 def disco_lista_view(request):
     q = request.GET.get("q", "").strip()
@@ -260,7 +247,6 @@ def disco_lista_view(request):
         },
     )
 
-
 @login_required
 def disco_detalle_view(request, pk):
     disco = get_object_or_404(Disco, pk=pk)
@@ -277,7 +263,6 @@ def disco_detalle_view(request, pk):
         },
     )
 
-
 @rol_requerido(PerfilUsuario.ROL_ADMIN, PerfilUsuario.ROL_PRODUCTOR)
 def disco_crear_view(request):
     form = DiscoForm(request.POST or None)
@@ -293,7 +278,6 @@ def disco_crear_view(request):
         messages.success(request, f"Disco '{disco.titulo}' registrado correctamente.")
         return redirect("studio:disco_detalle", pk=disco.pk)
     return render(request, "studio/disco_form.html", {"form": form, "modo": "Nuevo Disco"})
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN, PerfilUsuario.ROL_PRODUCTOR)
 def disco_editar_view(request, pk):
@@ -315,7 +299,6 @@ def disco_editar_view(request, pk):
         "studio/disco_form.html",
         {"form": form, "disco": disco, "modo": "Editar Disco"},
     )
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 def disco_eliminar_view(request, pk):
@@ -350,10 +333,6 @@ def disco_eliminar_view(request, pk):
         },
     )
 
-
-# =========================
-# 3. SALAS DE ESTUDIO (RF03, RF09)
-# =========================
 @login_required
 def sala_lista_view(request):
     q = request.GET.get("q", "").strip()
@@ -388,7 +367,6 @@ def sala_lista_view(request):
         },
     )
 
-
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 def sala_crear_view(request):
     form = SalaEstudioForm(request.POST or None)
@@ -404,7 +382,6 @@ def sala_crear_view(request):
         messages.success(request, f"Sala '{sala.nombre}' creada correctamente.")
         return redirect("studio:sala_lista")
     return render(request, "studio/sala_form.html", {"form": form, "modo": "Nueva Sala de Estudio"})
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 def sala_editar_view(request, pk):
@@ -422,7 +399,6 @@ def sala_editar_view(request, pk):
         messages.success(request, f"Sala '{sala.nombre}' actualizada.")
         return redirect("studio:sala_lista")
     return render(request, "studio/sala_form.html", {"form": form, "sala": sala, "modo": "Editar Sala"})
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 def sala_eliminar_view(request, pk):
@@ -453,10 +429,6 @@ def sala_eliminar_view(request, pk):
         {"objeto": sala, "tipo": "Sala de Estudio", "volver_url": "studio:sala_lista"},
     )
 
-
-# =========================
-# 4. PEDIDOS / RESERVAS DE DISCOS (RF03, RF04, RF09, RF10, RF15 QR)
-# =========================
 @login_required
 def pedido_lista_view(request):
     es_staff = _es_staff_estudio(request.user)
@@ -495,7 +467,6 @@ def pedido_lista_view(request):
             "es_staff": es_staff,
         },
     )
-
 
 @login_required
 def pedido_crear_view(request):
@@ -536,7 +507,6 @@ def pedido_crear_view(request):
         },
     )
 
-
 @login_required
 def pedido_detalle_view(request, pk):
     pedido = get_object_or_404(PedidoDisco.objects.select_related("disco", "usuario"), pk=pk)
@@ -561,7 +531,6 @@ def pedido_detalle_view(request, pk):
         },
     )
 
-
 @rol_requerido(PerfilUsuario.ROL_ADMIN, PerfilUsuario.ROL_PRODUCTOR)
 def pedido_editar_view(request, pk):
     pedido = get_object_or_404(PedidoDisco, pk=pk)
@@ -574,7 +543,6 @@ def pedido_editar_view(request, pk):
 
     cantidad_anterior = pedido.cantidad
     form = PedidoDiscoForm(request.POST or None, instance=pedido)
-    # Mantener disco fijo en edición para coherencia simple de stock
     form.fields["disco"].disabled = True
     if request.method == "POST" and form.is_valid():
         actualizado = form.save(commit=False)
@@ -604,7 +572,6 @@ def pedido_editar_view(request, pk):
         {"form": form, "pedido": pedido, "modo": f"Editar Pedido {pedido.codigo_pedido}"},
     )
 
-
 @login_required
 @require_POST
 def pedido_cambiar_estado_view(request, pk):
@@ -613,7 +580,6 @@ def pedido_cambiar_estado_view(request, pk):
     es_staff = _es_staff_estudio(request.user)
 
     if not es_staff:
-        # Cliente solo puede cancelar su propio pedido mientras está Pendiente
         if pedido.usuario != request.user or nuevo_estado != PedidoDisco.ESTADO_CANCELADO or pedido.estado != PedidoDisco.ESTADO_PENDIENTE:
             raise PermissionDenied("Solo el equipo de vamp9 puede avanzar este estado.")
 
@@ -627,7 +593,6 @@ def pedido_cambiar_estado_view(request, pk):
         _mostrar_errores_validation(request, exc)
 
     return redirect("studio:pedido_detalle", pk=pedido.pk)
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 def pedido_eliminar_view(request, pk):
@@ -653,10 +618,6 @@ def pedido_eliminar_view(request, pk):
         {"objeto": pedido, "tipo": "Pedido / Reserva de Disco", "volver_url": "studio:pedido_lista"},
     )
 
-
-# =========================
-# 5. RESERVAS DE ESTUDIO (Opción 1 + RF03, RF04, RF09, RF10, RF15 iTunes/QR)
-# =========================
 @login_required
 def reserva_lista_view(request):
     es_staff = _es_staff_estudio(request.user)
@@ -696,7 +657,6 @@ def reserva_lista_view(request):
         },
     )
 
-
 @login_required
 def reserva_crear_view(request):
     initial = {}
@@ -725,7 +685,6 @@ def reserva_crear_view(request):
         {"form": form, "modo": "Agendar Sesión en vamp9 Studio"},
     )
 
-
 @login_required
 def reserva_detalle_view(request, pk):
     reserva = get_object_or_404(ReservaSesion.objects.select_related("sala", "usuario"), pk=pk)
@@ -749,7 +708,6 @@ def reserva_detalle_view(request, pk):
             "indicadores": obtener_indicadores_chile(),
         },
     )
-
 
 @login_required
 def reserva_editar_view(request, pk):
@@ -785,7 +743,6 @@ def reserva_editar_view(request, pk):
         {"form": form, "reserva": reserva, "modo": f"Editar Reserva {reserva.codigo_reserva}"},
     )
 
-
 @login_required
 @require_POST
 def reserva_cambiar_estado_view(request, pk):
@@ -808,7 +765,6 @@ def reserva_cambiar_estado_view(request, pk):
 
     return redirect("studio:reserva_detalle", pk=reserva.pk)
 
-
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 def reserva_eliminar_view(request, pk):
     reserva = get_object_or_404(ReservaSesion, pk=pk)
@@ -830,10 +786,6 @@ def reserva_eliminar_view(request, pk):
         {"objeto": reserva, "tipo": "Reserva de Estudio", "volver_url": "studio:reserva_lista"},
     )
 
-
-# =========================
-# 6. EVENTOS SHOWCASE (Opción 4 + Open-Meteo Clima en Vivo)
-# =========================
 @login_required
 def evento_lista_view(request):
     eventos_qs = EventoShowcase.objects.select_related("sala", "disco_destacado").order_by("fecha_hora")
@@ -842,7 +794,6 @@ def evento_lista_view(request):
         clima = obtener_clima_ciudad(ev.latitud, ev.longitud)
         eventos_con_clima.append({"evento": ev, "clima": clima})
     return render(request, "studio/evento_lista.html", {"eventos_con_clima": eventos_con_clima})
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN, PerfilUsuario.ROL_PRODUCTOR)
 def evento_crear_view(request):
@@ -860,7 +811,6 @@ def evento_crear_view(request):
         return redirect("studio:evento_lista")
     return render(request, "studio/evento_form.html", {"form": form, "modo": "Nuevo Evento Showcase"})
 
-
 @rol_requerido(PerfilUsuario.ROL_ADMIN, PerfilUsuario.ROL_PRODUCTOR)
 def evento_editar_view(request, pk):
     evento = get_object_or_404(EventoShowcase, pk=pk)
@@ -877,7 +827,6 @@ def evento_editar_view(request, pk):
         messages.success(request, f"Evento '{evento.titulo}' actualizado.")
         return redirect("studio:evento_lista")
     return render(request, "studio/evento_form.html", {"form": form, "evento": evento, "modo": "Editar Evento"})
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
 def evento_eliminar_view(request, pk):
@@ -901,10 +850,6 @@ def evento_eliminar_view(request, pk):
         {"objeto": evento, "tipo": "Evento Showcase", "volver_url": "studio:evento_lista"},
     )
 
-
-# =========================
-# 7. REPORTES Y EXPORTACIÓN CSV / EXCEL / PDF (RF11)
-# =========================
 def _obtener_datos_reporte(request):
     modulo = request.GET.get("modulo", "pedidos").strip()
     estado = request.GET.get("estado", "").strip()
@@ -975,7 +920,6 @@ def _obtener_datos_reporte(request):
         "estados_disponibles": estados_disponibles,
         "titulo": titulo,
     }
-
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN, PerfilUsuario.ROL_PRODUCTOR)
 def reportes_view(request):
@@ -1071,10 +1015,6 @@ def reportes_view(request):
 
     return render(request, "studio/reportes.html", data)
 
-
-# =========================
-# 8. HISTORIAL DE OPERACIONES (RF12)
-# =========================
 @rol_requerido(PerfilUsuario.ROL_ADMIN, PerfilUsuario.ROL_PRODUCTOR)
 def historial_lista_view(request):
     perfil = obtener_perfil(request.user)
@@ -1084,7 +1024,6 @@ def historial_lista_view(request):
 
     registros = HistorialOperacion.objects.select_related("usuario")
     if not perfil.es_admin:
-        # Productor ve sus propias acciones y movimientos operativos (no gestión de perfiles/roles de terceros)
         registros = registros.filter(
             Q(usuario=request.user) | Q(entidad__in=["Disco", "PedidoDisco", "ReservaSesion", "EventoShowcase"])
         )

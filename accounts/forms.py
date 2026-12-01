@@ -3,7 +3,6 @@ from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, Us
 from django.contrib.auth.models import User
 from .models import PerfilUsuario
 
-
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
         label="Usuario",
@@ -13,7 +12,6 @@ class LoginForm(AuthenticationForm):
         label="Contraseña",
         widget=forms.PasswordInput(attrs={"class": "form-control", "placeholder": "••••••••"}),
     )
-
 
 class RegistroClienteForm(UserCreationForm):
     first_name = forms.CharField(
@@ -93,7 +91,6 @@ class RegistroClienteForm(UserCreationForm):
             perfil.save()
         return user
 
-
 class PerfilUsuarioForm(forms.ModelForm):
     first_name = forms.CharField(
         max_length=80,
@@ -146,13 +143,11 @@ class PerfilUsuarioForm(forms.ModelForm):
             perfil.save()
         return perfil
 
-
 class CambiarPasswordStyledForm(PasswordChangeForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
             field.widget.attrs["class"] = "form-control"
-
 
 class AsignarRolForm(forms.ModelForm):
     class Meta:

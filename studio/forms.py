@@ -2,7 +2,6 @@ from django import forms
 from django.utils import timezone
 from .models import Disco, EventoShowcase, PedidoDisco, ReservaSesion, SalaEstudio
 
-
 class SalaEstudioForm(forms.ModelForm):
     class Meta:
         model = SalaEstudio
@@ -28,7 +27,6 @@ class SalaEstudioForm(forms.ModelForm):
             "imagen_url": forms.URLInput(attrs={"class": "form-control", "placeholder": "https://... (opcional)"}),
             "descripcion": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
         }
-
 
 class DiscoForm(forms.ModelForm):
     class Meta:
@@ -66,7 +64,6 @@ class DiscoForm(forms.ModelForm):
             "descripcion": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
         }
 
-
 class ReservaSesionForm(forms.ModelForm):
     class Meta:
         model = ReservaSesion
@@ -101,7 +98,6 @@ class ReservaSesionForm(forms.ModelForm):
         if not self.instance.pk and not self.initial.get("fecha"):
             self.initial["fecha"] = timezone.localdate().isoformat()
 
-
 class PedidoDiscoForm(forms.ModelForm):
     class Meta:
         model = PedidoDisco
@@ -130,7 +126,6 @@ class PedidoDiscoForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         if not self.instance.pk:
             self.fields["disco"].queryset = Disco.objects.filter(activo=True).order_by("-anio_lanzamiento", "titulo")
-
 
 class EventoShowcaseForm(forms.ModelForm):
     class Meta:
