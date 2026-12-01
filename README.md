@@ -13,6 +13,7 @@
 [![Vercel](https://img.shields.io/badge/Vercel-Fluid%20Compute-0F172A?style=for-the-badge&logo=vercel&logoColor=FFFFFF)](https://vercel.com/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-6D28D9?style=for-the-badge&logo=bootstrap&logoColor=FFFFFF)](https://getbootstrap.com/)
 [![Tests](https://img.shields.io/badge/Tests-9%2F9%20Passing-059669?style=for-the-badge&logo=checkmarx&logoColor=FFFFFF)](#pruebas-automatizadas)
+[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-1E1B4B?style=for-the-badge)](LICENSE)
 
 <br />
 
@@ -317,8 +318,16 @@ La definición del concepto, alcance funcional, curaduría del catálogo musical
 
 ---
 
+## Licencia
+
+**Todos los derechos reservados (`All Rights Reserved`) — Copyright © 2026 `vamp9` (`@lordvamp9`).**
+
+Este repositorio es de **solo lectura** para fines de evaluación académica y revisión técnica. Queda estrictamente prohibida su copia, plagio, modificación, redistribución, despliegue o uso total o parcial (incluyendo código, marca `vamp9`, icono oficial y portadas exclusivas) sin autorización previa y expresa por escrito del autor. Ver términos completos en [LICENSE](LICENSE).
+
+---
+
 <div align="center">
   <img src="static/img/brand/vamp9-icon.webp" alt="vamp9" width="28" />
   <br />
-  <sub>Desarrollado por <strong>vamp9</strong> (<a href="https://github.com/lordvamp9">@lordvamp9</a>) &nbsp;·&nbsp; Programación Back-End (TI3041) &nbsp;·&nbsp; 2026</sub>
+  <sub>© 2026 <strong>vamp9</strong> (<a href="https://github.com/lordvamp9">@lordvamp9</a>) &nbsp;·&nbsp; Todos los derechos reservados &nbsp;·&nbsp; Programación Back-End (TI3041)</sub>
 </div>
