@@ -164,21 +164,21 @@ Disponibles directamente en [`https://vamp9-studio.vercel.app/accounts/login/`](
 | `/api/externa/indicadores/` | `GET` | Proxy a `mindicador.cl`. |
 
 <details>
-<summary><strong>Ejemplo de Payload JSON — POST /api/discos/</strong></summary>
+<summary><strong>Ejemplo de Payload JSON (Raw data) — POST /api/discos/</strong></summary>
 
 ```json
 {
-  "sku": "V9-LP-099",
-  "titulo": "Crimson Echoes (Single)",
+  "sku": "V9-LIVE-001",
+  "titulo": "Demo En Vivo API",
   "artista": "vamp9",
   "formato": "VINILO",
-  "genero": "Dark Synthwave",
+  "genero": "Dark Synth",
   "anio_lanzamiento": 2026,
-  "precio_clp": 27990,
-  "stock_disponible": 12,
+  "precio_clp": 29990,
+  "stock_disponible": 10,
   "es_preventa": false,
-  "track_destacado": "Crimson Echoes",
-  "descripcion": "Edición registrada vía API RESTful."
+  "track_destacado": "Demo En Vivo API",
+  "descripcion": "Disco registrado en vivo desde la API REST."
 }
 ```
 </details>

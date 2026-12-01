@@ -83,21 +83,38 @@
             <td class="fw-semibold v9-text">{{ r.total_clp|clp }}</td>
             <td><span class="badge {{ r.badge_class }}">{{ r.get_estado_display }}</span></td>
             <td class="text-end text-nowrap">
-              <a href="{% url 'studio:reserva_detalle' r.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center" title="Ver QR y estados">
-                <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-qr"></use></svg>
-              </a>
-              {% if r.es_editable %}
-                {% if es_staff or r.estado == 'PENDIENTE' %}
-                  <a href="{% url 'studio:reserva_editar' r.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center" title="Editar">
-                    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-edit"></use></svg>
+              <div class="d-inline-flex align-items-center gap-1 flex-wrap justify-content-end">
+                {% if r.siguientes_estados %}
+                  {% for code, label in r.siguientes_estados %}
+                    {% if es_staff or code == 'CANCELADA' and r.estado == 'PENDIENTE' %}
+                      <form method="post" action="{% url 'studio:reserva_estado' r.pk %}" class="d-inline">
+                        {% csrf_token %}
+                        <input type="hidden" name="nuevo_estado" value="{{ code }}">
+                        <input type="hidden" name="next" value="lista">
+                        <button type="submit" class="btn btn-sm {% if code == 'CANCELADA' %}btn-outline-danger rounded-pill{% else %}btn-vamp{% endif %}" style="font-size:0.74rem; padding:0.22rem 0.65rem;">
+                          {{ label }}
+                        </button>
+                      </form>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+                <a href="{% url 'studio:reserva_detalle' r.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1" title="Ver detalle, estado y código QR" style="font-size:0.74rem; padding:0.22rem 0.6rem;">
+                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-qr"></use></svg>
+                  Estado / QR
+                </a>
+                {% if r.es_editable %}
+                  {% if es_staff or r.estado == 'PENDIENTE' %}
+                    <a href="{% url 'studio:reserva_editar' r.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center" title="Editar datos de la reserva">
+                      <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-edit"></use></svg>
+                    </a>
+                  {% endif %}
+                {% endif %}
+                {% if perfil_usuario.es_admin %}
+                  <a href="{% url 'studio:reserva_eliminar' r.pk %}" class="btn btn-sm btn-outline-danger rounded-pill d-inline-flex align-items-center" title="Eliminar">
+                    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-trash"></use></svg>
                   </a>
                 {% endif %}
-              {% endif %}
-              {% if perfil_usuario.es_admin %}
-                <a href="{% url 'studio:reserva_eliminar' r.pk %}" class="btn btn-sm btn-outline-danger rounded-pill d-inline-flex align-items-center" title="Eliminar">
-                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-trash"></use></svg>
-                </a>
-              {% endif %}
+              </div>
             </td>
           </tr>
         {% empty %}

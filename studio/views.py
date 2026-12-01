@@ -592,6 +592,8 @@ def pedido_cambiar_estado_view(request, pk):
     except ValidationError as exc:
         _mostrar_errores_validation(request, exc)
 
+    if request.POST.get("next") == "lista":
+        return redirect("studio:pedido_lista")
     return redirect("studio:pedido_detalle", pk=pedido.pk)
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN)
@@ -763,6 +765,8 @@ def reserva_cambiar_estado_view(request, pk):
     except ValidationError as exc:
         _mostrar_errores_validation(request, exc)
 
+    if request.POST.get("next") == "lista":
+        return redirect("studio:reserva_lista")
     return redirect("studio:reserva_detalle", pk=reserva.pk)
 
 @rol_requerido(PerfilUsuario.ROL_ADMIN)

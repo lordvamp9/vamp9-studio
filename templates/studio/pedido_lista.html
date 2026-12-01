@@ -77,19 +77,36 @@
             <td><span class="badge {{ p.badge_class }}">{{ p.get_estado_display }}</span></td>
             <td class="small v9-muted">{{ p.creado_en|date:"d/m/Y H:i" }}</td>
             <td class="text-end text-nowrap">
-              <a href="{% url 'studio:pedido_detalle' p.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center" title="Ver QR y estados">
-                <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-qr"></use></svg>
-              </a>
-              {% if es_staff and p.es_editable %}
-                <a href="{% url 'studio:pedido_editar' p.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center" title="Editar">
-                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-edit"></use></svg>
+              <div class="d-inline-flex align-items-center gap-1 flex-wrap justify-content-end">
+                {% if p.siguientes_estados %}
+                  {% for code, label in p.siguientes_estados %}
+                    {% if es_staff or code == 'CANCELADO' and p.estado == 'PENDIENTE' %}
+                      <form method="post" action="{% url 'studio:pedido_estado' p.pk %}" class="d-inline">
+                        {% csrf_token %}
+                        <input type="hidden" name="nuevo_estado" value="{{ code }}">
+                        <input type="hidden" name="next" value="lista">
+                        <button type="submit" class="btn btn-sm {% if code == 'CANCELADO' %}btn-outline-danger rounded-pill{% else %}btn-vamp{% endif %}" style="font-size:0.74rem; padding:0.22rem 0.65rem;">
+                          {{ label }}
+                        </button>
+                      </form>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+                <a href="{% url 'studio:pedido_detalle' p.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center gap-1" title="Ver detalle, estado y código QR" style="font-size:0.74rem; padding:0.22rem 0.6rem;">
+                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-qr"></use></svg>
+                  Estado / QR
                 </a>
-              {% endif %}
-              {% if perfil_usuario.es_admin %}
-                <a href="{% url 'studio:pedido_eliminar' p.pk %}" class="btn btn-sm btn-outline-danger rounded-pill d-inline-flex align-items-center" title="Eliminar">
-                  <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-trash"></use></svg>
-                </a>
-              {% endif %}
+                {% if es_staff and p.es_editable %}
+                  <a href="{% url 'studio:pedido_editar' p.pk %}" class="btn btn-sm btn-v9-secondary d-inline-flex align-items-center" title="Editar datos del pedido">
+                    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-edit"></use></svg>
+                  </a>
+                {% endif %}
+                {% if perfil_usuario.es_admin %}
+                  <a href="{% url 'studio:pedido_eliminar' p.pk %}" class="btn btn-sm btn-outline-danger rounded-pill d-inline-flex align-items-center" title="Eliminar">
+                    <svg class="v9-icon v9-icon-sm"><use href="{% static 'img/icons.svg' %}#icon-trash"></use></svg>
+                  </a>
+                {% endif %}
+              </div>
             </td>
           </tr>
         {% empty %}
